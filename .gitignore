@@ -4,7 +4,6 @@ __pycache__/
 .vscode/
 .ipynb_checkpoints/
 *.tmp
-# Hugging Face tokens must never be committed
 .env
 .DS_Store
 COLAB_EXECUTION_GUIDE.md
