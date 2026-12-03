@@ -1,0 +1,14 @@
+[
+  {
+    "path": "frozen/uqa_eval_100.jsonl",
+    "sha256": "c55bb6876d9806666d2bab36bae6400a7e702d6cb5e0199925f37d620c9306a0",
+    "rows": 100,
+    "ok": true
+  },
+  {
+    "path": "frozen/xlsum_urdu_test_50.jsonl",
+    "sha256": "8c68cdb10f6f542852e431b0dfb4020cbfc95ce5e11a09aef9c8f309feeb3960",
+    "rows": 50,
+    "ok": true
+  }
+]

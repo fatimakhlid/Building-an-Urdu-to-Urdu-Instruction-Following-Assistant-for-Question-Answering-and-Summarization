@@ -1,0 +1,205 @@
+{
+  "qa": {
+    "grouping": {
+      "test_source": {
+        "rows_in": 16824,
+        "dropped_conflicting_rows": 2531,
+        "questions_with_multiple_rows": 462,
+        "questions_out": 8935
+      },
+      "train_source": {
+        "rows_in": 124745,
+        "questions_out": 124745
+      }
+    },
+    "dev_heldout_titles": {
+      "configured": 60,
+      "used": 60
+    },
+    "train_filter": {
+      "answer_too_long": 1469,
+      "frozen_eval_article": 28000,
+      "heldout_dev_article": 16623,
+      "context_too_long": 130,
+      "eval_context_ngram_overlap": 79,
+      "eval_context_exact": 1
+    },
+    "train_candidates": {
+      "answerable": 55557,
+      "unanswerable": 22886
+    },
+    "diagnostics": {
+      "validation_titles_also_in_train_titles": 0,
+      "context_words_test": {
+        "n": 1000,
+        "mean": 153.5,
+        "median": 136.0,
+        "p95": 273,
+        "max": 544
+      },
+      "context_words_train_main": {
+        "n": 6000,
+        "mean": 149.5,
+        "median": 138.0,
+        "p95": 268,
+        "max": 437
+      },
+      "answers_per_test_question": {
+        "1": 471,
+        "2": 29
+      }
+    }
+  },
+  "summary": {
+    "files_used": {
+      "train": [
+        "urdu/xlsum-train.parquet"
+      ],
+      "validation": [
+        "urdu/xlsum-validation.parquet"
+      ],
+      "test": [
+        "urdu/xlsum-test.parquet"
+      ]
+    },
+    "rows_in": {
+      "train": 67665,
+      "validation": 8458,
+      "test": 8458
+    },
+    "hygiene_test": {
+      "frozen_overlap_gem_id": 50
+    },
+    "hygiene_dev": {},
+    "hygiene_train": {
+      "summary_length_out_of_range": 447,
+      "article_too_short": 20
+    },
+    "train_filter_until_target": {
+      "summary_length_out_of_range": 209,
+      "eval_ngram_overlap": 34,
+      "article_too_long": 404,
+      "low_summary_support_in_article": 123,
+      "summary_copied_from_article": 3
+    },
+    "diagnostics": {
+      "test_text_words": {
+        "n": 500,
+        "mean": 484.4,
+        "median": 406.5,
+        "p95": 1016,
+        "max": 1467
+      },
+      "test_summary_words": {
+        "n": 500,
+        "mean": 32.8,
+        "median": 32.0,
+        "p95": 51,
+        "max": 61
+      },
+      "dev_text_words": {
+        "n": 300,
+        "mean": 460.9,
+        "median": 395.0,
+        "p95": 904,
+        "max": 1367
+      },
+      "dev_summary_words": {
+        "n": 300,
+        "mean": 33.4,
+        "median": 32.0,
+        "p95": 53,
+        "max": 64
+      },
+      "train_text_words": {
+        "n": 3000,
+        "mean": 396.4,
+        "median": 364.0,
+        "p95": 765,
+        "max": 899
+      },
+      "train_summary_words": {
+        "n": 3000,
+        "mean": 33.3,
+        "median": 32.0,
+        "p95": 52,
+        "max": 60
+      }
+    }
+  },
+  "instruction": {
+    "splits_available": {
+      "train": 51686,
+      "test": 1084
+    },
+    "columns": [
+      "category",
+      "instruction",
+      "output"
+    ],
+    "column_mapping": {
+      "instruction": "instruction",
+      "input": null,
+      "output": "output",
+      "category": "category"
+    },
+    "filter_train": {
+      "excluded_category": 10001,
+      "instruction_not_urdu_script": 1024,
+      "output_not_urdu_script": 5341,
+      "output_length_out_of_range": 374,
+      "translation_or_english_request": 29
+    },
+    "categories_before_train": {
+      "translation": 10001,
+      "reasoning": 9590,
+      "ethics": 9002,
+      "qa": 8177,
+      "generation": 5907,
+      "classification": 4662,
+      "sentiment": 4347
+    },
+    "filter_test": {
+      "excluded_category": 161,
+      "output_length_out_of_range": 223,
+      "output_not_urdu_script": 101,
+      "instruction_not_urdu_script": 80
+    },
+    "categories_before_test": {
+      "reasoning": 170,
+      "translation": 161,
+      "ethics": 156,
+      "sentiment": 152,
+      "classification": 152,
+      "qa": 149,
+      "generation": 144
+    },
+    "heldout_source": "official test split",
+    "train_filter": {
+      "heldout_ngram_overlap": 13
+    },
+    "categories_instruction_dev": {
+      "ethics": 30,
+      "qa": 29,
+      "generation": 28,
+      "reasoning": 12,
+      "classification": 1
+    },
+    "categories_instruction_test": {
+      "ethics": 60,
+      "qa": 57,
+      "generation": 55,
+      "reasoning": 26,
+      "classification": 1,
+      "sentiment": 1
+    },
+    "categories_instruction_train": {
+      "ethics": 773,
+      "qa": 698,
+      "generation": 507,
+      "reasoning": 361,
+      "classification": 346,
+      "sentiment": 315
+    }
+  }
+}

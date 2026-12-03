@@ -1,0 +1,46 @@
+{
+  "name": "frozen_eval_v1",
+  "description": "Original intermediate-report evaluation sets. Never edit, never use for training or model selection. Hashes copied from results/*/baseline_metrics.json and re-verified with sha256sum (read-only) on 2026-12-03.",
+  "files": [
+    {
+      "path": "frozen/uqa_eval_100.jsonl",
+      "task": "qa",
+      "rows": 100,
+      "sha256": "c55bb6876d9806666d2bab36bae6400a7e702d6cb5e0199925f37d620c9306a0",
+      "source_dataset": "uqa/UQA",
+      "source_revision": "92455d5936280a83aa750edb12753f4a95488b7c",
+      "source_split": "train",
+      "evaluation_split": "held_out_train",
+      "composition": "50 answerable + 50 unanswerable, seed 42"
+    },
+    {
+      "path": "frozen/xlsum_urdu_test_50.jsonl",
+      "task": "summarization",
+      "rows": 50,
+      "sha256": "8c68cdb10f6f542852e431b0dfb4020cbfc95ce5e11a09aef9c8f309feeb3960",
+      "source_dataset": "GEM/xlsum",
+      "source_revision": "00487191b2aa0461a3bb4783f5aba00fb432dbd2",
+      "source_config": "urdu",
+      "source_split": "test",
+      "evaluation_split": "test",
+      "composition": "50 articles, seed 42"
+    }
+  ],
+  "original_smoke_ids": {
+    "qa": [
+      "56d37de759d6e41400146527",
+      "5728ce273acd2414000dfeed",
+      "5a3c96edcc5d22001a521e20",
+      "56f9eb0bf34c681400b0bedf",
+      "5a8ddf58df8bba001a0f9ce0"
+    ],
+    "summarization": [
+      "xlsum_urdu-test-7195",
+      "xlsum_urdu-test-3701",
+      "xlsum_urdu-test-6767",
+      "xlsum_urdu-test-2530",
+      "xlsum_urdu-test-6810"
+    ]
+  },
+  "primary_slice": "excluding_original_smoke (95 QA / 45 summaries)"
+}

@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.vscode/
+.ipynb_checkpoints/
+*.tmp
+# Hugging Face tokens must never be committed
+.env
+.DS_Store
+COLAB_EXECUTION_GUIDE.md
+Group_12_Project_proposal.pdf
+IEEE_FORMAT.tex
+IMPLEMENTATION_LOG.md
+IMPLEMENTATION_PLAN.md
+NLP MID REPORT.pdf
+report/PROJECT_AUDIT.md
+results_v2/phase1_rescored_historical/SUMMARY.md
+results_v2/phase2_data_build/DATA_REPORT.md
+results_v2/phase2_source_inspection/INSPECTION.md

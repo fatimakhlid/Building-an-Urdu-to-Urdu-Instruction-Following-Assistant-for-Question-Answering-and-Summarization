@@ -1,0 +1,106 @@
+[1m============================= test session starts ==============================[0m
+platform linux -- Python 3.11.13, pytest-9.2.0, pluggy-1.7.0 -- /home/beown/miniconda3/envs/astar/bin/python
+cachedir: .pytest_cache
+rootdir: /home/beown/Downloads/group12/Group-12
+configfile: pytest.ini
+testpaths: tests
+plugins: ament-flake8-0.17.5, ament-lint-0.17.5, ament-pep257-0.17.5, anyio-4.11.0
+[1mcollecting ... [0mcollected 95 items
+
+tests/test_baselines.py::test_split_sentences_rules [32mPASSED[0m[32m               [  1%][0m
+tests/test_baselines.py::test_min_words_parameter [32mPASSED[0m[32m                 [  2%][0m
+tests/test_baselines.py::test_lead_k [32mPASSED[0m[32m                              [  3%][0m
+tests/test_baselines.py::test_lead_k_fallback_without_full_sentences [32mPASSED[0m[32m [  4%][0m
+tests/test_baselines.py::test_ascii_period_ends_sentence_but_not_decimal [32mPASSED[0m[32m [  5%][0m
+tests/test_baselines.py::test_always_abstain_and_lead_predictions [32mPASSED[0m[32m [  6%][0m
+tests/test_env.py::test_describe_environment_has_expected_keys [32mPASSED[0m[32m    [  7%][0m
+tests/test_env.py::test_package_versions_reports_missing_packages [32mPASSED[0m[32m [  8%][0m
+tests/test_env.py::test_recommended_compute_dtype [32mPASSED[0m[32m                 [  9%][0m
+tests/test_historical_parity.py::test_frozen_hashes_match_manifest [32mPASSED[0m[32m [ 10%][0m
+tests/test_historical_parity.py::test_manifest_hashes_match_archived_metadata [32mPASSED[0m[32m [ 11%][0m
+tests/test_historical_parity.py::test_frozen_qa_composition [32mPASSED[0m[32m       [ 12%][0m
+tests/test_historical_parity.py::test_frozen_summary_composition [32mPASSED[0m[32m  [ 13%][0m
+tests/test_historical_parity.py::test_smoke_ids_are_in_frozen_sets [32mPASSED[0m[32m [ 14%][0m
+tests/test_historical_parity.py::test_v1_strict_reproduces_archived_metrics[alif] [32mPASSED[0m[32m [ 15%][0m
+tests/test_historical_parity.py::test_v1_strict_reproduces_archived_metrics[llama] [32mPASSED[0m[32m [ 16%][0m
+tests/test_historical_parity.py::test_v1_strict_reproduces_archived_metrics[qwen] [32mPASSED[0m[32m [ 17%][0m
+tests/test_historical_parity.py::test_headline_numbers_from_mid_report [32mPASSED[0m[32m [ 18%][0m
+tests/test_historical_parity.py::test_roman_pilot_v1_parity [32mPASSED[0m[32m       [ 20%][0m
+tests/test_historical_parity.py::test_roman_pilot_v2_is_not_worse_on_heh_case [32mPASSED[0m[32m [ 21%][0m
+tests/test_historical_parity.py::test_lead1_defined_for_every_frozen_article [32mPASSED[0m[32m [ 22%][0m
+tests/test_historical_parity.py::test_rescoring_never_touches_historical_files [32mPASSED[0m[32m [ 23%][0m
+tests/test_historical_parity.py::test_prepare_output_dir_guards [32mPASSED[0m[32m   [ 24%][0m
+tests/test_metrics.py::test_token_f1_basic_cases [32mPASSED[0m[32m                  [ 25%][0m
+tests/test_metrics.py::test_answerable_scoring_matches_historical_rule [32mPASSED[0m[32m [ 26%][0m
+tests/test_metrics.py::test_answerable_item_with_abstention_scores_zero [32mPASSED[0m[32m [ 27%][0m
+tests/test_metrics.py::test_unanswerable_item_requires_abstention [32mPASSED[0m[32m [ 28%][0m
+tests/test_metrics.py::test_empty_answerable_reference_raises [32mPASSED[0m[32m     [ 29%][0m
+tests/test_metrics.py::test_strict_abstention_ignores_punctuation_and_spaces[\u0645\u062a\u0646 \u0645\u06cc\u06ba \u0627\u0633 \u0633\u0648\u0627\u0644 \u06a9\u0627 \u062c\u0648\u0627\u0628 \u0645\u0648\u062c\u0648\u062f \u0646\u06c1\u06cc\u06ba \u06c1\u06d2\u06d4] [32mPASSED[0m[32m [ 30%][0m
+tests/test_metrics.py::test_strict_abstention_ignores_punctuation_and_spaces[\u0645\u062a\u0646 \u0645\u06cc\u06ba \u0627\u0633 \u0633\u0648\u0627\u0644 \u06a9\u0627 \u062c\u0648\u0627\u0628 \u0645\u0648\u062c\u0648\u062f \u0646\u06c1\u06cc\u06ba \u06c1\u06d2.] [32mPASSED[0m[32m [ 31%][0m
+tests/test_metrics.py::test_strict_abstention_ignores_punctuation_and_spaces[  \u0645\u062a\u0646 \u0645\u06cc\u06ba \u0627\u0633 \u0633\u0648\u0627\u0644 \u06a9\u0627 \u062c\u0648\u0627\u0628 \u0645\u0648\u062c\u0648\u062f \u0646\u06c1\u06cc\u06ba \u06c1\u06d2  ] [32mPASSED[0m[32m [ 32%][0m
+tests/test_metrics.py::test_lenient_accepts_leading_nahin [32mPASSED[0m[32m         [ 33%][0m
+tests/test_metrics.py::test_lenient_cuts_english_continuation_block [32mPASSED[0m[32m [ 34%][0m
+tests/test_metrics.py::test_lenient_cuts_reasoning_block_for_answers [32mPASSED[0m[32m [ 35%][0m
+tests/test_metrics.py::test_lenient_strips_answer_exists_prefix_same_line [32mPASSED[0m[32m [ 36%][0m
+tests/test_metrics.py::test_lenient_strips_answer_exists_prefix_and_label_next_line [32mPASSED[0m[32m [ 37%][0m
+tests/test_metrics.py::test_lenient_keeps_answer_exists_sentence_when_nothing_follows [32mPASSED[0m[32m [ 38%][0m
+tests/test_metrics.py::test_lenient_never_strips_the_negated_sentence [32mPASSED[0m[32m [ 40%][0m
+tests/test_metrics.py::test_lenient_does_not_turn_long_answers_into_abstentions [32mPASSED[0m[32m [ 41%][0m
+tests/test_metrics.py::test_invalid_abstention_mode [32mPASSED[0m[32m               [ 42%][0m
+tests/test_metrics.py::test_aggregate_qa_schema_and_counts [32mPASSED[0m[32m        [ 43%][0m
+tests/test_metrics.py::test_mean_percent_rounding_and_empty [32mPASSED[0m[32m       [ 44%][0m
+tests/test_metrics.py::test_rouge_with_urdu_tokenizer [32mPASSED[0m[32m             [ 45%][0m
+tests/test_metrics.py::test_default_rouge_tokenizer_is_unusable_for_urdu [32mPASSED[0m[32m [ 46%][0m
+tests/test_metrics.py::test_rouge_v2_matches_heh_variant_but_v1_does_not [32mPASSED[0m[32m [ 47%][0m
+tests/test_metrics.py::test_edit_distance [32mPASSED[0m[32m                         [ 48%][0m
+tests/test_metrics.py::test_transliteration_pilot_heh_case [32mPASSED[0m[32m        [ 49%][0m
+tests/test_metrics.py::test_space_free_cer_ignores_word_merging [32mPASSED[0m[32m   [ 50%][0m
+tests/test_metrics.py::test_aggregate_transliteration_is_corpus_level [32mPASSED[0m[32m [ 51%][0m
+tests/test_metrics.py::test_arabic_script_detection [32mPASSED[0m[32m               [ 52%][0m
+tests/test_metrics.py::test_output_diagnostics_counts [32mPASSED[0m[32m             [ 53%][0m
+tests/test_normalize.py::test_v1_tokenizes_no_answer_sentence [32mPASSED[0m[32m     [ 54%][0m
+tests/test_normalize.py::test_v1_maps_only_arabic_yeh_and_kaf [32mPASSED[0m[32m     [ 55%][0m
+tests/test_normalize.py::test_v1_keeps_the_arabic_heh_bug [32mPASSED[0m[32m         [ 56%][0m
+tests/test_normalize.py::test_v1_does_not_fold_urdu_digits [32mPASSED[0m[32m        [ 57%][0m
+tests/test_normalize.py::test_v1_splits_word_at_unhandled_combining_mark [32mPASSED[0m[32m [ 58%][0m
+tests/test_normalize.py::test_v2_tokenizes_no_answer_sentence_like_v1 [32mPASSED[0m[32m [ 60%][0m
+tests/test_normalize.py::test_v2_folds_variants[\u0646\u0647\u06cc\u06ba-\u0646\u06c1\u06cc\u06ba] [32mPASSED[0m[32m [ 61%][0m
+tests/test_normalize.py::test_v2_folds_variants[\u0643\u062a\u0627\u0628-\u06a9\u062a\u0627\u0628] [32mPASSED[0m[32m [ 62%][0m
+tests/test_normalize.py::test_v2_folds_variants[\u0639\u0644\u064a-\u0639\u0644\u06cc] [32mPASSED[0m[32m [ 63%][0m
+tests/test_normalize.py::test_v2_folds_variants[\u0645\u0648\u0633\u0649-\u0645\u0648\u0633\u06cc] [32mPASSED[0m[32m [ 64%][0m
+tests/test_normalize.py::test_v2_folds_variants[\u06af\u06cc\u0654\u06d2-\u06af\u0626\u06d2] [32mPASSED[0m[32m [ 65%][0m
+tests/test_normalize.py::test_v2_folds_variants[\u062c\u0627\u06d3-\u062c\u0627\u0626\u06d2] [32mPASSED[0m[32m [ 66%][0m
+tests/test_normalize.py::test_v2_folds_variants[\u0646\u0642\u0637\u06c2-\u0646\u0642\u0637\u06c1] [32mPASSED[0m[32m [ 67%][0m
+tests/test_normalize.py::test_v2_folds_variants[\u0623\u062d\u0645\u062f-\u0627\u062d\u0645\u062f] [32mPASSED[0m[32m [ 68%][0m
+tests/test_normalize.py::test_v2_folds_variants[\u0627\u064f\u0631\u062f\u064f\u0648-\u0627\u0631\u062f\u0648] [32mPASSED[0m[32m [ 69%][0m
+tests/test_normalize.py::test_v2_folds_variants[\u0645\u06cc\u0658\u06ba-\u0645\u06cc\u06ba] [32mPASSED[0m[32m [ 70%][0m
+tests/test_normalize.py::test_v2_folds_variants[\u06a9\u0631\u200c\u062f\u06cc-\u06a9\u0631\u062f\u06cc] [32mPASSED[0m[32m [ 71%][0m
+tests/test_normalize.py::test_v2_folds_variants[\u200f\u0627\u0631\u062f\u0648-\u0627\u0631\u062f\u0648] [32mPASSED[0m[32m [ 72%][0m
+tests/test_normalize.py::test_v2_folds_variants[\ufefb-\u0644\u0627] [32mPASSED[0m[32m [ 73%][0m
+tests/test_normalize.py::test_v2_folds_digits_to_ascii[\u06f3\u06f0] [32mPASSED[0m[32m [ 74%][0m
+tests/test_normalize.py::test_v2_folds_digits_to_ascii[\u0663\u0660] [32mPASSED[0m[32m [ 75%][0m
+tests/test_normalize.py::test_v2_folds_digits_to_ascii[30] [32mPASSED[0m[32m        [ 76%][0m
+tests/test_normalize.py::test_v2_keeps_distinct_urdu_letters[\u0628\u06be\u0627\u0626\u06cc-\u0628\u06c1\u0627\u0626\u06cc] [32mPASSED[0m[32m [ 77%][0m
+tests/test_normalize.py::test_v2_keeps_distinct_urdu_letters[\u0622\u067e-\u0627\u067e] [32mPASSED[0m[32m [ 78%][0m
+tests/test_normalize.py::test_v2_keeps_distinct_urdu_letters[\u06c1\u06d2-\u06c1\u06cc] [32mPASSED[0m[32m [ 80%][0m
+tests/test_normalize.py::test_v2_splits_digits_from_letters [32mPASSED[0m[32m       [ 81%][0m
+tests/test_normalize.py::test_punctuation_and_latin_handling [32mPASSED[0m[32m      [ 82%][0m
+tests/test_normalize.py::test_empty_and_none_inputs [32mPASSED[0m[32m               [ 83%][0m
+tests/test_normalize.py::test_v2_is_idempotent[\u0645\u062a\u0646 \u0645\u06cc\u06ba \u0627\u0633 \u0633\u0648\u0627\u0644 \u06a9\u0627 \u062c\u0648\u0627\u0628 \u0645\u0648\u062c\u0648\u062f \u0646\u06c1\u06cc\u06ba \u06c1\u06d2\u06d4] [32mPASSED[0m[32m [ 84%][0m
+tests/test_normalize.py::test_v2_is_idempotent[\u0646\u0647\u06cc\u06ba \u06f3\u06f0 \u06af\u06cc\u0654\u06d2 \u0646\u0642\u0637\u06c2] [32mPASSED[0m[32m [ 85%][0m
+tests/test_normalize.py::test_v2_is_idempotent[Mixed \u0627\u0631\u062f\u0648 text \u0661\u0662] [32mPASSED[0m[32m [ 86%][0m
+tests/test_normalize.py::test_protocol_dispatch_and_errors [32mPASSED[0m[32m        [ 87%][0m
+tests/test_normalize.py::test_rouge_adapter_and_comparison_key [32mPASSED[0m[32m    [ 88%][0m
+tests/test_normalize.py::test_urdu_punctuation_mapping [32mPASSED[0m[32m            [ 89%][0m
+tests/test_stats.py::test_bootstrap_constant_values_has_zero_width [32mPASSED[0m[32m [ 90%][0m
+tests/test_stats.py::test_bootstrap_contains_mean_and_is_deterministic [32mPASSED[0m[32m [ 91%][0m
+tests/test_stats.py::test_bootstrap_ratio [32mPASSED[0m[32m                         [ 92%][0m
+tests/test_stats.py::test_paired_bootstrap_identical_systems [32mPASSED[0m[32m      [ 93%][0m
+tests/test_stats.py::test_paired_bootstrap_clear_difference [32mPASSED[0m[32m       [ 94%][0m
+tests/test_stats.py::test_paired_permutation [32mPASSED[0m[32m                      [ 95%][0m
+tests/test_stats.py::test_paired_tests_require_equal_lengths [32mPASSED[0m[32m      [ 96%][0m
+tests/test_stats.py::test_mcnemar_exact_values [32mPASSED[0m[32m                    [ 97%][0m
+tests/test_stats.py::test_holm_bonferroni [32mPASSED[0m[32m                         [ 98%][0m
+tests/test_stats.py::test_input_validation [32mPASSED[0m[32m                        [100%][0m
+
+[32m============================== [32m[1m95 passed[0m[32m in 9.52s[0m[32m ==============================[0m

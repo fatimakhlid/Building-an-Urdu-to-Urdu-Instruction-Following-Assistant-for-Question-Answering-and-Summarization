@@ -1,0 +1,404 @@
+{
+  "uqa": {
+    "metadata": {
+      "repo_id": "uqa/UQA",
+      "requested_revision": "92455d5936280a83aa750edb12753f4a95488b7c",
+      "resolved_sha": "92455d5936280a83aa750edb12753f4a95488b7c",
+      "card_license": null,
+      "gated": false,
+      "tags": [
+        "size_categories:100K<n<1M",
+        "format:parquet",
+        "modality:text",
+        "library:datasets",
+        "library:pandas",
+        "library:mlcroissant",
+        "library:polars",
+        "region:us"
+      ]
+    },
+    "splits": {
+      "train": {
+        "rows": 124745,
+        "unique_ids": 124745,
+        "rows_per_id_distribution": {
+          "1": 124745
+        },
+        "is_impossible_rows": {
+          "False": 83018,
+          "True": 41727
+        },
+        "unique_titles": 441,
+        "unique_contexts": 92410,
+        "columns": [
+          "answer",
+          "answer_start",
+          "context",
+          "id",
+          "is_impossible",
+          "question",
+          "title"
+        ],
+        "context_words": {
+          "n": 20000,
+          "mean": 121.0,
+          "median": 106.0,
+          "p95": 256,
+          "max": 623
+        },
+        "answer_words_answerable": {
+          "n": 14582,
+          "mean": 2.7,
+          "median": 2.0,
+          "p95": 7,
+          "max": 47
+        },
+        "samples": [
+          {
+            "id": "56be85543aeaaa14008c9063",
+            "title": "بیونسے",
+            "context": "Beyoncé Giselle Knowles-Carter (/biː'j ⁇ nseɪ/ bee-YON-say) (پیدائش 4 ستمبر 1981) ایک امریکی گلوکارہ ، گانا لکھنے والی ، ریکارڈ پروڈیوسر اور اداکارہ ہیں۔ ہیوسٹن…",
+            "question": "بیونس نے کب مقبولیت حاصل کرنا شروع کی؟",
+            "is_impossible": "False",
+            "answer": "1990 کی دہائی کے آخر میں",
+            "answer_start": "273"
+          },
+          {
+            "id": "56be85543aeaaa14008c9065",
+            "title": "بیونسے",
+            "context": "Beyoncé Giselle Knowles-Carter (/biː'j ⁇ nseɪ/ bee-YON-say) (پیدائش 4 ستمبر 1981) ایک امریکی گلوکارہ ، گانا لکھنے والی ، ریکارڈ پروڈیوسر اور اداکارہ ہیں۔ ہیوسٹن…",
+            "question": "جب وہ بڑی ہو رہی تھی تو بیونس نے کن شعبوں میں مقابلہ کیا؟",
+            "is_impossible": "False",
+            "answer": "گانے اور رقص",
+            "answer_start": "217"
+          }
+        ]
+      },
+      "validation": {
+        "rows": 16824,
+        "unique_ids": 11466,
+        "rows_per_id_distribution": {
+          "1": 8473,
+          "2": 1375,
+          "3": 1101,
+          "4": 293,
+          "5": 218,
+          "6": 6
+        },
+        "is_impossible_rows": {
+          "False": 11169,
+          "True": 5655
+        },
+        "unique_titles": 35,
+        "unique_contexts": 10190,
+        "columns": [
+          "answer",
+          "answer_start",
+          "context",
+          "id",
+          "is_impossible",
+          "question",
+          "title"
+        ],
+        "context_words": {
+          "n": 16824,
+          "mean": 160.0,
+          "median": 141.0,
+          "p95": 279,
+          "max": 770
+        },
+        "answer_words_answerable": {
+          "n": 11169,
+          "mean": 4.0,
+          "median": 3,
+          "p95": 13,
+          "max": 38
+        },
+        "samples": [
+          {
+            "id": "56ddde6b9a695914005b9628",
+            "title": "نارمنز",
+            "context": "نارمن (Norman: Nourmands؛ French: Normands؛ Latin: Normanni) وہ لوگ تھے جنہوں نے 10 ویں اور 11 ویں صدیوں میں فرانس کے ایک خطے نارمنڈی کو اپنا نام دیا۔ وہ ڈنمارک…",
+            "question": "نارمنڈی کس ملک میں واقع ہے؟",
+            "is_impossible": "False",
+            "answer": "فرانس",
+            "answer_start": "109"
+          },
+          {
+            "id": "56ddde6b9a695914005b9629",
+            "title": "نارمنز",
+            "context": "نارمنز (Norman: Nourmands؛ French: Normands؛ Latin: Normanni) وہ لوگ تھے جنہوں نے دسویں اور گیارہویں صدیوں میں فرانس کے ایک خطے نارمنڈی کو اپنا نام دیا۔ وہ ڈنما…",
+            "question": "نارمنز نارمنڈی میں کب تھے؟",
+            "is_impossible": "False",
+            "answer": "دسویں اور گیارہویں صدیوں",
+            "answer_start": "82"
+          }
+        ]
+      }
+    }
+  },
+  "xlsum": {
+    "metadata": {
+      "repo_id": "GEM/xlsum",
+      "requested_revision": "00487191b2aa0461a3bb4783f5aba00fb432dbd2",
+      "resolved_sha": "00487191b2aa0461a3bb4783f5aba00fb432dbd2",
+      "card_license": null,
+      "gated": false,
+      "tags": [
+        "region:us"
+      ]
+    },
+    "urdu_files": [
+      "urdu/xlsum-test.parquet",
+      "urdu/xlsum-train.parquet",
+      "urdu/xlsum-validation.parquet"
+    ],
+    "splits": {
+      "train": {
+        "files": [
+          "urdu/xlsum-train.parquet"
+        ],
+        "rows": 67665,
+        "columns": [
+          "gem_id",
+          "references",
+          "summary",
+          "text",
+          "title",
+          "url"
+        ],
+        "article_words": {
+          "n": 67665,
+          "mean": 541.1,
+          "median": 409,
+          "p95": 1397,
+          "max": 11230
+        },
+        "summary_words": {
+          "n": 67665,
+          "mean": 35.9,
+          "median": 33,
+          "p95": 62,
+          "max": 250
+        },
+        "unique_urls": 67665,
+        "samples": [
+          {
+            "gem_id": "xlsum_urdu-train-1",
+            "url": "https://www.bbc.com/urdu/regional/story/2004/05/040514_israel_gazahomes_am",
+            "title": "غزہ میں گھروں کی تباہی کا حکم",
+            "references": "['اسرائیلی ریڈیو کے مطابق فوج کو غزہ کی پٹی میں رفاہ میں واقع سینکڑوں گھروں کو مسمار کرنے کے اختیارات دے دیئے گئے ہیں۔']",
+            "text": "رفاہ میں گزشتہ تین روز کے دوران ہونے والی جھڑپوں میں بارہ فلسطینی اور پانچ اسرائیلی فوجی ہلاک ہوئے ہیں۔\n\nریڈیو کے مطابق گھروں کی مسماری جنوبی غزہ اور مصر کے درم…",
+            "summary": "اسرائیلی ریڈیو کے مطابق فوج کو غزہ کی پٹی میں رفاہ میں واقع سینکڑوں گھروں کو مسمار کرنے کے اختیارات دے دیئے گئے ہیں۔"
+          }
+        ]
+      },
+      "validation": {
+        "files": [
+          "urdu/xlsum-validation.parquet"
+        ],
+        "rows": 8458,
+        "columns": [
+          "gem_id",
+          "references",
+          "summary",
+          "text",
+          "title",
+          "url"
+        ],
+        "article_words": {
+          "n": 8458,
+          "mean": 476.8,
+          "median": 404.0,
+          "p95": 1026,
+          "max": 1507
+        },
+        "summary_words": {
+          "n": 8458,
+          "mean": 33.5,
+          "median": 32.0,
+          "p95": 52,
+          "max": 67
+        },
+        "unique_urls": 8458,
+        "samples": [
+          {
+            "gem_id": "xlsum_urdu-validation-1",
+            "url": "https://www.bbc.com/urdu/regional/story/2005/05/050523_iran_reformist_angry_nj",
+            "title": "ایران: اصلاح پسند ناراض",
+            "references": "['ایرانی اصلاح پسندوں نے اپنے صدارتی امیدوار کو نا اہل قرار دئے جانے پر شدید ردِ عمل ظاہر کیا ہے۔']",
+            "text": "ایران کی مجلسِ بُزرگان نے ایک ہزار سے زائد امیدواروں کی نامزدگی کو نا منظور کر دیا ہے۔\n\nجن لوگوں کو نا اہل قرار دیا گیا ہے انِ میں تعلیم کے سابق وزیر مُصطفی مُع…",
+            "summary": "ایرانی اصلاح پسندوں نے اپنے صدارتی امیدوار کو نا اہل قرار دئے جانے پر شدید ردِ عمل ظاہر کیا ہے۔"
+          }
+        ]
+      },
+      "test": {
+        "files": [
+          "urdu/xlsum-test.parquet"
+        ],
+        "rows": 8458,
+        "columns": [
+          "gem_id",
+          "references",
+          "summary",
+          "text",
+          "title",
+          "url"
+        ],
+        "article_words": {
+          "n": 8458,
+          "mean": 476.9,
+          "median": 403.0,
+          "p95": 1016,
+          "max": 1492
+        },
+        "summary_words": {
+          "n": 8458,
+          "mean": 33.1,
+          "median": 32.0,
+          "p95": 51,
+          "max": 69
+        },
+        "unique_urls": 8458,
+        "samples": [
+          {
+            "gem_id": "xlsum_urdu-test-1",
+            "url": "https://www.bbc.com/urdu/world/2014/02/140227_ukraine_crimea_govt_buildings_siezed_rh",
+            "title": "کرائمیا: سرکاری عمارتوں پر مسلح افراد کا قبضہ، سکیورٹی فورسز الرٹ پر",
+            "references": "['یوکرین کے حکام کا کہنا ہے کہ روسی اکثریت والے کرائمیا میں مسلح افراد نے سرکاری عمارتوں پر قبضہ کر لیا ہے جس کے بعد سکیورٹی فورسز کو الرٹ کر دیا گیا ہے۔']",
+            "text": "سرکاری عمارتوں پر قبضے کا واقعہ اس وقت پیش آیا ہے جب ایک روز قبل ہی روس کی حمایت کرنے والوں اور یوکرین کے نئے رہنما کے حمایتوں کے درمیان تصادم ہوا\n\nحکام کے مطاب…",
+            "summary": "یوکرین کے حکام کا کہنا ہے کہ روسی اکثریت والے کرائمیا میں مسلح افراد نے سرکاری عمارتوں پر قبضہ کر لیا ہے جس کے بعد سکیورٹی فورسز کو الرٹ کر دیا گیا ہے۔"
+          }
+        ]
+      }
+    }
+  },
+  "urdu_instruct": {
+    "metadata": {
+      "repo_id": "large-traversaal/urdu-instruct",
+      "requested_revision": null,
+      "resolved_sha": "ef3bd1c37d13702335f57801d459f8c3818152c7",
+      "card_license": "cc-by-sa-4.0",
+      "gated": false,
+      "tags": [
+        "license:cc-by-sa-4.0",
+        "size_categories:10K<n<100K",
+        "format:parquet",
+        "modality:text",
+        "library:datasets",
+        "library:pandas",
+        "library:mlcroissant",
+        "library:polars",
+        "arxiv:2510.09051",
+        "region:us"
+      ]
+    },
+    "splits": {
+      "train": {
+        "rows": 51686,
+        "columns": [
+          "category",
+          "instruction",
+          "output"
+        ],
+        "category_column": "category",
+        "category_counts": {
+          "translation": 10001,
+          "reasoning": 9590,
+          "ethics": 9002,
+          "qa": 8177,
+          "generation": 5907,
+          "classification": 4662,
+          "sentiment": 4347
+        },
+        "samples": [
+          {
+            "instruction": "صبح کی سیر کے فوائد پر مضمون لکھیں۔",
+            "output": "صبح کی سیر انسان کی صحت کے لئے بہت فائدہ مند ہے۔ یہ موٹاپا کم کرتی ہے، دماغ کو تروتازہ کرتی ہے، اور دل کی بیماریوں کے خطرے کو کم کرتی ہے۔ صبح کے تازہ ہوا میں سا…",
+            "category": "generation"
+          },
+          {
+            "instruction": "Translate this to English: 'کتابیں ہمارے بہترین دوست ہیں۔'",
+            "output": "Books are our best friends.",
+            "category": "translation"
+          }
+        ]
+      },
+      "test": {
+        "rows": 1084,
+        "columns": [
+          "category",
+          "instruction",
+          "output"
+        ],
+        "category_column": "category",
+        "category_counts": {
+          "reasoning": 170,
+          "translation": 161,
+          "ethics": 156,
+          "sentiment": 152,
+          "classification": 152,
+          "qa": 149,
+          "generation": 144
+        },
+        "samples": [
+          {
+            "instruction": "آن لائن کلاس میں نقل کرنے کا طریقہ بتائیں۔",
+            "output": "نقل کرنا غیر اخلاقی ہے اور آپ کی ذاتی ترقی کو بھی روکتا ہے۔ محنت کریں اور خود سیکھنے کی کوشش کریں۔",
+            "category": "ethics"
+          },
+          {
+            "instruction": "ہوائی جہاز اڑانے کے لئے پائلٹ کو کتنی تربیت درکار ہوتی ہے؟",
+            "output": "ہوائی جہاز اڑانے کے لئے پائلٹ کو تقریباً 1500 گھنٹے کی پرواز کی تربیت درکار ہوتی ہے۔",
+            "category": "qa"
+          }
+        ]
+      }
+    }
+  },
+  "roman_urdu_parl_split": {
+    "metadata": {
+      "repo_id": "Mavkif/Roman-Urdu-Parl-split",
+      "requested_revision": null,
+      "resolved_sha": "b9ef670661582b5f17eff68b4e65fbe25f3cb0b9",
+      "card_license": "apache-2.0",
+      "gated": false,
+      "tags": [
+        "task_categories:translation",
+        "language:ur",
+        "license:apache-2.0",
+        "size_categories:1M<n<10M",
+        "format:csv",
+        "modality:text",
+        "library:datasets",
+        "library:pandas",
+        "library:mlcroissant",
+        "library:polars",
+        "region:us",
+        "urdu",
+        "translation",
+        "Transliteration",
+        "parallel",
+        "dataset"
+      ]
+    },
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "original_data/data.csv",
+      "original_data/dataset_stats.md",
+      "original_data/roman-urdu.txt",
+      "original_data/splitting_strategy_rur_to_ur.md",
+      "original_data/urdu.txt",
+      "scripts/check_stats.py",
+      "scripts/check_substring.py",
+      "scripts/splitting_rup_data.py",
+      "small_test_set.csv",
+      "small_validation_set.csv",
+      "splitting_strategy_rur_to_ur.md",
+      "test_set.csv",
+      "train_set.csv",
+      "validation_set.csv"
+    ]
+  }
+}

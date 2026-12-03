@@ -1,0 +1,413 @@
+{
+  "protocol": "Group 12 Roman Urdu pilot v1",
+  "models": {
+    "transliterator": {
+      "id": "Mavkif/m2m100_rup_rur_to_ur",
+      "revision": "e723a8df73c09e6f06dc518bbba3ee9c13b0cc93"
+    },
+    "transliterator_tokenizer": {
+      "id": "Mavkif/m2m100_rup_tokenizer_both",
+      "revision": "60692f83ff18639a2e8973940d93ba35a488c8ee"
+    },
+    "assistant": {
+      "id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+    }
+  },
+  "environment": {
+    "python": "3.13.16",
+    "cuda": "13.0",
+    "gpu": "Tesla T4",
+    "packages": {
+      "torch": "2.11.0+cu130",
+      "transformers": "4.57.6",
+      "huggingface-hub": "0.36.0",
+      "accelerate": "1.12.0",
+      "sentencepiece": "0.2.1",
+      "rouge-score": "0.1.2"
+    }
+  },
+  "decoding": {
+    "dtype": "float16",
+    "do_sample": false,
+    "num_beams": 1,
+    "max_input_and_new_tokens": {
+      "transliteration": [
+        256,
+        256
+      ],
+      "qa": [
+        2048,
+        48
+      ],
+      "summary": [
+        4096,
+        256
+      ]
+    }
+  },
+  "metrics": {
+    "transliteration": {
+      "n": 13,
+      "exact_match_pct": 38.46153846153847,
+      "cer_pct": 3.225806451612903,
+      "wer_pct": 11.224489795918368,
+      "script_check_failures": 0,
+      "output_cap_hits": 0
+    },
+    "paired_downstream": {
+      "qa": {
+        "n": 2,
+        "skipped_roman_handoffs": 0,
+        "generated_urdu_pct": {
+          "exact_match": 50.0,
+          "token_f1": 57.14285714285714
+        },
+        "reference_urdu_pct": {
+          "exact_match": 50.0,
+          "token_f1": 62.5
+        }
+      },
+      "summary": {
+        "n": 2,
+        "skipped_roman_handoffs": 0,
+        "generated_urdu_pct": {
+          "rouge1_f1": 71.19815668202764,
+          "rouge2_f1": 54.50928381962865,
+          "rougeL_f1": 60.48387096774193
+        },
+        "reference_urdu_pct": {
+          "rouge1_f1": 71.19815668202764,
+          "rouge2_f1": 54.50928381962865,
+          "rougeL_f1": 60.48387096774193
+        }
+      }
+    }
+  },
+  "transliteration_probes": [
+    {
+      "id": "spelling-1",
+      "roman": "Aap kal kahan ja rahe hain?",
+      "reference_urdu": "آپ کل کہاں جا رہے ہیں؟",
+      "transliteration": {
+        "text": "آپ کل کہاں جا رہے ہیں?",
+        "script_ok": true,
+        "reached_output_cap": false,
+        "ready_for_assistant": true
+      },
+      "scores": {
+        "exact_match": true,
+        "character_edits": 0,
+        "reference_characters": 21,
+        "word_edits": 0,
+        "reference_words": 6
+      }
+    },
+    {
+      "id": "spelling-2",
+      "roman": "Ap kl kahan ja rahay hen?",
+      "reference_urdu": "آپ کل کہاں جا رہے ہیں؟",
+      "transliteration": {
+        "text": "آپ کل کہاں جا رہے ہین?",
+        "script_ok": true,
+        "reached_output_cap": false,
+        "ready_for_assistant": true
+      },
+      "scores": {
+        "exact_match": false,
+        "character_edits": 1,
+        "reference_characters": 21,
+        "word_edits": 1,
+        "reference_words": 6
+      }
+    },
+    {
+      "id": "place",
+      "roman": "Quetta mein aaj barish hui.",
+      "reference_urdu": "کوئٹہ میں آج بارش ہوئی۔",
+      "transliteration": {
+        "text": "کوئٹہ میں آج بارش ہوئی.",
+        "script_ok": true,
+        "reached_output_cap": false,
+        "ready_for_assistant": true
+      },
+      "scores": {
+        "exact_match": true,
+        "character_edits": 0,
+        "reference_characters": 22,
+        "word_edits": 0,
+        "reference_words": 5
+      }
+    },
+    {
+      "id": "name",
+      "roman": "Ayesha ne kitab wapas kar di.",
+      "reference_urdu": "عائشہ نے کتاب واپس کر دی۔",
+      "transliteration": {
+        "text": "عیشہ نے کتاب واپس کردی.",
+        "script_ok": true,
+        "reached_output_cap": false,
+        "ready_for_assistant": true
+      },
+      "scores": {
+        "exact_match": false,
+        "character_edits": 3,
+        "reference_characters": 24,
+        "word_edits": 3,
+        "reference_words": 6
+      }
+    },
+    {
+      "id": "date",
+      "roman": "Ijlas 23 November 2026 ko hai.",
+      "reference_urdu": "اجلاس 23 نومبر 2026 کو ہے۔",
+      "transliteration": {
+        "text": "اجلاس 23 نومبر 2026 کو ہے.",
+        "script_ok": true,
+        "reached_output_cap": false,
+        "ready_for_assistant": true
+      },
+      "scores": {
+        "exact_match": true,
+        "character_edits": 0,
+        "reference_characters": 25,
+        "word_edits": 0,
+        "reference_words": 6
+      }
+    },
+    {
+      "id": "negation",
+      "roman": "Us ne yeh baat nahin kahi.",
+      "reference_urdu": "اس نے یہ بات نہیں کہی۔",
+      "transliteration": {
+        "text": "اس نے یہ بات نهیں کہی.",
+        "script_ok": true,
+        "reached_output_cap": false,
+        "ready_for_assistant": true
+      },
+      "scores": {
+        "exact_match": false,
+        "character_edits": 1,
+        "reference_characters": 21,
+        "word_edits": 1,
+        "reference_words": 6
+      }
+    },
+    {
+      "id": "aspiration",
+      "roman": "Bachay chhat par kharay thay.",
+      "reference_urdu": "بچے چھت پر کھڑے تھے۔",
+      "transliteration": {
+        "text": "بچے چھت پر کھرےتھے.",
+        "script_ok": true,
+        "reached_output_cap": false,
+        "ready_for_assistant": true
+      },
+      "scores": {
+        "exact_match": false,
+        "character_edits": 2,
+        "reference_characters": 19,
+        "word_edits": 2,
+        "reference_words": 5
+      }
+    },
+    {
+      "id": "number",
+      "roman": "Purani bus mein 28 musafir thay.",
+      "reference_urdu": "پرانی بس میں 28 مسافر تھے۔",
+      "transliteration": {
+        "text": "پرانی بس میں 28 مسافر ہيں.",
+        "script_ok": true,
+        "reached_output_cap": false,
+        "ready_for_assistant": true
+      },
+      "scores": {
+        "exact_match": false,
+        "character_edits": 3,
+        "reference_characters": 25,
+        "word_edits": 1,
+        "reference_words": 6
+      }
+    },
+    {
+      "id": "instruction",
+      "roman": "Is khabar ka mukhtasar khulasa likhein.",
+      "reference_urdu": "اس خبر کا مختصر خلاصہ لکھیں۔",
+      "transliteration": {
+        "text": "اس خبر کا مختصر خلاصہ لکھیں.",
+        "script_ok": true,
+        "reached_output_cap": false,
+        "ready_for_assistant": true
+      },
+      "scores": {
+        "exact_match": true,
+        "character_edits": 0,
+        "reference_characters": 27,
+        "word_edits": 0,
+        "reference_words": 6
+      }
+    }
+  ],
+  "paired_task_cases": [
+    {
+      "id": "qa-answerable",
+      "task": "qa",
+      "is_impossible": false,
+      "roman": "Numayish kis din khule gi?",
+      "reference_urdu": "نمائش کس دن کھلے گی؟",
+      "context_urdu": "فنون کی نمائش جمعرات کو کھلے گی اور اتوار تک جاری رہے گی۔",
+      "answer_or_summary": "جمعرات",
+      "transliteration": {
+        "text": "نمائیش کس دن کھلے گی?",
+        "script_ok": true,
+        "reached_output_cap": false,
+        "ready_for_assistant": true
+      },
+      "transliteration_scores": {
+        "exact_match": false,
+        "character_edits": 1,
+        "reference_characters": 19,
+        "word_edits": 1,
+        "reference_words": 5
+      },
+      "generated_urdu_run": {
+        "prediction": "فنون کی نمائش جمعرات کو کھلے گی اور اتوار تک جاری رہے گی۔",
+        "source_truncated": false,
+        "reached_output_cap": false
+      },
+      "reference_urdu_run": {
+        "prediction": "فنون کی نمائش جمعرات کو کھلے گی۔",
+        "source_truncated": false,
+        "reached_output_cap": false
+      },
+      "generated_urdu_scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.14285714285714285
+      },
+      "reference_urdu_scores": {
+        "exact_match": 0.0,
+        "token_f1": 0.25
+      }
+    },
+    {
+      "id": "qa-unanswerable",
+      "task": "qa",
+      "is_impossible": true,
+      "roman": "Darya par pul kis saal bana?",
+      "reference_urdu": "دریا پر پل کس سال بنا؟",
+      "context_urdu": "دریا پر بنے پل سے روزانہ کئی بسیں گزرتی ہیں۔",
+      "answer_or_summary": "متن میں اس سوال کا جواب موجود نہیں ہے۔",
+      "transliteration": {
+        "text": "دریا پر پال کس سال بنا?",
+        "script_ok": true,
+        "reached_output_cap": false,
+        "ready_for_assistant": true
+      },
+      "transliteration_scores": {
+        "exact_match": false,
+        "character_edits": 1,
+        "reference_characters": 21,
+        "word_edits": 1,
+        "reference_words": 6
+      },
+      "generated_urdu_run": {
+        "prediction": "متن میں اس سوال کا جواب موجود نہیں ہے۔",
+        "source_truncated": false,
+        "reached_output_cap": false
+      },
+      "reference_urdu_run": {
+        "prediction": "متن میں اس سوال کا جواب موجود نہیں ہے۔",
+        "source_truncated": false,
+        "reached_output_cap": false
+      },
+      "generated_urdu_scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0
+      },
+      "reference_urdu_scores": {
+        "exact_match": 1.0,
+        "token_f1": 1.0
+      }
+    },
+    {
+      "id": "summary-school",
+      "task": "summary",
+      "roman": "Multan mein ek naye school ka iftitah hua. School mein 200 talaba ke liye gunjaish hai.",
+      "reference_urdu": "ملتان میں ایک نئے اسکول کا افتتاح ہوا۔ اسکول میں 200 طلبہ کے لیے گنجائش ہے۔",
+      "answer_or_summary": "ملتان میں 200 طلبہ کی گنجائش والے نئے اسکول کا افتتاح ہوا۔",
+      "transliteration": {
+        "text": "ملتان میں ایک نئے اسکول کا افتتاح ہوا. سکول میں 200 طلبہ کے لیے گنجائش ہے.",
+        "script_ok": true,
+        "reached_output_cap": false,
+        "ready_for_assistant": true
+      },
+      "transliteration_scores": {
+        "exact_match": false,
+        "character_edits": 1,
+        "reference_characters": 73,
+        "word_edits": 1,
+        "reference_words": 16
+      },
+      "generated_urdu_run": {
+        "prediction": "ملتان میں ایک نئے اسکول کا افتتاح ہوا۔ سکول میں 200 طلبہ کے لیے گنجائش ہے۔",
+        "source_truncated": false,
+        "reached_output_cap": false
+      },
+      "reference_urdu_run": {
+        "prediction": "ملتان میں ایک نئے اسکول کا افتتاح ہوا۔ اسکول میں 200 طلبہ کے لیے گنجائش ہے۔",
+        "source_truncated": false,
+        "reached_output_cap": false
+      },
+      "generated_urdu_scores": {
+        "rouge1_f1": 0.7142857142857143,
+        "rouge2_f1": 0.5384615384615385,
+        "rougeL_f1": 0.5
+      },
+      "reference_urdu_scores": {
+        "rouge1_f1": 0.7142857142857143,
+        "rouge2_f1": 0.5384615384615385,
+        "rougeL_f1": 0.5
+      }
+    },
+    {
+      "id": "summary-bus",
+      "task": "summary",
+      "roman": "Peshawar mein peer se bus ka naya rasta shuru hoga. Yeh rasta railway station ko bazar se milaye ga.",
+      "reference_urdu": "پشاور میں پیر سے بس کا نیا راستہ شروع ہوگا۔ یہ راستہ ریلوے اسٹیشن کو بازار سے ملائے گا۔",
+      "answer_or_summary": "پشاور میں پیر سے نئی بس سروس ریلوے اسٹیشن کو بازار سے ملائے گی۔",
+      "transliteration": {
+        "text": "پشاور میں پیر سے بس کا نیا راستہ شروع ہوگا. یہ راستہ ریلوے اسٹیشن کو بازار سے ملائے گا.",
+        "script_ok": true,
+        "reached_output_cap": false,
+        "ready_for_assistant": true
+      },
+      "transliteration_scores": {
+        "exact_match": true,
+        "character_edits": 0,
+        "reference_characters": 85,
+        "word_edits": 0,
+        "reference_words": 19
+      },
+      "generated_urdu_run": {
+        "prediction": "پشاور میں پیر سے بس کا نیا راستہ شروع ہوگا۔ ریلوے اسٹیشن کو بازار سے ملائے گا۔",
+        "source_truncated": false,
+        "reached_output_cap": false
+      },
+      "reference_urdu_run": {
+        "prediction": "پشاور میں پیر سے بس کا نیا راستہ شروع ہوگا۔ ریلوے اسٹیشن کو بازار سے ملائے گا۔",
+        "source_truncated": false,
+        "reached_output_cap": false
+      },
+      "generated_urdu_scores": {
+        "rouge1_f1": 0.7096774193548386,
+        "rouge2_f1": 0.5517241379310345,
+        "rougeL_f1": 0.7096774193548386
+      },
+      "reference_urdu_scores": {
+        "rouge1_f1": 0.7096774193548386,
+        "rouge2_f1": 0.5517241379310345,
+        "rougeL_f1": 0.7096774193548386
+      }
+    }
+  ]
+}

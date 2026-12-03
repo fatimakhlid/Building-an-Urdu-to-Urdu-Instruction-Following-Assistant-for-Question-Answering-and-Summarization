@@ -1,0 +1,286 @@
+{
+  "v1": {
+    "protocol": "v1",
+    "summary": {
+      "n": 13,
+      "exact_match_pct": 38.46153846153847,
+      "cer_pct": 3.225806451612903,
+      "cer_nospace_pct": 3.459119496855346,
+      "wer_pct": 11.224489795918368
+    },
+    "items": [
+      {
+        "id": "spelling-1",
+        "exact_match": true,
+        "character_edits": 0,
+        "reference_characters": 21,
+        "character_edits_nospace": 0,
+        "reference_characters_nospace": 16,
+        "word_edits": 0,
+        "reference_words": 6
+      },
+      {
+        "id": "spelling-2",
+        "exact_match": false,
+        "character_edits": 1,
+        "reference_characters": 21,
+        "character_edits_nospace": 1,
+        "reference_characters_nospace": 16,
+        "word_edits": 1,
+        "reference_words": 6
+      },
+      {
+        "id": "place",
+        "exact_match": true,
+        "character_edits": 0,
+        "reference_characters": 22,
+        "character_edits_nospace": 0,
+        "reference_characters_nospace": 18,
+        "word_edits": 0,
+        "reference_words": 5
+      },
+      {
+        "id": "name",
+        "exact_match": false,
+        "character_edits": 3,
+        "reference_characters": 24,
+        "character_edits_nospace": 2,
+        "reference_characters_nospace": 19,
+        "word_edits": 3,
+        "reference_words": 6
+      },
+      {
+        "id": "date",
+        "exact_match": true,
+        "character_edits": 0,
+        "reference_characters": 25,
+        "character_edits_nospace": 0,
+        "reference_characters_nospace": 20,
+        "word_edits": 0,
+        "reference_words": 6
+      },
+      {
+        "id": "negation",
+        "exact_match": false,
+        "character_edits": 1,
+        "reference_characters": 21,
+        "character_edits_nospace": 1,
+        "reference_characters_nospace": 16,
+        "word_edits": 1,
+        "reference_words": 6
+      },
+      {
+        "id": "aspiration",
+        "exact_match": false,
+        "character_edits": 2,
+        "reference_characters": 19,
+        "character_edits_nospace": 1,
+        "reference_characters_nospace": 15,
+        "word_edits": 2,
+        "reference_words": 5
+      },
+      {
+        "id": "number",
+        "exact_match": false,
+        "character_edits": 3,
+        "reference_characters": 25,
+        "character_edits_nospace": 3,
+        "reference_characters_nospace": 20,
+        "word_edits": 1,
+        "reference_words": 6
+      },
+      {
+        "id": "instruction",
+        "exact_match": true,
+        "character_edits": 0,
+        "reference_characters": 27,
+        "character_edits_nospace": 0,
+        "reference_characters_nospace": 22,
+        "word_edits": 0,
+        "reference_words": 6
+      },
+      {
+        "id": "qa-answerable",
+        "exact_match": false,
+        "character_edits": 1,
+        "reference_characters": 19,
+        "character_edits_nospace": 1,
+        "reference_characters_nospace": 15,
+        "word_edits": 1,
+        "reference_words": 5
+      },
+      {
+        "id": "qa-unanswerable",
+        "exact_match": false,
+        "character_edits": 1,
+        "reference_characters": 21,
+        "character_edits_nospace": 1,
+        "reference_characters_nospace": 16,
+        "word_edits": 1,
+        "reference_words": 6
+      },
+      {
+        "id": "summary-school",
+        "exact_match": false,
+        "character_edits": 1,
+        "reference_characters": 73,
+        "character_edits_nospace": 1,
+        "reference_characters_nospace": 58,
+        "word_edits": 1,
+        "reference_words": 16
+      },
+      {
+        "id": "summary-bus",
+        "exact_match": true,
+        "character_edits": 0,
+        "reference_characters": 85,
+        "character_edits_nospace": 0,
+        "reference_characters_nospace": 67,
+        "word_edits": 0,
+        "reference_words": 19
+      }
+    ]
+  },
+  "v2": {
+    "protocol": "v2",
+    "summary": {
+      "n": 13,
+      "exact_match_pct": 46.15384615384615,
+      "cer_pct": 2.977667493796526,
+      "cer_nospace_pct": 3.1446540880503147,
+      "wer_pct": 10.204081632653061
+    },
+    "items": [
+      {
+        "id": "spelling-1",
+        "exact_match": true,
+        "character_edits": 0,
+        "reference_characters": 21,
+        "character_edits_nospace": 0,
+        "reference_characters_nospace": 16,
+        "word_edits": 0,
+        "reference_words": 6
+      },
+      {
+        "id": "spelling-2",
+        "exact_match": false,
+        "character_edits": 1,
+        "reference_characters": 21,
+        "character_edits_nospace": 1,
+        "reference_characters_nospace": 16,
+        "word_edits": 1,
+        "reference_words": 6
+      },
+      {
+        "id": "place",
+        "exact_match": true,
+        "character_edits": 0,
+        "reference_characters": 22,
+        "character_edits_nospace": 0,
+        "reference_characters_nospace": 18,
+        "word_edits": 0,
+        "reference_words": 5
+      },
+      {
+        "id": "name",
+        "exact_match": false,
+        "character_edits": 3,
+        "reference_characters": 24,
+        "character_edits_nospace": 2,
+        "reference_characters_nospace": 19,
+        "word_edits": 3,
+        "reference_words": 6
+      },
+      {
+        "id": "date",
+        "exact_match": true,
+        "character_edits": 0,
+        "reference_characters": 25,
+        "character_edits_nospace": 0,
+        "reference_characters_nospace": 20,
+        "word_edits": 0,
+        "reference_words": 6
+      },
+      {
+        "id": "negation",
+        "exact_match": true,
+        "character_edits": 0,
+        "reference_characters": 21,
+        "character_edits_nospace": 0,
+        "reference_characters_nospace": 16,
+        "word_edits": 0,
+        "reference_words": 6
+      },
+      {
+        "id": "aspiration",
+        "exact_match": false,
+        "character_edits": 2,
+        "reference_characters": 19,
+        "character_edits_nospace": 1,
+        "reference_characters_nospace": 15,
+        "word_edits": 2,
+        "reference_words": 5
+      },
+      {
+        "id": "number",
+        "exact_match": false,
+        "character_edits": 3,
+        "reference_characters": 25,
+        "character_edits_nospace": 3,
+        "reference_characters_nospace": 20,
+        "word_edits": 1,
+        "reference_words": 6
+      },
+      {
+        "id": "instruction",
+        "exact_match": true,
+        "character_edits": 0,
+        "reference_characters": 27,
+        "character_edits_nospace": 0,
+        "reference_characters_nospace": 22,
+        "word_edits": 0,
+        "reference_words": 6
+      },
+      {
+        "id": "qa-answerable",
+        "exact_match": false,
+        "character_edits": 1,
+        "reference_characters": 19,
+        "character_edits_nospace": 1,
+        "reference_characters_nospace": 15,
+        "word_edits": 1,
+        "reference_words": 5
+      },
+      {
+        "id": "qa-unanswerable",
+        "exact_match": false,
+        "character_edits": 1,
+        "reference_characters": 21,
+        "character_edits_nospace": 1,
+        "reference_characters_nospace": 16,
+        "word_edits": 1,
+        "reference_words": 6
+      },
+      {
+        "id": "summary-school",
+        "exact_match": false,
+        "character_edits": 1,
+        "reference_characters": 73,
+        "character_edits_nospace": 1,
+        "reference_characters_nospace": 58,
+        "word_edits": 1,
+        "reference_words": 16
+      },
+      {
+        "id": "summary-bus",
+        "exact_match": true,
+        "character_edits": 0,
+        "reference_characters": 85,
+        "character_edits_nospace": 0,
+        "reference_characters_nospace": 67,
+        "word_edits": 0,
+        "reference_words": 19
+      }
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+Project root: /home/beown/Downloads/group12/Group-12
+Output dir:   /home/beown/Downloads/group12/Group-12/results_v2/phase1_rescored_historical
+Frozen files verified: [('frozen/uqa_eval_100.jsonl', True), ('frozen/xlsum_urdu_test_50.jsonl', True)]
+Loaded historical runs: qwen, llama, alif
+Parity v1/strict vs archived metrics for qwen: OK
+Parity v1/strict vs archived metrics for llama: OK
+Parity v1/strict vs archived metrics for alif: OK
+Parity v1 vs archived Roman pilot: OK
+# Phase 1 — Historical re-scoring summary
+
+Parity with archived metrics (v1/strict): **PASS**
+
+## QA, primary slice (excluding_original_smoke) — point estimate [95% bootstrap CI]
+
+| System | Variant | Overall F1 | EM | HasAns F1 | NoAns acc |
+|---|---|---|---|---|---|
+| qwen | v1_strict | 34.46 [25.74, 43.80] | 30.53 [21.05, 40.00] | 7.95 [4.05, 12.49] | 60.42 [45.83, 75.00] |
+| qwen | v2_strict | 34.46 [25.74, 43.80] | 30.53 [21.05, 40.00] | 7.95 [4.05, 12.49] | 60.42 [45.83, 75.00] |
+| qwen | v2_lenient | 34.25 [25.53, 43.63] | 30.53 [21.05, 40.00] | 7.53 [3.63, 12.06] | 60.42 [45.83, 75.00] |
+| llama | v1_strict | 51.57 [42.85, 60.42] | 37.89 [28.42, 47.37] | 57.44 [47.18, 67.81] | 45.83 [31.25, 60.42] |
+| llama | v2_strict | 51.57 [42.85, 60.42] | 37.89 [28.42, 47.37] | 57.44 [47.18, 67.81] | 45.83 [31.25, 60.42] |
+| llama | v2_lenient | 53.60 [44.74, 62.46] | 38.95 [29.47, 48.42] | 61.53 [51.41, 71.47] | 45.83 [31.25, 60.42] |
+| alif | v1_strict | 13.59 [8.73, 19.17] | 6.32 [2.11, 11.58] | 16.84 [11.25, 23.21] | 10.42 [2.08, 18.75] |
+| alif | v2_strict | 13.59 [8.73, 19.17] | 6.32 [2.11, 11.58] | 16.84 [11.25, 23.21] | 10.42 [2.08, 18.75] |
+| alif | v2_lenient | 18.26 [12.26, 25.00] | 10.53 [5.26, 16.84] | 22.02 [14.48, 30.51] | 14.58 [6.25, 25.00] |
+| always_abstain | v1_strict | 50.53 [40.00, 61.05] | 50.53 [40.00, 61.05] | 0.00 [0.00, 0.00] | 100.00 [100.00, 100.00] |
+| always_abstain | v2_strict | 50.53 [40.00, 61.05] | 50.53 [40.00, 61.05] | 0.00 [0.00, 0.00] | 100.00 [100.00, 100.00] |
+| always_abstain | v2_lenient | 50.53 [40.00, 61.05] | 50.53 [40.00, 61.05] | 0.00 [0.00, 0.00] | 100.00 [100.00, 100.00] |
+
+## Summarisation ROUGE-L, primary slice — point estimate [95% CI]
+
+| System | v1 | v2 |
+|---|---|---|
+| qwen | 18.41 [16.69, 20.29] | 18.41 [16.69, 20.29] |
+| llama | 22.89 [20.52, 25.27] | 22.89 [20.52, 25.27] |
+| alif | 20.61 [18.33, 22.99] | 20.61 [18.33, 22.99] |
+| lead1 | 16.91 [14.50, 19.40] | 16.91 [14.50, 19.40] |
+| lead2 | 18.91 [16.91, 21.02] | 18.91 [16.91, 21.02] |
+
+## Paired comparisons (v2 strict), difference A − B in points
+
+| Metric | A | B | Diff | 95% CI | perm. p | Holm p |
+|---|---|---|---|---|---|---|
+| qa_token_f1 | llama | always_abstain | 1.05 | [-13.36, 15.26] | 0.8842 | 0.8842 |
+| qa_token_f1 | llama | qwen | 17.11 | [3.67, 29.74] | 0.0123 | 0.0369 |
+| qa_token_f1 | llama | alif | 37.98 | [28.56, 47.36] | 0.0001 | 0.0008 |
+| qa_token_f1 | qwen | always_abstain | -16.06 | [-24.83, -7.57] | 0.0013 | 0.0066 |
+| rougeL | llama | qwen | 4.48 | [2.04, 6.91] | 0.0011 | 0.0066 |
+| rougeL | llama | alif | 2.28 | [0.13, 4.33] | 0.0398 | 0.0796 |
+| rougeL | llama | lead1 | 5.98 | [3.25, 8.76] | 0.0001 | 0.0008 |
+| rougeL | llama | lead2 | 3.98 | [1.36, 6.65] | 0.0050 | 0.0200 |
+
+## Roman Urdu pilot transliteration (13 pairs)
+
+| Protocol | EM % | CER % | CER (no spaces) % | WER % |
+|---|---|---|---|---|
+| v1 | 38.46 | 3.23 | 3.46 | 11.22 |
+| v2 | 46.15 | 2.98 | 3.14 | 10.20 |
+
+QA items whose score changes across protocols: 16 (see protocol_changes_qa.jsonl)
+
+
+All outputs written to /home/beown/Downloads/group12/Group-12/results_v2/phase1_rescored_historical

@@ -1,0 +1,328 @@
+{
+  "run_id": "2fd2824082b547e4b69e6a6967c7880a",
+  "run_mode": "full",
+  "model_id": "large-traversaal/Alif-1.0-3B-Instruct",
+  "model_revision": "ca53dc2b1534ce67956158487deb1877a005b2c2",
+  "checkpoint": {
+    "file": "Alif-1.0-3B-Instruct-Q4_K_M.gguf",
+    "weight_format": "Q4_K_M GGUF dequantized by Transformers",
+    "runtime_dtype": "torch.float16",
+    "architecture": "Llama-3.2-3B",
+    "rope_scaling": {
+      "rope_type": "llama3",
+      "factor": 32.0,
+      "low_freq_factor": 1.0,
+      "high_freq_factor": 4.0,
+      "original_max_position_embeddings": 8192
+    },
+    "attention_backend": "sdpa",
+    "template_origin": "plain_completion",
+    "prompt_style": "plain_completion",
+    "template_sha256": null,
+    "template_date": "26 Jul 2024",
+    "eos_token_ids": [
+      128001,
+      128009
+    ],
+    "pad_token_id": 128004
+  },
+  "environment": {
+    "python": "3.13.16",
+    "cuda": "13.0",
+    "gpu": "Tesla T4",
+    "packages": {
+      "torch": "2.11.0+cu130",
+      "transformers": "4.57.6",
+      "accelerate": "1.15.0",
+      "huggingface-hub": "0.36.2",
+      "rouge-score": "0.1.2",
+      "gguf": "0.17.1"
+    }
+  },
+  "evaluation_files": {
+    "qa": {
+      "filename": "uqa_eval_100.jsonl",
+      "sha256": "c55bb6876d9806666d2bab36bae6400a7e702d6cb5e0199925f37d620c9306a0",
+      "available_rows": 100,
+      "source_dataset": "uqa/UQA",
+      "source_revision": "92455d5936280a83aa750edb12753f4a95488b7c",
+      "source_split": "train",
+      "evaluation_split": "held_out_train",
+      "selected_rows": 100
+    },
+    "summarization": {
+      "filename": "xlsum_urdu_test_50.jsonl",
+      "sha256": "8c68cdb10f6f542852e431b0dfb4020cbfc95ce5e11a09aef9c8f309feeb3960",
+      "available_rows": 50,
+      "source_dataset": "GEM/xlsum",
+      "source_revision": "00487191b2aa0461a3bb4783f5aba00fb432dbd2",
+      "source_config": "urdu",
+      "source_split": "test",
+      "evaluation_split": "test",
+      "selected_rows": 50
+    }
+  },
+  "original_smoke_ids": {
+    "qa": [
+      "56d37de759d6e41400146527",
+      "5728ce273acd2414000dfeed",
+      "5a3c96edcc5d22001a521e20",
+      "56f9eb0bf34c681400b0bedf",
+      "5a8ddf58df8bba001a0f9ce0"
+    ],
+    "summarization": [
+      "xlsum_urdu-test-7195",
+      "xlsum_urdu-test-3701",
+      "xlsum_urdu-test-6767",
+      "xlsum_urdu-test-2530",
+      "xlsum_urdu-test-6810"
+    ]
+  },
+  "llama_predictions_reaudited": false,
+  "prompts": {
+    "qa": {
+      "system": "سوال کا جواب دیے گئے متن میں تلاش کریں۔ اگر جواب موجود ہے تو متن سے مختصر جواب بعینہٖ نقل کریں، چاہے سوال اور متن کے الفاظ مختلف ہوں۔ صرف اردو رسم الخط میں جواب دیں اور کوئی وضاحت نہ دیں۔ اگر متن میں جواب کی کوئی واضح بنیاد نہ ہو تو صرف یہ جملہ لکھیں: متن میں اس سوال کا جواب موجود نہیں ہے۔",
+      "source_label": "متن:",
+      "suffix": "\n\nسوال: {question}\nمتن سے مختصر جواب:"
+    },
+    "summarization": {
+      "system": "خبر کا مرکزی واقعہ اور اہم ترین تفصیل اپنے الفاظ میں بیان کریں۔ صرف اردو رسم الخط میں ایک مختصر پیراگراف لکھیں جس میں ایک یا دو مکمل جملے ہوں۔ عنوان، فہرست، غیر ضروری اقتباس اور متن سے باہر کی معلومات شامل نہ کریں۔",
+      "source_label": "خبر:",
+      "suffix": "\n\nمرکزی خبر کا مختصر خلاصہ اردو میں لکھیں۔"
+    }
+  },
+  "requested_token_budgets": {
+    "qa": {
+      "input": 2048,
+      "output": 48
+    },
+    "summarization": {
+      "input": 4096,
+      "output": 256
+    }
+  },
+  "metric_scale": "0–100",
+  "metrics": {
+    "all_selected": {
+      "qa": {
+        "n": 100,
+        "exact_match": 6.0,
+        "token_f1": 13.36,
+        "answerable": {
+          "n": 50,
+          "exact_match": 2.0,
+          "token_f1": 16.72
+        },
+        "unanswerable": {
+          "n": 50,
+          "exact_match": 10.0,
+          "token_f1": 10.0
+        },
+        "false_abstentions": 10,
+        "answers_on_unanswerable": 45,
+        "always_abstain_em_and_f1": 50.0,
+        "diagnostics": {
+          "input_truncated": 0,
+          "max_new_tokens_stop": 44,
+          "oom_retries": 0,
+          "empty_predictions": 0,
+          "arabic_script_only_predictions": 78
+        }
+      },
+      "summarization": {
+        "n": 50,
+        "rouge1_f1": 27.9,
+        "rouge2_f1": 7.39,
+        "rougeL_f1": 20.41,
+        "diagnostics": {
+          "input_truncated": 1,
+          "max_new_tokens_stop": 3,
+          "oom_retries": 0,
+          "empty_predictions": 0,
+          "arabic_script_only_predictions": 50
+        }
+      }
+    },
+    "excluding_original_smoke": {
+      "qa": {
+        "n": 95,
+        "exact_match": 6.32,
+        "token_f1": 13.59,
+        "answerable": {
+          "n": 47,
+          "exact_match": 2.13,
+          "token_f1": 16.84
+        },
+        "unanswerable": {
+          "n": 48,
+          "exact_match": 10.42,
+          "token_f1": 10.42
+        },
+        "false_abstentions": 10,
+        "answers_on_unanswerable": 43,
+        "always_abstain_em_and_f1": 50.53,
+        "diagnostics": {
+          "input_truncated": 0,
+          "max_new_tokens_stop": 43,
+          "oom_retries": 0,
+          "empty_predictions": 0,
+          "arabic_script_only_predictions": 73
+        }
+      },
+      "summarization": {
+        "n": 45,
+        "rouge1_f1": 27.86,
+        "rouge2_f1": 7.36,
+        "rougeL_f1": 20.61,
+        "diagnostics": {
+          "input_truncated": 1,
+          "max_new_tokens_stop": 3,
+          "oom_retries": 0,
+          "empty_predictions": 0,
+          "arabic_script_only_predictions": 45
+        }
+      }
+    }
+  },
+  "comparison": {
+    "primary_slice": "excluding_original_smoke",
+    "reference_runs": {
+      "Qwen": {
+        "archive_member": "BOTH_MODES.zip/FULL_MODE/baseline_metrics.json",
+        "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "run_id": "9472f503531f4df8896d4d2b94dd8dff",
+        "precision": "FP16",
+        "scores": {
+          "all_selected": [
+            30.0,
+            33.74,
+            0.0,
+            7.48,
+            27.94,
+            7.77,
+            18.07
+          ],
+          "excluding_original_smoke": [
+            30.53,
+            34.46,
+            0.0,
+            7.95,
+            28.18,
+            8.06,
+            18.41
+          ]
+        }
+      },
+      "Llama": {
+        "archive_member": "lama_full_mode.zip/lama_full_mode/baseline_metrics.json",
+        "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+        "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+        "run_id": "836e6e85066c4e7fa97c1f83c741fa50",
+        "precision": "NF4 with FP16 compute",
+        "scores": {
+          "all_selected": [
+            38.0,
+            51.23,
+            30.0,
+            56.46,
+            31.27,
+            9.61,
+            22.48
+          ],
+          "excluding_original_smoke": [
+            37.89,
+            51.57,
+            29.79,
+            57.44,
+            31.65,
+            9.91,
+            22.89
+          ]
+        }
+      }
+    },
+    "slices": {
+      "excluding_original_smoke": {
+        "qa_n": 95,
+        "summary_n": 45,
+        "score_names": [
+          "QA EM",
+          "QA F1",
+          "Answerable QA EM",
+          "Answerable QA F1",
+          "ROUGE-1",
+          "ROUGE-2",
+          "ROUGE-L"
+        ],
+        "Qwen": [
+          30.53,
+          34.46,
+          0.0,
+          7.95,
+          28.18,
+          8.06,
+          18.41
+        ],
+        "Llama": [
+          37.89,
+          51.57,
+          29.79,
+          57.44,
+          31.65,
+          9.91,
+          22.89
+        ],
+        "Alif": [
+          6.32,
+          13.59,
+          2.13,
+          16.84,
+          27.86,
+          7.36,
+          20.61
+        ]
+      },
+      "all_selected": {
+        "qa_n": 100,
+        "summary_n": 50,
+        "score_names": [
+          "QA EM",
+          "QA F1",
+          "Answerable QA EM",
+          "Answerable QA F1",
+          "ROUGE-1",
+          "ROUGE-2",
+          "ROUGE-L"
+        ],
+        "Qwen": [
+          30.0,
+          33.74,
+          0.0,
+          7.48,
+          27.94,
+          7.77,
+          18.07
+        ],
+        "Llama": [
+          38.0,
+          51.23,
+          30.0,
+          56.46,
+          31.27,
+          9.61,
+          22.48
+        ],
+        "Alif": [
+          6.0,
+          13.36,
+          2.0,
+          16.72,
+          27.9,
+          7.39,
+          20.41
+        ]
+      }
+    }
+  }
+}

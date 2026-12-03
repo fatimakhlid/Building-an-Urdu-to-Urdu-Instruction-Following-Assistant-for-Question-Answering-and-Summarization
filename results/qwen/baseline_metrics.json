@@ -1,0 +1,162 @@
+{
+  "run_id": "9472f503531f4df8896d4d2b94dd8dff",
+  "run_mode": "full",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "environment": {
+    "python": "3.13.16",
+    "cuda": "13.0",
+    "gpu": "Tesla T4",
+    "packages": {
+      "torch": "2.11.0+cu130",
+      "transformers": "4.57.6",
+      "accelerate": "1.15.0",
+      "huggingface-hub": "0.36.2",
+      "rouge-score": "0.1.2"
+    }
+  },
+  "evaluation_files": {
+    "qa": {
+      "filename": "uqa_eval_100.jsonl",
+      "sha256": "c55bb6876d9806666d2bab36bae6400a7e702d6cb5e0199925f37d620c9306a0",
+      "available_rows": 100,
+      "selected_rows": 100,
+      "source_dataset": "uqa/UQA",
+      "source_revision": "92455d5936280a83aa750edb12753f4a95488b7c",
+      "source_split": "train",
+      "evaluation_split": "held_out_train"
+    },
+    "summarization": {
+      "filename": "xlsum_urdu_test_50.jsonl",
+      "sha256": "8c68cdb10f6f542852e431b0dfb4020cbfc95ce5e11a09aef9c8f309feeb3960",
+      "available_rows": 50,
+      "selected_rows": 50,
+      "source_dataset": "GEM/xlsum",
+      "source_revision": "00487191b2aa0461a3bb4783f5aba00fb432dbd2",
+      "source_config": "urdu",
+      "source_split": "test",
+      "evaluation_split": "test"
+    }
+  },
+  "original_smoke_ids": {
+    "qa": [
+      "56d37de759d6e41400146527",
+      "5728ce273acd2414000dfeed",
+      "5a3c96edcc5d22001a521e20",
+      "56f9eb0bf34c681400b0bedf",
+      "5a8ddf58df8bba001a0f9ce0"
+    ],
+    "summarization": [
+      "xlsum_urdu-test-7195",
+      "xlsum_urdu-test-3701",
+      "xlsum_urdu-test-6767",
+      "xlsum_urdu-test-2530",
+      "xlsum_urdu-test-6810"
+    ]
+  },
+  "prompts": {
+    "qa": {
+      "system": "سوال کا جواب دیے گئے متن میں تلاش کریں۔ اگر جواب موجود ہے تو متن سے مختصر جواب بعینہٖ نقل کریں، چاہے سوال اور متن کے الفاظ مختلف ہوں۔ صرف اردو رسم الخط میں جواب دیں اور کوئی وضاحت نہ دیں۔ اگر متن میں جواب کی کوئی واضح بنیاد نہ ہو تو صرف یہ جملہ لکھیں: متن میں اس سوال کا جواب موجود نہیں ہے۔",
+      "source_label": "متن:",
+      "suffix": "\n\nسوال: {question}\nمتن سے مختصر جواب:"
+    },
+    "summarization": {
+      "system": "خبر کا مرکزی واقعہ اور اہم ترین تفصیل اپنے الفاظ میں بیان کریں۔ صرف اردو رسم الخط میں ایک مختصر پیراگراف لکھیں جس میں ایک یا دو مکمل جملے ہوں۔ عنوان، فہرست، غیر ضروری اقتباس اور متن سے باہر کی معلومات شامل نہ کریں۔",
+      "source_label": "خبر:",
+      "suffix": "\n\nمرکزی خبر کا مختصر خلاصہ اردو میں لکھیں۔"
+    }
+  },
+  "requested_token_budgets": {
+    "qa": {
+      "input": 2048,
+      "output": 48
+    },
+    "summarization": {
+      "input": 4096,
+      "output": 256
+    }
+  },
+  "metric_scale": "0–100",
+  "metrics": {
+    "all_selected": {
+      "qa": {
+        "n": 100,
+        "exact_match": 30.0,
+        "token_f1": 33.74,
+        "answerable": {
+          "n": 50,
+          "exact_match": 0.0,
+          "token_f1": 7.48
+        },
+        "unanswerable": {
+          "n": 50,
+          "exact_match": 60.0,
+          "token_f1": 60.0
+        },
+        "false_abstentions": 32,
+        "answers_on_unanswerable": 20,
+        "always_abstain_em_and_f1": 50.0,
+        "diagnostics": {
+          "input_truncated": 0,
+          "max_new_tokens_stop": 23,
+          "oom_retries": 0,
+          "empty_predictions": 0,
+          "arabic_script_only_predictions": 99
+        }
+      },
+      "summarization": {
+        "n": 50,
+        "rouge1_f1": 27.94,
+        "rouge2_f1": 7.77,
+        "rougeL_f1": 18.07,
+        "diagnostics": {
+          "input_truncated": 1,
+          "max_new_tokens_stop": 42,
+          "oom_retries": 0,
+          "empty_predictions": 0,
+          "arabic_script_only_predictions": 50
+        }
+      }
+    },
+    "excluding_original_smoke": {
+      "qa": {
+        "n": 95,
+        "exact_match": 30.53,
+        "token_f1": 34.46,
+        "answerable": {
+          "n": 47,
+          "exact_match": 0.0,
+          "token_f1": 7.95
+        },
+        "unanswerable": {
+          "n": 48,
+          "exact_match": 60.42,
+          "token_f1": 60.42
+        },
+        "false_abstentions": 29,
+        "answers_on_unanswerable": 19,
+        "always_abstain_em_and_f1": 50.53,
+        "diagnostics": {
+          "input_truncated": 0,
+          "max_new_tokens_stop": 23,
+          "oom_retries": 0,
+          "empty_predictions": 0,
+          "arabic_script_only_predictions": 94
+        }
+      },
+      "summarization": {
+        "n": 45,
+        "rouge1_f1": 28.18,
+        "rouge2_f1": 8.06,
+        "rougeL_f1": 18.41,
+        "diagnostics": {
+          "input_truncated": 1,
+          "max_new_tokens_stop": 39,
+          "oom_retries": 0,
+          "empty_predictions": 0,
+          "arabic_script_only_predictions": 45
+        }
+      }
+    }
+  }
+}
