@@ -1,0 +1,82 @@
+# Phase 2 data configuration, data_v2. Supersedes data_v1 BEFORE any model was evaluated on data_v1.
+# Differences from data_v1 (reasons: IMPLEMENTATION_LOG.md, "Phase 2 results review"):
+#   qa.resolve_context_variants: true          keep UQA-dev questions whose rows differ only in translation wording
+#   instruction.output_words: [1, 600]         label-only answers are valid (was [3, 600])
+#   instruction.strip_english_labels: true     remove "Reasoning:" / "Answer:" scaffolds from outputs
+#   instruction.sampling: balanced             equal share per category (was proportional)
+#   summarization.train_max_article_words 1100 (was 900) to cover the test length distribution (p95 ~1,016)
+#   urdu_instruct revision pinned to the commit resolved during the data_v1 build
+# Never edit this file after the build: create data_v3.yaml instead.
+
+version: data_v2
+seed: 20261203
+
+output:
+  data_dir: data/processed/data_v2
+  report_dir: results_v2/phase2_data_build_v2
+  manifest: data/manifests/splits_data_v2.json
+
+sources:
+  uqa:
+    repo_id: uqa/UQA
+    revision: 92455d5936280a83aa750edb12753f4a95488b7c   # same as the historical runs
+    train_split: train
+    test_source_split: validation                         # translated SQuAD 2.0 dev
+    license_note: "HF card: CC BY 4.0; LREC-COLING 2024 paper: CC BY-NC 4.0 -> treat as non-commercial"
+  xlsum:
+    repo_id: GEM/xlsum
+    revision: 00487191b2aa0461a3bb4783f5aba00fb432dbd2   # same as the historical runs
+    language_dir: urdu
+    files: {train: train, validation: validation, test: test}   # resolved to urdu/xlsum-{split}.parquet
+    license_note: "CC BY-NC-SA 4.0"
+  urdu_instruct:
+    repo_id: large-traversaal/urdu-instruct
+    revision: ef3bd1c37d13702335f57801d459f8c3818152c7   # resolved in the data_v1 build; now pinned
+    license_note: "CC BY-SA 4.0 (dataset card, checked in the 2026-12-03 inspection)"
+    column_candidates:
+      instruction: [instruction, prompt, question, query]
+      input: [input, context]
+      output: [output, response, answer, completion]
+      category: [category, task, task_type, type]
+    excluded_categories: [translation, ترجمہ]
+
+sizes:
+  qa_test_per_class: 500
+  qa_dev_per_class: 300
+  qa_train_answerable: 6000
+  qa_train_unanswerable: 3000
+  qa_train_main_per_class: 3000
+  summary_test: 500
+  summary_dev: 300
+  summary_train: 3000
+  instruction_dev: 100
+  instruction_test: 200
+  instruction_train: 3000
+
+qa:
+  dev_num_titles: 60
+  eval_max_per_context_per_class: 1
+  train_max_per_context_per_class: 2
+  train_max_answer_words: 15
+  train_max_context_words: 450
+  resolve_context_variants: true      # data_v2
+
+summarization:
+  hygiene_min_article_words: 50
+  hygiene_summary_words: [5, 100]
+  train_summary_words: [10, 60]
+  train_max_article_words: 1100       # data_v2 (was 900)
+  train_min_unigram_precision: 0.5
+
+instruction:
+  min_output_arabic_ratio: 0.6
+  min_instruction_arabic_ratio: 0.5
+  output_words: [1, 600]              # data_v2 (was [3, 600])
+  strip_english_labels: true          # data_v2
+  sampling: balanced                  # data_v2 (was proportional)
+  fallback_holdout_if_no_test_split: 400
+
+leakage:
+  ngram_n: 13
+  boilerplate_doc_freq: 5
+  max_shared_ngrams: 2

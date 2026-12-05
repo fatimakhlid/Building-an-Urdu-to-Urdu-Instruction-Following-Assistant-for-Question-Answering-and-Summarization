@@ -1,0 +1,304 @@
+{
+  "qa": {
+    "ngram_index_size": 193679,
+    "boilerplate_ngrams": 292,
+    "examples": [
+      {
+        "train_id": "56f72eb0711bf01900a44a2d",
+        "shared_ngrams": 5,
+        "eval_doc": "ctx:آب و ہوا کی تبدیلی پر بین حکومتی پینل آئ"
+      },
+      {
+        "train_id": "570682cc52bb891400689a1c",
+        "shared_ngrams": 5,
+        "eval_doc": "ctx:2000 کی مردم شماری کے مطابق شہر میں 427 "
+      },
+      {
+        "train_id": "570682cc52bb891400689a1d",
+        "shared_ngrams": 5,
+        "eval_doc": "ctx:2000 کی مردم شماری کے مطابق شہر میں 427 "
+      },
+      {
+        "train_id": "570682cc52bb891400689a1f",
+        "shared_ngrams": 5,
+        "eval_doc": "ctx:2000 کی مردم شماری کے مطابق شہر میں 427 "
+      },
+      {
+        "train_id": "570682cc52bb891400689a20",
+        "shared_ngrams": 5,
+        "eval_doc": "ctx:2000 کی مردم شماری کے مطابق شہر میں 427 "
+      },
+      {
+        "train_id": "5706845d52bb891400689a26",
+        "shared_ngrams": 4,
+        "eval_doc": "ctx:158 349 گھر تھے جن میں سے 68 511 43 3 می"
+      },
+      {
+        "train_id": "5706845d52bb891400689a27",
+        "shared_ngrams": 4,
+        "eval_doc": "ctx:158 349 گھر تھے جن میں سے 68 511 43 3 می"
+      },
+      {
+        "train_id": "5706845d52bb891400689a28",
+        "shared_ngrams": 4,
+        "eval_doc": "ctx:158 349 گھر تھے جن میں سے 68 511 43 3 می"
+      },
+      {
+        "train_id": "5706845d52bb891400689a29",
+        "shared_ngrams": 4,
+        "eval_doc": "ctx:158 349 گھر تھے جن میں سے 68 511 43 3 می"
+      },
+      {
+        "train_id": "5706bc1f2eaba6190074acd2",
+        "shared_ngrams": 4,
+        "eval_doc": "ctx:158 349 گھر تھے جن میں سے 68 511 43 3 می"
+      },
+      {
+        "train_id": "5706bc1f2eaba6190074acd5",
+        "shared_ngrams": 4,
+        "eval_doc": "ctx:158 349 گھر تھے جن میں سے 68 511 43 3 می"
+      },
+      {
+        "train_id": "5706be1e0eeca41400aa0de7",
+        "shared_ngrams": 3,
+        "eval_doc": "ctx:2000 میں شہر میں ایک گھرانے کے لئے درمیا"
+      },
+      {
+        "train_id": "5706be1e0eeca41400aa0deb",
+        "shared_ngrams": 3,
+        "eval_doc": "ctx:2000 میں شہر میں ایک گھرانے کے لئے درمیا"
+      },
+      {
+        "train_id": "5706f5de90286e26004fc763",
+        "shared_ngrams": 81,
+        "eval_doc": "ctx:امیونولوجی روزمرہ کی پریکٹس میں مضبوطی س"
+      },
+      {
+        "train_id": "5706f5de90286e26004fc764",
+        "shared_ngrams": 88,
+        "eval_doc": "ctx:امیونولوجی روزمرہ کی پریکٹس میں مضبوطی س"
+      },
+      {
+        "train_id": "5706f5de90286e26004fc765",
+        "shared_ngrams": 88,
+        "eval_doc": "ctx:امیونولوجی روزمرہ کی پریکٹس میں مضبوطی س"
+      },
+      {
+        "train_id": "5706f5de90286e26004fc767",
+        "shared_ngrams": 87,
+        "eval_doc": "ctx:امیونولوجی روزمرہ کی پریکٹس میں مضبوطی س"
+      },
+      {
+        "train_id": "5728110f4b864d1900164386",
+        "shared_ngrams": 9,
+        "eval_doc": "ctx:دوسری جنگ عظیم کے دوران 1940 میں جرمنی ن"
+      },
+      {
+        "train_id": "572a1dd76aef0514001552b0",
+        "shared_ngrams": 4,
+        "eval_doc": "ctx:میٹس بھی 20 ویں صدی کے پہلے فنکاروں میں "
+      },
+      {
+        "train_id": "572a1dd76aef0514001552b1",
+        "shared_ngrams": 4,
+        "eval_doc": "ctx:میٹس بھی 20 ویں صدی کے پہلے فنکاروں میں "
+      }
+    ]
+  },
+  "summary": {
+    "ngram_index_size": 410265,
+    "boilerplate_ngrams": 0,
+    "examples": [
+      {
+        "train_id": "xlsum_urdu-train-16350",
+        "shared_ngrams": 15,
+        "eval_doc": "xlsum_urdu-validation-5402#text"
+      },
+      {
+        "train_id": "xlsum_urdu-train-49088",
+        "shared_ngrams": 13,
+        "eval_doc": "xlsum_urdu-validation-311#text"
+      },
+      {
+        "train_id": "xlsum_urdu-train-37652",
+        "shared_ngrams": 8,
+        "eval_doc": "xlsum_urdu-validation-1215#text"
+      },
+      {
+        "train_id": "xlsum_urdu-train-57396",
+        "shared_ngrams": 29,
+        "eval_doc": "xlsum_urdu-test-5875#text"
+      },
+      {
+        "train_id": "xlsum_urdu-train-39933",
+        "shared_ngrams": 4,
+        "eval_doc": "xlsum_urdu-validation-5540#text"
+      },
+      {
+        "train_id": "xlsum_urdu-train-57560",
+        "shared_ngrams": 15,
+        "eval_doc": "xlsum_urdu-validation-5402#text"
+      },
+      {
+        "train_id": "xlsum_urdu-train-38069",
+        "shared_ngrams": 18,
+        "eval_doc": "xlsum_urdu-validation-7732#text"
+      },
+      {
+        "train_id": "xlsum_urdu-train-29615",
+        "shared_ngrams": 12,
+        "eval_doc": "xlsum_urdu-validation-7970#text"
+      },
+      {
+        "train_id": "xlsum_urdu-train-66450",
+        "shared_ngrams": 14,
+        "eval_doc": "xlsum_urdu-validation-2992#summary"
+      },
+      {
+        "train_id": "xlsum_urdu-train-14807",
+        "shared_ngrams": 4,
+        "eval_doc": "xlsum_urdu-test-3268#text"
+      },
+      {
+        "train_id": "xlsum_urdu-train-33710",
+        "shared_ngrams": 99,
+        "eval_doc": "xlsum_urdu-test-7252#text"
+      },
+      {
+        "train_id": "xlsum_urdu-train-47942",
+        "shared_ngrams": 27,
+        "eval_doc": "xlsum_urdu-test-1765#text"
+      },
+      {
+        "train_id": "xlsum_urdu-train-58853",
+        "shared_ngrams": 5,
+        "eval_doc": "xlsum_urdu-test-4059#text"
+      },
+      {
+        "train_id": "xlsum_urdu-train-40655",
+        "shared_ngrams": 398,
+        "eval_doc": "xlsum_urdu-test-1862#text"
+      },
+      {
+        "train_id": "xlsum_urdu-train-33159",
+        "shared_ngrams": 37,
+        "eval_doc": "xlsum_urdu-test-2438#text"
+      },
+      {
+        "train_id": "xlsum_urdu-train-54321",
+        "shared_ngrams": 31,
+        "eval_doc": "xlsum_urdu-validation-6739#text"
+      },
+      {
+        "train_id": "xlsum_urdu-train-59894",
+        "shared_ngrams": 58,
+        "eval_doc": "xlsum_urdu-validation-8257#text"
+      },
+      {
+        "train_id": "xlsum_urdu-train-56502",
+        "shared_ngrams": 111,
+        "eval_doc": "xlsum_urdu-validation-3397#text"
+      },
+      {
+        "train_id": "xlsum_urdu-train-22298",
+        "shared_ngrams": 27,
+        "eval_doc": "xlsum_urdu-validation-8257#summary"
+      },
+      {
+        "train_id": "xlsum_urdu-train-40997",
+        "shared_ngrams": 43,
+        "eval_doc": "xlsum_urdu-test-3903#text"
+      }
+    ]
+  },
+  "instruction": {
+    "ngram_index_size": 16302,
+    "boilerplate_ngrams": 0,
+    "examples": [
+      {
+        "train_id": "urdu_instruct-train-2598",
+        "shared_ngrams": 3,
+        "eval_doc": "urdu_instruct-test-928"
+      },
+      {
+        "train_id": "urdu_instruct-train-24066",
+        "shared_ngrams": 3,
+        "eval_doc": "urdu_instruct-test-863"
+      },
+      {
+        "train_id": "urdu_instruct-train-25479",
+        "shared_ngrams": 6,
+        "eval_doc": "urdu_instruct-test-863"
+      },
+      {
+        "train_id": "urdu_instruct-train-32147",
+        "shared_ngrams": 3,
+        "eval_doc": "urdu_instruct-test-863"
+      },
+      {
+        "train_id": "urdu_instruct-train-33286",
+        "shared_ngrams": 3,
+        "eval_doc": "urdu_instruct-test-863"
+      },
+      {
+        "train_id": "urdu_instruct-train-36738",
+        "shared_ngrams": 4,
+        "eval_doc": "urdu_instruct-test-863"
+      },
+      {
+        "train_id": "urdu_instruct-train-38634",
+        "shared_ngrams": 3,
+        "eval_doc": "urdu_instruct-test-928"
+      },
+      {
+        "train_id": "urdu_instruct-train-41034",
+        "shared_ngrams": 7,
+        "eval_doc": "urdu_instruct-test-130"
+      },
+      {
+        "train_id": "urdu_instruct-train-43566",
+        "shared_ngrams": 3,
+        "eval_doc": "urdu_instruct-test-928"
+      },
+      {
+        "train_id": "urdu_instruct-train-47516",
+        "shared_ngrams": 3,
+        "eval_doc": "urdu_instruct-test-928"
+      },
+      {
+        "train_id": "urdu_instruct-train-50772",
+        "shared_ngrams": 3,
+        "eval_doc": "urdu_instruct-test-130"
+      },
+      {
+        "train_id": "urdu_instruct-train-51002",
+        "shared_ngrams": 3,
+        "eval_doc": "urdu_instruct-test-863"
+      }
+    ]
+  },
+  "final_checks": {
+    "qa_train_vs_eval_ids": 0,
+    "qa_train_vs_eval_contexts": 0,
+    "qa_train_vs_dev_and_frozen_titles": 0,
+    "qa_test_vs_dev_ids": 0,
+    "summary_train_vs_eval_gem_id": 0,
+    "summary_train_vs_eval_url": 0,
+    "summary_train_vs_eval_text": 0,
+    "summary_test_vs_frozen_gem_id": 0,
+    "instruction_train_vs_eval_prompts": 0,
+    "instruction_dev_vs_test_ids": 0,
+    "duplicate_ids_in_qa_test": 0,
+    "duplicate_ids_in_qa_dev": 0,
+    "duplicate_ids_in_qa_train_pool": 0,
+    "duplicate_ids_in_qa_train_main": 0,
+    "duplicate_ids_in_qa_train_ratio33": 0,
+    "duplicate_ids_in_qa_train_ratio00": 0,
+    "duplicate_ids_in_summary_test": 0,
+    "duplicate_ids_in_summary_dev": 0,
+    "duplicate_ids_in_summary_train": 0,
+    "duplicate_ids_in_instruction_dev": 0,
+    "duplicate_ids_in_instruction_test": 0,
+    "duplicate_ids_in_instruction_train": 0
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "version": "data_v2",
+  "seed": 20261203,
+  "config_file": "data_v2.yaml",
+  "config_sha256": "9dce9d948ab8da9c89e403ff9a766fdfdff89cb7eb1d7a170890097e63439114",
+  "frozen_sets_verified": [
+    {
+      "path": "frozen/uqa_eval_100.jsonl",
+      "sha256": "c55bb6876d9806666d2bab36bae6400a7e702d6cb5e0199925f37d620c9306a0",
+      "rows": 100,
+      "ok": true
+    },
+    {
+      "path": "frozen/xlsum_urdu_test_50.jsonl",
+      "sha256": "8c68cdb10f6f542852e431b0dfb4020cbfc95ce5e11a09aef9c8f309feeb3960",
+      "rows": 50,
+      "ok": true
+    }
+  ],
+  "sources": {
+    "uqa": {
+      "repo_id": "uqa/UQA",
+      "requested_revision": "92455d5936280a83aa750edb12753f4a95488b7c",
+      "resolved_sha": "92455d5936280a83aa750edb12753f4a95488b7c",
+      "card_license": null,
+      "gated": false,
+      "tags": [
+        "size_categories:100K<n<1M",
+        "format:parquet",
+        "modality:text",
+        "library:datasets",
+        "library:pandas",
+        "library:mlcroissant",
+        "library:polars",
+        "region:us"
+      ],
+      "license_note": "HF card: CC BY 4.0; LREC-COLING 2024 paper: CC BY-NC 4.0 -> treat as non-commercial"
+    },
+    "xlsum": {
+      "repo_id": "GEM/xlsum",
+      "requested_revision": "00487191b2aa0461a3bb4783f5aba00fb432dbd2",
+      "resolved_sha": "00487191b2aa0461a3bb4783f5aba00fb432dbd2",
+      "card_license": null,
+      "gated": false,
+      "tags": [
+        "region:us"
+      ],
+      "license_note": "CC BY-NC-SA 4.0"
+    },
+    "urdu_instruct": {
+      "repo_id": "large-traversaal/urdu-instruct",
+      "requested_revision": "ef3bd1c37d13702335f57801d459f8c3818152c7",
+      "resolved_sha": "ef3bd1c37d13702335f57801d459f8c3818152c7",
+      "card_license": "cc-by-sa-4.0",
+      "gated": false,
+      "tags": [
+        "license:cc-by-sa-4.0",
+        "size_categories:10K<n<100K",
+        "format:parquet",
+        "modality:text",
+        "library:datasets",
+        "library:pandas",
+        "library:mlcroissant",
+        "library:polars",
+        "arxiv:2510.09051",
+        "region:us"
+      ],
+      "license_note": "CC BY-SA 4.0 (dataset card, checked in the 2026-12-03 inspection)"
+    }
+  },
+  "files": {
+    "qa_test": {
+      "path": "data/processed/data_v2/qa_test.jsonl",
+      "rows": 1000,
+      "sha256": "43967203529bd61f54c49003726521ef6b69619446f883d440d94d8bc8d91de5",
+      "composition": "500 answerable / 500 unanswerable"
+    },
+    "qa_dev": {
+      "path": "data/processed/data_v2/qa_dev.jsonl",
+      "rows": 600,
+      "sha256": "d848762d0c0d6fd8622350f2057bc7839f07c3dfcb953938df2c6fd259a6000f",
+      "composition": "300 answerable / 300 unanswerable"
+    },
+    "qa_train_pool": {
+      "path": "data/processed/data_v2/qa_train_pool.jsonl",
+      "rows": 9000,
+      "sha256": "d880241b580eec3ddf8dbd72317c82f7f3a3a22ef2ca9f88d556720baa30e383",
+      "composition": "6000 answerable / 3000 unanswerable"
+    },
+    "qa_train_main": {
+      "path": "data/processed/data_v2/qa_train_main.jsonl",
+      "rows": 6000,
+      "sha256": "5b4b5d8ac454d373fc8d3b47b062a2b3d31b9e6bc08ab8ad7c67c19ea9fc255f",
+      "composition": "3000 answerable / 3000 unanswerable"
+    },
+    "qa_train_ratio33": {
+      "path": "data/processed/data_v2/qa_train_ratio33.jsonl",
+      "rows": 6000,
+      "sha256": "30651c2a994cfc66ddf4371e1a87c5dd331a37a24a08d3757e55a219519d5c67",
+      "composition": "4000 answerable / 2000 unanswerable"
+    },
+    "qa_train_ratio00": {
+      "path": "data/processed/data_v2/qa_train_ratio00.jsonl",
+      "rows": 6000,
+      "sha256": "49d03302fbe2166fb9de3daafa2672f053871ff6d47a77082ba86713e44c4b5c",
+      "composition": "6000 answerable / 0 unanswerable"
+    },
+    "summary_test": {
+      "path": "data/processed/data_v2/summary_test.jsonl",
+      "rows": 500,
+      "sha256": "e5a522d0e58a098dadbd83c268e4b791283ae21ebe7fa43dbd9fe795e5ab6425"
+    },
+    "summary_dev": {
+      "path": "data/processed/data_v2/summary_dev.jsonl",
+      "rows": 300,
+      "sha256": "32c83a5683e90c5e944d4a96df060819181e8c38e27697104391620dbafcb73d"
+    },
+    "summary_train": {
+      "path": "data/processed/data_v2/summary_train.jsonl",
+      "rows": 3000,
+      "sha256": "2e97486ce5a8a9bf73e819a3df7cd34b9b42ca23f72ac2eae954047c8394ba19"
+    },
+    "instruction_dev": {
+      "path": "data/processed/data_v2/instruction_dev.jsonl",
+      "rows": 100,
+      "sha256": "86483bf26ea328f7eeb148de8075c037a303ce9c6e1b11df204b25b81b7ca890"
+    },
+    "instruction_test": {
+      "path": "data/processed/data_v2/instruction_test.jsonl",
+      "rows": 200,
+      "sha256": "1eb6fa682353b135e167c5cfe805b698136408b5302da5a5b051df98aba7e0b9"
+    },
+    "instruction_train": {
+      "path": "data/processed/data_v2/instruction_train.jsonl",
+      "rows": 3000,
+      "sha256": "579a56f3241b6b369ac91a6b7a7947861b7341b1a2c902080c2b978d75e1bde1"
+    }
+  },
+  "usage_rules": {
+    "test_files": "qa_test, summary_test, instruction_test: final evaluation ONLY; never for training, prompt tuning, checkpoint or threshold selection.",
+    "dev_files": "model/checkpoint/threshold selection.",
+    "nesting": "qa_train_main / ratio33 / ratio00 are pool_rank prefixes of qa_train_pool (same total size).",
+    "license": "Non-commercial research use (UQA paper CC BY-NC 4.0; XL-Sum CC BY-NC-SA 4.0)."
+  }
+}

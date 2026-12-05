@@ -1,0 +1,21 @@
+[frozen] verifying hashes ...
+[sources] resolving revisions and licences ...
+[qa] loading UQA ...
+[summary] loading train: ['urdu/xlsum-train.parquet']
+[summary] loading validation: ['urdu/xlsum-validation.parquet']
+[summary] loading test: ['urdu/xlsum-test.parquet']
+[instruction] loading urdu-instruct ...
+  wrote data/processed/data_v2/qa_test.jsonl  (1000 rows)
+  wrote data/processed/data_v2/qa_dev.jsonl  (600 rows)
+  wrote data/processed/data_v2/qa_train_pool.jsonl  (9000 rows)
+  wrote data/processed/data_v2/qa_train_main.jsonl  (6000 rows)
+  wrote data/processed/data_v2/qa_train_ratio33.jsonl  (6000 rows)
+  wrote data/processed/data_v2/qa_train_ratio00.jsonl  (6000 rows)
+  wrote data/processed/data_v2/summary_test.jsonl  (500 rows)
+  wrote data/processed/data_v2/summary_dev.jsonl  (300 rows)
+  wrote data/processed/data_v2/summary_train.jsonl  (3000 rows)
+  wrote data/processed/data_v2/instruction_dev.jsonl  (100 rows)
+  wrote data/processed/data_v2/instruction_test.jsonl  (200 rows)
+  wrote data/processed/data_v2/instruction_train.jsonl  (3000 rows)
+Manifest: /home/beown/Pictures/NLP/project/group12/Group-12/data/manifests/splits_data_v2.json
+Report:   /home/beown/Pictures/NLP/project/group12/Group-12/results_v2/phase2_data_build_v2/DATA_REPORT.md
