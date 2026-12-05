@@ -21,6 +21,8 @@ DEFAULT_PACKAGES = (
     "bitsandbytes",
     "unsloth",
     "vllm",
+    "llama-cpp-python",
+    "sacrebleu",
     "datasets",
     "huggingface-hub",
     "rouge-score",

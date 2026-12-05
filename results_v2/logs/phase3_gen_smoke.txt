@@ -1,0 +1,16 @@
+
+##### starting child process for qwen1.5b #####
+GPU: NVIDIA GeForce RTX 3050 Laptop GPU · 3.68 GB (3.59 GB free) · dtype bfloat16 · engine hf
+Few-shot exemplars: {"qa": ["56e6fd9cde9d371400068114", "5acd89d907355d001abf465a", "56e7521e00c9c71400d76fb4", "5a82188631013a001a3351e7"], "summarization": ["xlsum_urdu-train-9570"]}
+
+=== qwen1.5b: Qwen/Qwen2.5-1.5B-Instruct @ 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 (hf) ===
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 478.63it/s]
+downloads ready in 0s
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<00:53,  6.31it/s]Loading weights:   1%|          | 3/338 [00:00<00:29, 11.52it/s]Loading weights:   9%|▊         | 29/338 [00:00<00:02, 103.80it/s]Loading weights:  19%|█▉        | 64/338 [00:00<00:01, 185.21it/s]Loading weights:  30%|██▉       | 100/338 [00:00<00:00, 238.23it/s]Loading weights:  37%|███▋      | 126/338 [00:00<00:00, 243.80it/s]Loading weights:  47%|████▋     | 158/338 [00:00<00:00, 267.13it/s]Loading weights:  55%|█████▌    | 186/338 [00:00<00:00, 208.66it/s]Loading weights:  62%|██████▏   | 210/338 [00:01<00:00, 192.93it/s]Loading weights:  69%|██████▊   | 232/338 [00:01<00:00, 172.78it/s]Loading weights:  74%|███████▍  | 251/338 [00:01<00:00, 169.21it/s]Loading weights:  80%|███████▉  | 269/338 [00:01<00:00, 154.74it/s]Loading weights:  85%|████████▍ | 287/338 [00:01<00:00, 159.26it/s]Loading weights:  90%|████████▉ | 304/338 [00:01<00:00, 143.07it/s]Loading weights:  94%|█████████▍| 319/338 [00:02<00:00, 123.94it/s]Loading weights:  99%|█████████▊| 333/338 [00:02<00:00, 89.54it/s] Loading weights: 100%|██████████| 338/338 [00:02<00:00, 147.11it/s]
+[hf] model loaded in 10s
+[qwen1.5b/zero_shot/qa_test] complete (5 items)
+[qwen1.5b/zero_shot/qa_dev] complete (5 items)
+[qwen1.5b/zero_shot/qa_frozen] complete (5 items)
+[qwen1.5b/zero_shot/summarization_test] complete (5 items)
+[qwen1.5b/zero_shot/summarization_dev] complete (5 items)
+[qwen1.5b/zero_shot/summarization_frozen] 5 to generate (0 already done)

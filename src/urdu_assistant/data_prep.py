@@ -71,12 +71,24 @@ def locate_answer(context: str, answer: str, answer_start: Optional[int]) -> Opt
     return position if position >= 0 else None
 
 
-def group_qa_rows(rows: Iterable[Dict], source_split: str) -> Tuple[List[Dict], Counter]:
+def group_qa_rows(
+    rows: Iterable[Dict], source_split: str, resolve_variants: bool = False
+) -> Tuple[List[Dict], Counter]:
     """Merge rows sharing a question ID (UQA dev lists one row per gold answer).
 
     Returns (records, counts). Each record has a list ``answers`` of distinct,
     whitespace-cleaned answers that occur in the context, plus provenance.
-    Questions whose rows disagree on context/question/answerability are dropped.
+
+    Rows of one ID can disagree because UQA translated each (context, question,
+    answer) triple separately, so the same paragraph/question can appear in
+    slightly different Urdu wordings.
+
+    * ``resolve_variants=False`` (data_v1): any disagreement drops the question.
+    * ``resolve_variants=True`` (data_v2): the FIRST row's context and question
+      are canonical; answers from variant rows are kept only if they occur
+      verbatim in the canonical context. Questions whose rows disagree on
+      answerability are still dropped.
+    Disagreement types are counted either way (``variant_rows_*``).
     """
     counts: Counter = Counter()
     grouped: Dict[str, Dict] = {}
@@ -105,16 +117,33 @@ def group_qa_rows(rows: Iterable[Dict], source_split: str) -> Tuple[List[Dict], 
             }
             grouped[qid] = record
             order.append(qid)
-        elif record["context"] != context or record["question"] != question or record["is_impossible"] != impossible:
-            record["_conflict"] = True
+        variant = False
+        if record["source_rows"]:  # not the first row of this ID
+            if record["is_impossible"] != impossible:
+                counts["variant_rows_label"] += 1
+                record["_conflict"] = True
+            if record["context"] != context:
+                counts["variant_rows_context"] += 1
+                variant = True
+            if record["question"] != question:
+                counts["variant_rows_question"] += 1
+                variant = True
+            if variant and not resolve_variants:
+                record["_conflict"] = True
         record["source_rows"].append(index)
         if not impossible:
             raw_answer = row.get("answer") or ""
             answer = clean_text(raw_answer)
             start = row.get("answer_start")
+            if variant:
+                # the offset refers to this row's own context wording; search the canonical one
+                context, start = record["context"], None
             located = locate_answer(context, raw_answer, start if isinstance(start, int) else None)
             if located is None:
                 located = locate_answer(context, answer, None)
+            if variant and answer and located is None:
+                counts["variant_answer_not_in_canonical_context"] += 1
+                continue
             if answer and located is not None and answer not in record["answers"]:
                 record["answers"].append(answer)
                 record["answer_starts"].append(located)
@@ -329,6 +358,60 @@ def stratified_sample(
     result = [record for name in names for record in strata[name][: allocation[name]]]
     rng.shuffle(result)
     return result
+
+
+def balanced_sample(
+    records: Sequence[Dict], total: int, key: Callable[[Dict], str], rng: random.Random
+) -> List[Dict]:
+    """Equal-allocation stratified sample ("water filling").
+
+    Every stratum gets the same quota; strata that are too small give their
+    unused quota to the others, so the result has exactly ``total`` records
+    whenever enough records exist. Remainders go to strata in name order.
+    """
+    if total > len(records):
+        raise ValueError(f"Requested {total} records but only {len(records)} are available.")
+    strata: Dict[str, List[Dict]] = defaultdict(list)
+    for record in records:
+        strata[key(record)].append(record)
+    names = sorted(strata)
+    for name in names:
+        rng.shuffle(strata[name])
+    allocation = {name: 0 for name in names}
+    remaining = total
+    open_strata = [n for n in names if strata[n]]
+    while remaining > 0 and open_strata:
+        share, extra = divmod(remaining, len(open_strata))
+        for i, name in enumerate(open_strata):
+            want = share + (1 if i < extra else 0)
+            give = min(want, len(strata[name]) - allocation[name])
+            allocation[name] += give
+            remaining -= give
+        open_strata = [n for n in open_strata if allocation[n] < len(strata[n])]
+    result = [record for name in names for record in strata[name][: allocation[name]]]
+    rng.shuffle(result)
+    return result
+
+
+_ENGLISH_SCAFFOLD = re.compile(
+    r"\b(?:final\s+answer|answer|reasoning|explanation|solution)\s*:\s*", flags=re.IGNORECASE
+)
+
+
+def strip_english_scaffold(text: str) -> Tuple[str, bool]:
+    """Remove English section labels ("Reasoning:", "Answer:", ...) from Urdu outputs.
+
+    urdu-instruct reasoning items are written as "Reasoning: ... Answer: ...".
+    Training on them teaches a model to emit English markers, which the project
+    explicitly avoids (Urdu-only outputs) and which the historical Alif/Llama
+    outputs already showed. Each label becomes a line break; the Urdu content
+    is unchanged. Returns (text, changed).
+    """
+    if not _ENGLISH_SCAFFOLD.search(text or ""):
+        return text or "", False  # untouched, including its original line breaks
+    cleaned = _ENGLISH_SCAFFOLD.sub("\n", text)
+    cleaned = "\n".join(line.strip() for line in cleaned.splitlines() if line.strip())
+    return cleaned, True
 
 
 # ---------------------------------------------------------------------------

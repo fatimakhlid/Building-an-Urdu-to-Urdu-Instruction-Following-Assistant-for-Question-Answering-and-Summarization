@@ -1,0 +1,124 @@
+# Phase 3 — zero-shot and few-shot baselines on data_v2 (+ the frozen historical sets).
+# Pre-registered: prompts, budgets, decoding and exemplars are fixed BEFORE any test output is seen.
+# Any change after the first full run = new config file (phase3_baselines_v2.yaml) + new output folder.
+#
+# Hardware: ONE local RTX 3050 Laptop GPU (4 GB VRAM, 3.68 GB usable), 14 GB RAM. No rented GPU, no Colab.
+# Amendment phase3_local_v1 (2026-12-05, before any model output existed) replaces the rented-GPU
+# plan (phase3_v1, vLLM in 16-bit): see IMPLEMENTATION_LOG.md, "Phase 3 — local RTX 3050 amendment".
+#   * 8B models: GGUF Q4_K_M through llama.cpp, part of the layers on the GPU (8B 16-bit = 16 GB: impossible).
+#   * Qwen-1.5B: transformers + bitsandbytes NF4, the same loading path as the Phase 4 QLoRA evaluations.
+#   * 8B models run a reduced plan (models.<key>.runs) to keep the total near one night per model.
+
+version: phase3_local_v1
+data_manifest: data/manifests/splits_data_v2.json
+frozen_manifest: data/manifests/frozen_eval_v1.json
+output_dir: results_v2/phase3_generations
+seed: 20261205
+
+models:
+  qwen1.5b:
+    repo_id: Qwen/Qwen2.5-1.5B-Instruct               # historical revision
+    revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+    engine: hf                                       # NF4 weights, ~1.2 GB VRAM
+    # runs: none given -> the full global plan below (zero- and few-shot, test/dev/frozen)
+
+  llama8b:
+    # Tokenizer + chat template from the official repo at the historical revision
+    # (gated: your Hugging Face account must have accepted the Llama 3.1 licence; token in .env).
+    repo_id: meta-llama/Llama-3.1-8B-Instruct
+    revision: 0e9e39f249a16976918f6564b8830bc894c89659
+    engine: llamacpp
+    gguf:                                            # third-party Q4_K_M conversion of the same model (not gated)
+      repo_id: bartowski/Meta-Llama-3.1-8B-Instruct-GGUF
+      revision: bf5b95e96dac0462e2a09145ec66cae9a3f12067
+      file: Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf   # 4.9 GB
+    runs: &runs_8b
+      zero_shot:
+        qa: [test, dev, frozen]
+        summarization: [test, frozen]
+        instruction: [test]
+      few_shot:
+        qa: [test, dev]                              # QA is cheap (short outputs): keep dev-based selection
+
+  alif8b:
+    repo_id: large-traversaal/Alif-1.0-8B-Instruct   # official repo: tokenizer AND the GGUF file
+    revision: 03d549fb1d23bef6315eeb54755c2fd260b589cc
+    engine: llamacpp
+    prompt_format: alpaca      # no chat template; Alif's own fine-tuning template (prompts.py, ALPACA_HEADER)
+    stop_strings: ["### Instruction:", "### Input:", "### Response:"]
+    gguf:
+      repo_id: large-traversaal/Alif-1.0-8B-Instruct
+      revision: 03d549fb1d23bef6315eeb54755c2fd260b589cc
+      file: model-Q4_K_M.gguf                        # official Q4_K_M conversion, ~4.9 GB
+    runs: *runs_8b
+
+chat_template_date: "26 Jul 2024"   # fixed Llama-3.1 template date (same as the historical runs)
+
+decoding:                           # greedy, identical for every model
+  temperature: 0.0
+  logprobs: true                    # HF engine only (llama.cpp without logits_all cannot return them)
+
+budgets:   # tokens for the TARGET turn (instructions + source); few-shot exemplars come on top,
+           # so the target text is truncated identically in zero- and few-shot. QA/summary = historical budgets.
+  qa: {input: 2048, output: 48}
+  summarization: {input: 4096, output: 256}
+  instruction: {input: 1024, output: 512}
+
+# Global plan (used by every model without its own `runs`). Few-shot is not used for instructions
+# (heterogeneous tasks; zero-shot is the realistic use). Frozen sets: zero-shot only (midterm continuity).
+runs:
+  zero_shot:
+    qa: [test, dev, frozen]
+    summarization: [test, dev, frozen]
+    instruction: [test, dev]
+  few_shot:
+    qa: [test, dev]
+    summarization: [test, dev]
+
+few_shot:
+  qa:                               # 2 answerable + 2 unanswerable: balanced, so the prompt does
+    answerable: 2                   # not shift the model's prior toward answering or abstaining
+    unanswerable: 2
+    max_context_words: 120
+    max_answer_words: 5
+  summarization:
+    examples: 1
+    article_words: [150, 300]
+    summary_words: [20, 40]
+
+prompts:
+  # QA and summary prompts are the historical (midterm) prompts, unchanged, for comparability.
+  qa:
+    system: "سوال کا جواب دیے گئے متن میں تلاش کریں۔ اگر جواب موجود ہے تو متن سے مختصر جواب بعینہٖ نقل کریں، چاہے سوال اور متن کے الفاظ مختلف ہوں۔ صرف اردو رسم الخط میں جواب دیں اور کوئی وضاحت نہ دیں۔ اگر متن میں جواب کی کوئی واضح بنیاد نہ ہو تو صرف یہ جملہ لکھیں: متن میں اس سوال کا جواب موجود نہیں ہے۔"
+    user: "متن:\n{context}\n\nسوال: {question}\nمتن سے مختصر جواب:"
+  summarization:
+    system: "خبر کا مرکزی واقعہ اور اہم ترین تفصیل اپنے الفاظ میں بیان کریں۔ صرف اردو رسم الخط میں ایک مختصر پیراگراف لکھیں جس میں ایک یا دو مکمل جملے ہوں۔ عنوان، فہرست، غیر ضروری اقتباس اور متن سے باہر کی معلومات شامل نہ کریں۔"
+    user: "خبر:\n{text}\n\nمرکزی خبر کا مختصر خلاصہ اردو میں لکھیں۔"
+  instruction:
+    system: "آپ ایک مددگار اردو معاون ہیں۔ صارف کی ہدایت پر عمل کریں اور صرف اردو رسم الخط میں درست، واضح اور مختصر جواب دیں۔"
+    user: "{instruction}"
+
+scoring:
+  # Added before any model output (data_v2 review): test references in these categories are
+  # one-word labels (e.g. خوشی) while training outputs are explanations, so chrF++ under-rates
+  # correct verbose answers. Secondary metric: label_match (reference words appear in the answer)
+  # and label_exact (answer == label). Reported per category; the primary metric is unchanged.
+  label_categories: [sentiment, classification]
+
+engines:
+  hf:
+    quantization: nf4               # 4-bit NF4, bf16 compute (same as Phase 4 QLoRA evaluation)
+    batch_size: 4                   # halves automatically on out-of-memory
+    write_every: 64
+  llamacpp:
+    n_gpu_layers: 18                # of 33; the rest runs on the CPU. Lowered by 2 automatically if loading fails.
+                                    # Raise to 20-22 if nvidia-smi shows >600 MB free during a run.
+    n_ctx: 4608                     # summary budget 4096 + 256 output (+ margin); QA few-shot needs ~3,300
+    n_batch: 512
+    n_threads: null                 # null = llama.cpp default (half the logical CPUs)
+    flash_attn: true
+    write_every: 10                 # small chunks: an interrupted night loses at most ~10 items
+  vllm:                             # large GPUs only; not used on the RTX 3050
+    gpu_memory_utilization: 0.90
+    max_model_len: 6144
+    write_every: 256

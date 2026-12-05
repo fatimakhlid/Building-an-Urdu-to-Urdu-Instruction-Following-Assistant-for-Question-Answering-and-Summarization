@@ -24,7 +24,7 @@ Reads configs/data_v1.yaml, downloads the sources at pinned revisions, and write
 The frozen historical sets (frozen/*.jsonl) are verified by hash first and are
 only READ: their IDs, contexts, articles and titles are excluded from every new split.
 
-Usage:  python scripts/build_datasets.py [--config configs/data_v1.yaml] [--overwrite]
+Usage:  python scripts/build_datasets.py [--config configs/data_v2.yaml] [--overwrite]
 """
 
 from __future__ import annotations
@@ -45,6 +45,7 @@ import yaml  # noqa: E402
 from urdu_assistant import data_sources as ds  # noqa: E402
 from urdu_assistant.data_prep import (  # noqa: E402
     NgramIndex,
+    balanced_sample,
     clean_text,
     detect_columns,
     exact_keys,
@@ -54,6 +55,7 @@ from urdu_assistant.data_prep import (  # noqa: E402
     qa_training_filter,
     sample_balanced_by_context,
     stable_rng,
+    strip_english_scaffold,
     stratified_sample,
     summary_hygiene,
     summary_training_filter,
@@ -134,10 +136,19 @@ def build_qa(config, frozen_qa, report):
 
     log("[qa] loading UQA ...")
     splits = ds.load_hf_splits(cfg_src["repo_id"], cfg_src["revision"])
-    test_records, test_counts = group_qa_rows(splits[cfg_src["test_source_split"]], cfg_src["test_source_split"])
-    train_records, train_counts = group_qa_rows(splits[cfg_src["train_split"]], cfg_src["train_split"])
+    resolve = bool(qa_cfg.get("resolve_context_variants", False))  # False reproduces data_v1
+    test_records, test_counts = group_qa_rows(
+        splits[cfg_src["test_source_split"]], cfg_src["test_source_split"], resolve_variants=resolve
+    )
+    train_records, train_counts = group_qa_rows(
+        splits[cfg_src["train_split"]], cfg_src["train_split"], resolve_variants=resolve
+    )
     del splits
-    report["qa"] = {"grouping": {"test_source": dict(test_counts), "train_source": dict(train_counts)}}
+    report["qa"] = {
+        "grouping": {"test_source": dict(test_counts), "train_source": dict(train_counts)},
+        "resolve_context_variants": resolve,
+        "test_source_pool_before_sampling": class_counts(test_records),
+    }
 
     frozen_ids = {r["id"] for r in frozen_qa}
     frozen_ctx = {comparison_key(r["context"]) for r in frozen_qa}
@@ -261,6 +272,9 @@ def build_qa(config, frozen_qa, report):
         "context_words_test": length_stats(len(r["context"].split()) for r in qa_test),
         "context_words_train_main": length_stats(len(r["context"].split()) for r in outputs["qa_train_main"]),
         "answers_per_test_question": dict(Counter(len(r["answers"]) for r in qa_test if not r["is_impossible"])),
+        "answers_per_question_in_test_source_pool": dict(
+            Counter(len(r["answers"]) for r in test_records if not r["is_impossible"])
+        ),
     }
     contamination = {"ngram_index_size": index.size, "boilerplate_ngrams": index.boilerplate_size, "examples": examples}
     return outputs, contamination
@@ -440,11 +454,21 @@ def build_instructions(config, resolved_sha, task_eval_index, report):
             "source_row": index,
         }
 
+    strip_labels = bool(cfg.get("strip_english_labels", False))  # False reproduces data_v1
+    sampling = cfg.get("sampling", "proportional")  # "proportional" (data_v1) or "balanced"
+    sampler = {"proportional": stratified_sample, "balanced": balanced_sample}[sampling]
+    report["instruction"]["sampling"] = sampling
+    report["instruction"]["strip_english_labels"] = strip_labels
+
     filtered = {}
     for split, rows in splits.items():
         kept, reasons = [], Counter()
+        stripped = 0
         for index, row in enumerate(rows):
             record = to_record(row, split, index)
+            if strip_labels:
+                record["output"], changed = strip_english_scaffold(record["output"])
+                stripped += changed
             reason = instruction_filter(
                 record,
                 cfg["min_output_arabic_ratio"],
@@ -458,6 +482,10 @@ def build_instructions(config, resolved_sha, task_eval_index, report):
             kept.append(record)
         filtered[split] = kept
         report["instruction"][f"filter_{split}"] = dict(reasons)
+        report["instruction"][f"english_labels_stripped_{split}"] = stripped
+        report["instruction"][f"categories_after_filter_{split}"] = dict(
+            Counter(r["category"] for r in kept).most_common()
+        )
         report["instruction"][f"categories_before_{split}"] = dict(
             Counter(to_record(r, split, i)["category"] for i, r in enumerate(rows)).most_common()
         )
@@ -478,16 +506,16 @@ def build_instructions(config, resolved_sha, task_eval_index, report):
         report["instruction"]["heldout_source"] = "official test split"
     else:
         train_all = dedup(filtered["train"])
-        held = stratified_sample(train_all, cfg["fallback_holdout_if_no_test_split"], category,
-                                 stable_rng(seed, "instruction_fallback"))
+        held = sampler(train_all, cfg["fallback_holdout_if_no_test_split"], category,
+                       stable_rng(seed, "instruction_fallback"))
         held_ids = {r["id"] for r in held}
         heldout_pool = held
         train_source = [r for r in filtered["train"] if r["id"] not in held_ids]
         report["instruction"]["heldout_source"] = "fallback: stratified hold-out from train (no test split)"
 
     n_dev, n_test = sizes["instruction_dev"], sizes["instruction_test"]
-    selected = stratified_sample(heldout_pool, n_dev + n_test, category, stable_rng(seed, "instruction_eval"))
-    dev = stratified_sample(selected, n_dev, category, stable_rng(seed, "instruction_dev"))
+    selected = sampler(heldout_pool, n_dev + n_test, category, stable_rng(seed, "instruction_eval"))
+    dev = sampler(selected, n_dev, category, stable_rng(seed, "instruction_dev"))
     dev_ids = {r["id"] for r in dev}
     test = [r for r in selected if r["id"] not in dev_ids]
 
@@ -523,7 +551,7 @@ def build_instructions(config, resolved_sha, task_eval_index, report):
             continue
         candidates.append(r)
     report["instruction"]["train_filter"] = dict(reasons)
-    train = stratified_sample(candidates, sizes["instruction_train"], category, stable_rng(seed, "instruction_train"))
+    train = sampler(candidates, sizes["instruction_train"], category, stable_rng(seed, "instruction_train"))
 
     def out(record, split):
         return {
@@ -542,6 +570,12 @@ def build_instructions(config, resolved_sha, task_eval_index, report):
     }
     for name, rows in outputs.items():
         report["instruction"][f"categories_{name}"] = dict(Counter(r["category"] for r in rows).most_common())
+        by_category = {}
+        for r in rows:
+            by_category.setdefault(r["category"], []).append(len(r["output"].split()))
+        report["instruction"][f"output_words_by_category_{name}"] = {
+            c: length_stats(v) for c, v in sorted(by_category.items())
+        }
     contamination = {"ngram_index_size": index.size, "boilerplate_ngrams": index.boilerplate_size, "examples": examples}
     return outputs, contamination
 
@@ -637,9 +671,28 @@ def render_report(manifest, report, contamination, checks) -> str:
     return "\n".join(lines) + "\n"
 
 
+def verify_existing_build(manifest_path: Path, version: str) -> int:
+    """Check every file of a completed build against its manifest (hash + rows)."""
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    bad = []
+    for name, entry in manifest["files"].items():
+        path = PROJECT_ROOT / entry["path"]
+        if not path.is_file():
+            bad.append(f"{name}: missing")
+        elif sha256_file(path) != entry["sha256"]:
+            bad.append(f"{name}: hash differs")
+    if bad:
+        log(f"[{version}] completed build exists but does NOT match its manifest: {bad}")
+        log("Restore the files (git checkout data/) or rebuild with --overwrite.")
+        return 3
+    log(f"[{version}] already built; all {len(manifest['files'])} files match {manifest_path.name}. Nothing to do.")
+    log("Use --overwrite only if you really intend to rebuild this version.")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--config", type=Path, default=PROJECT_ROOT / "configs" / "data_v1.yaml")
+    parser.add_argument("--config", type=Path, default=PROJECT_ROOT / "configs" / "data_v2.yaml")
     parser.add_argument("--overwrite", action="store_true", help="replace an existing build of the SAME version")
     args = parser.parse_args()
 
@@ -651,10 +704,8 @@ def main() -> int:
     # A completed build is protected (needs --overwrite); leftovers of an
     # interrupted or failed build are replaced automatically.
     if manifest_path.exists() and not args.overwrite:
-        raise FileExistsError(
-            f"A completed {config['version']} build exists ({manifest_path}). "
-            "Use --overwrite only to rebuild the same version, or create a new config version."
-        )
+        # Re-running a finished build is not an error: verify it and stop.
+        return verify_existing_build(manifest_path, config["version"])
     replace = True
     data_dir = prepare_output_dir(PROJECT_ROOT / config["output"]["data_dir"], replace, protected)
     report_dir = prepare_output_dir(PROJECT_ROOT / config["output"]["report_dir"], replace, protected)

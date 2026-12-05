@@ -299,3 +299,64 @@ def test_pick_split_files_with_fallback_and_error():
     assert pick_split_files(files, "urdu", "validation") == ["urdu/val-00000.parquet"]
     with pytest.raises(FileNotFoundError):
         pick_split_files(files, "hindi", "train")
+
+
+# ---------------------------------------------------------------------------
+# data_v2 additions
+# ---------------------------------------------------------------------------
+from urdu_assistant.data_prep import balanced_sample, strip_english_scaffold  # noqa: E402
+
+
+def test_group_qa_rows_resolves_translation_variants():
+    canonical = "لاہور پاکستان کا ایک بڑا شہر ہے"
+    variant = "لاہور پاکستان کا بڑا شہر ہے"
+    rows = [
+        _row("q1", "لاہور", 0, context=canonical),
+        _row("q1", "بڑا شہر", 0, context=variant),       # occurs in canonical too -> kept
+        _row("q1", "شہر ہے", 0, context=variant, question="کون سا شہر؟"),
+        _row("q1", "کراچی", None, context=variant),       # not in canonical -> skipped
+    ]
+    dropped, counts_v1 = group_qa_rows(rows, "validation", resolve_variants=False)
+    assert dropped == [] and counts_v1["dropped_conflicting_rows"] == 1
+    records, counts = group_qa_rows(rows, "validation", resolve_variants=True)
+    assert len(records) == 1
+    record = records[0]
+    assert record["context"] == canonical and record["question"] == "شہر کون سا ہے؟"
+    assert record["answers"] == ["لاہور", "بڑا شہر", "شہر ہے"]
+    assert all(canonical[s : s + len(a)] == a for a, s in zip(record["answers"], record["answer_starts"]))
+    assert counts["variant_rows_context"] == 3
+    assert counts["variant_rows_question"] == 1
+    assert counts["variant_answer_not_in_canonical_context"] == 1
+
+
+def test_group_qa_rows_label_disagreement_is_always_dropped():
+    rows = [_row("q1", "لاہور", 0), _row("q1", impossible=True)]
+    records, counts = group_qa_rows(rows, "validation", resolve_variants=True)
+    assert records == [] and counts["variant_rows_label"] == 1
+
+
+def test_balanced_sample_equal_shares_and_redistribution():
+    records = [{"id": i, "c": "a"} for i in range(50)] + [{"id": 100 + i, "c": "b"} for i in range(50)]
+    records += [{"id": 200 + i, "c": "c"} for i in range(3)]
+    sample = balanced_sample(records, 30, lambda r: r["c"], stable_rng(1, "b"))
+    counts = {k: sum(r["c"] == k for r in sample) for k in "abc"}
+    assert len(sample) == 30 and counts["c"] == 3
+    assert abs(counts["a"] - counts["b"]) <= 1 and counts["a"] + counts["b"] == 27
+    again = balanced_sample(records, 30, lambda r: r["c"], stable_rng(1, "b"))
+    assert [r["id"] for r in sample] == [r["id"] for r in again]
+    with pytest.raises(ValueError):
+        balanced_sample(records, 104, lambda r: r["c"], stable_rng(1, "b"))
+
+
+def test_balanced_sample_can_take_everything():
+    records = [{"id": i, "c": "a" if i < 7 else "b"} for i in range(10)]
+    assert len(balanced_sample(records, 10, lambda r: r["c"], stable_rng(0, "b"))) == 10
+
+
+def test_strip_english_scaffold():
+    text, changed = strip_english_scaffold("Reasoning: علی کا وزن 60 ہے Answer: 70 کلوگرام")
+    assert changed and text == "علی کا وزن 60 ہے\n70 کلوگرام"
+    text, changed = strip_english_scaffold("final answer : جواب یہ ہے")
+    assert changed and text == "جواب یہ ہے"
+    text, changed = strip_english_scaffold("یہ بیان 'طب' کے زمرے میں آتا ہے")
+    assert not changed and text == "یہ بیان 'طب' کے زمرے میں آتا ہے"

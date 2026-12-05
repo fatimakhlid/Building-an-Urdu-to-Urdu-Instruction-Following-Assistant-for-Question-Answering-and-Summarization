@@ -1,0 +1,48 @@
+No CUDA GPU visible to PyTorch. Check `nvidia-smi` and that the CUDA build of torch is installed.
+python failed with exit status 1.
+No CUDA GPU visible to PyTorch. Check `nvidia-smi` and that the CUDA build of torch is installed.
+python failed with exit status 1.
+GPU: NVIDIA GeForce RTX 3050 Laptop GPU · 3.68 GB (3.59 GB free) · dtype bfloat16 · engine hf
+Few-shot exemplars: {"qa": ["56e6fd9cde9d371400068114", "5acd89d907355d001abf465a", "56e7521e00c9c71400d76fb4", "5a82188631013a001a3351e7"], "summarization": ["xlsum_urdu-train-9570"]}
+
+=== qwen1.5b: Qwen/Qwen2.5-1.5B-Instruct @ 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 (hf) ===
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 664.12it/s]
+downloads ready in 0s
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<00:35,  9.43it/s]Loading weights:   3%|▎         | 11/338 [00:00<00:05, 60.39it/s]Loading weights:  12%|█▏        | 41/338 [00:00<00:01, 160.49it/s]Loading weights:  20%|██        | 69/338 [00:00<00:01, 205.42it/s]Loading weights:  30%|██▉       | 101/338 [00:00<00:00, 241.79it/s]Loading weights:  41%|████▏     | 140/338 [00:00<00:00, 290.67it/s]Loading weights:  54%|█████▍    | 183/338 [00:00<00:00, 332.83it/s]Loading weights:  65%|██████▌   | 220/338 [00:00<00:00, 339.71it/s]Loading weights:  79%|███████▉  | 267/338 [00:00<00:00, 375.48it/s]Loading weights:  93%|█████████▎| 315/338 [00:01<00:00, 401.02it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 310.35it/s]
+[hf] model loaded in 6s
+[qwen1.5b/zero_shot/qa_test] 1000 to generate (0 already done)
+[qwen1.5b/zero_shot/qa_test] 64/1000 saved · 0.9 min · ETA 13 min
+[qwen1.5b/zero_shot/qa_test] 128/1000 saved · 1.8 min · ETA 12 min
+[qwen1.5b/zero_shot/qa_test] 192/1000 saved · 2.7 min · ETA 12 min
+[qwen1.5b/zero_shot/qa_test] 256/1000 saved · 3.6 min · ETA 10 min
+[qwen1.5b/zero_shot/qa_test] 320/1000 saved · 4.5 min · ETA 10 min
+[qwen1.5b/zero_shot/qa_test] 384/1000 saved · 5.5 min · ETA 9 min
+[qwen1.5b/zero_shot/qa_test] 448/1000 saved · 6.4 min · ETA 8 min
+[qwen1.5b/zero_shot/qa_test] 512/1000 saved · 7.3 min · ETA 7 min
+[qwen1.5b/zero_shot/qa_test] 576/1000 saved · 8.2 min · ETA 6 min
+[qwen1.5b/zero_shot/qa_test] 640/1000 saved · 9.1 min · ETA 5 min
+[qwen1.5b/zero_shot/qa_test] 704/1000 saved · 10.0 min · ETA 4 min
+[qwen1.5b/zero_shot/qa_test] 768/1000 saved · 11.0 min · ETA 3 min
+[qwen1.5b/zero_shot/qa_test] 832/1000 saved · 11.9 min · ETA 2 min
+[qwen1.5b/zero_shot/qa_test] 896/1000 saved · 12.8 min · ETA 1 min
+[qwen1.5b/zero_shot/qa_test] 960/1000 saved · 13.7 min · ETA 1 min
+[qwen1.5b/zero_shot/qa_test] 1000/1000 saved · 14.2 min · ETA 0 min
+[qwen1.5b/zero_shot/qa_test] done in 14.2 min (39.0 output tok/s)
+[qwen1.5b/zero_shot/qa_dev] 600 to generate (0 already done)
+[qwen1.5b/zero_shot/qa_dev] 64/600 saved · 0.9 min · ETA 7 min
+[qwen1.5b/zero_shot/qa_dev] 128/600 saved · 1.7 min · ETA 6 min
+[qwen1.5b/zero_shot/qa_dev] 192/600 saved · 2.6 min · ETA 5 min
+[qwen1.5b/zero_shot/qa_dev] 256/600 saved · 3.2 min · ETA 4 min
+[qwen1.5b/zero_shot/qa_dev] 320/600 saved · 3.8 min · ETA 3 min
+[qwen1.5b/zero_shot/qa_dev] 384/600 saved · 4.5 min · ETA 3 min
+[qwen1.5b/zero_shot/qa_dev] 448/600 saved · 5.2 min · ETA 2 min
+[qwen1.5b/zero_shot/qa_dev] 512/600 saved · 5.8 min · ETA 1 min
+[qwen1.5b/zero_shot/qa_dev] 576/600 saved · 6.5 min · ETA 0 min
+[qwen1.5b/zero_shot/qa_dev] 600/600 saved · 6.7 min · ETA 0 min
+[qwen1.5b/zero_shot/qa_dev] done in 6.7 min (48.9 output tok/s)
+[qwen1.5b/zero_shot/qa_frozen] 100 to generate (0 already done)
+[qwen1.5b/zero_shot/qa_frozen] 64/100 saved · 0.7 min · ETA 0 min
+[qwen1.5b/zero_shot/qa_frozen] 100/100 saved · 1.1 min · ETA 0 min
+[qwen1.5b/zero_shot/qa_frozen] done in 1.1 min (52.6 output tok/s)
+[qwen1.5b/zero_shot/summarization_test] 500 to generate (0 already done)
+[hf] out of memory; batch size -> 2

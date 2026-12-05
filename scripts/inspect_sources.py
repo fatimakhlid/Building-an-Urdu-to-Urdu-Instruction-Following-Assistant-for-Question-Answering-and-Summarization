@@ -12,7 +12,7 @@ column names, a few truncated sample rows and task-specific statistics:
 Writes results_v2/phase2_source_inspection/{inspection.json, INSPECTION.md}.
 Read-only with respect to the project; downloads go to the Hugging Face cache.
 
-Usage:  python scripts/inspect_sources.py [--config configs/data_v1.yaml] [--overwrite]
+Usage:  python scripts/inspect_sources.py [--config configs/data_v2.yaml] [--overwrite]
 """
 
 from __future__ import annotations
@@ -162,7 +162,7 @@ def render(report) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--config", type=Path, default=PROJECT_ROOT / "configs" / "data_v1.yaml")
+    parser.add_argument("--config", type=Path, default=PROJECT_ROOT / "configs" / "data_v2.yaml")
     parser.add_argument("--output-dir", type=Path, default=PROJECT_ROOT / "results_v2" / "phase2_source_inspection")
     parser.add_argument("--overwrite", action="store_true", help="kept for compatibility; replacing is now the default")
     args = parser.parse_args()

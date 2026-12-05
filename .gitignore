@@ -16,3 +16,6 @@ report/PROJECT_AUDIT.md
 results_v2/phase1_rescored_historical/SUMMARY.md
 results_v2/phase2_data_build/DATA_REPORT.md
 results_v2/phase2_source_inspection/INSPECTION.md
+.venv/
+results_v2/phase3_generations_smoke/
+results_v2/phase3_scores_smoke/
