@@ -10,7 +10,9 @@ Engines take token-ID prompts and return, per prompt:
 * ``HFEngine``: plain ``transformers`` greedy generation in length-sorted batches,
   optionally with 4-bit NF4 weights (bitsandbytes) - the same loading path the
   Phase 4 QLoRA models are evaluated with. Batch halving on out-of-memory.
-* ``VLLMEngine``: for large GPUs only (not used on the RTX 3050).
+* ``VLLMEngine``: for large GPUs only (not used on the RTX 3050). Phase 4: optional LoRA
+  adapter applied on the bf16 base (``lora_path``), the same engine for base and fine-tuned model.
+  ``HFEngine`` accepts the same ``lora_path`` (PEFT) as a slower fallback.
 
 All use greedy decoding, so outputs are deterministic up to floating-point
 non-associativity in GPU kernels (documented limitation).
@@ -81,9 +83,11 @@ def generation_eos_ids(local_path: str) -> List[int]:
 class VLLMEngine:
     name = "vllm"
 
-    def __init__(self, local_path: str, dtype: str, max_model_len: int, gpu_memory_utilization: float, seed: int):
+    def __init__(self, local_path: str, dtype: str, max_model_len: int, gpu_memory_utilization: float, seed: int,
+                 lora_path: Optional[str] = None, max_lora_rank: int = 16):
         from vllm import LLM
 
+        lora_kwargs = {"enable_lora": True, "max_lora_rank": max_lora_rank, "max_loras": 1} if lora_path else {}
         self.llm = LLM(
             model=local_path,
             dtype=dtype,
@@ -91,7 +95,13 @@ class VLLMEngine:
             gpu_memory_utilization=gpu_memory_utilization,
             seed=seed,
             trust_remote_code=False,
+            **lora_kwargs,
         )
+        self.lora_request = None
+        if lora_path:
+            from vllm.lora.request import LoRARequest
+
+            self.lora_request = LoRARequest("phase4_adapter", 1, lora_path)
 
     def generate(
         self, prompts: Sequence[List[int]], max_new_tokens: int, stop_ids: Sequence[int], logprobs: bool,
@@ -106,7 +116,8 @@ class VLLMEngine:
             logprobs=1 if logprobs else None,
             skip_special_tokens=True,
         )
-        outputs = self.llm.generate([{"prompt_token_ids": list(p)} for p in prompts], params, use_tqdm=True)
+        outputs = self.llm.generate([{"prompt_token_ids": list(p)} for p in prompts], params, use_tqdm=True,
+                                    lora_request=self.lora_request)
         results = []
         for output in outputs:
             completion = output.outputs[0]
@@ -209,7 +220,8 @@ class LlamaCppEngine:
 class HFEngine:
     name = "hf"
 
-    def __init__(self, local_path: str, dtype: str, batch_size: int = 8, quantization: Optional[str] = None):
+    def __init__(self, local_path: str, dtype: str, batch_size: int = 8, quantization: Optional[str] = None,
+                 lora_path: Optional[str] = None):
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -229,7 +241,12 @@ class HFEngine:
             raise ValueError(f"Unknown quantization {quantization!r} (use nf4 or null)")
         self.model = AutoModelForCausalLM.from_pretrained(
             local_path, dtype=getattr(torch, dtype), device_map={"": 0}, attn_implementation="sdpa", **kwargs
-        ).eval()
+        )
+        if lora_path:
+            from peft import PeftModel
+
+            self.model = PeftModel.from_pretrained(self.model, lora_path)
+        self.model.eval()
         self.pad_id = self.tokenizer.pad_token_id
         if self.pad_id is None:
             self.pad_id = self.tokenizer.eos_token_id
@@ -294,15 +311,21 @@ class HFEngine:
         return results
 
 
-def make_engine(name: str, weights_path: str, dtype: str, engine_cfg: Dict, seed: int):
-    """``weights_path``: HF snapshot folder (hf, vllm) or a .gguf file (llamacpp)."""
+def make_engine(name: str, weights_path: str, dtype: str, engine_cfg: Dict, seed: int,
+                lora_path: Optional[str] = None, max_lora_rank: int = 16):
+    """``weights_path``: HF snapshot folder (hf, vllm) or a .gguf file (llamacpp).
+    ``lora_path``: optional PEFT adapter folder (vllm, hf only)."""
     started = time.time()
     if name == "vllm":
         engine = VLLMEngine(
-            weights_path, dtype, engine_cfg["max_model_len"], engine_cfg["gpu_memory_utilization"], seed
+            weights_path, dtype, engine_cfg["max_model_len"], engine_cfg["gpu_memory_utilization"], seed,
+            lora_path, max_lora_rank,
         )
     elif name == "hf":
-        engine = HFEngine(weights_path, dtype, int(engine_cfg.get("batch_size", 4)), engine_cfg.get("quantization"))
+        engine = HFEngine(weights_path, dtype, int(engine_cfg.get("batch_size", 4)), engine_cfg.get("quantization"),
+                          lora_path)
+    elif lora_path:
+        raise ValueError("LoRA adapters are only supported by the vllm and hf engines.")
     elif name == "llamacpp":
         engine = LlamaCppEngine(weights_path, engine_cfg, seed)
     else:

@@ -84,3 +84,16 @@ def test_qwen_context_fits_few_shot_summaries():
     budget = CONFIG["budgets"]["summarization"]
     assert "summarization" in model_runs(CONFIG, "qwen1.5b")["few_shot"]
     assert budget["input"] + budget["output"] + 1500 <= n_ctx
+
+
+def test_score_task_reports_strict_primary_and_variant_separately():
+    from urdu_assistant.metrics import NO_ANSWER_VARIANT_URDU
+
+    module = load_score_script()
+    rows = [{"id": "u", "is_impossible": True, "answers": [], "answer": ""}]
+    preds = [{"prediction": NO_ANSWER_VARIANT_URDU}]
+    aggregate, items, extra = module.score_task("qa", rows, preds, None, None)
+    assert aggregate["token_f1"] == 0.0 and items[0]["token_f1"] == 0.0   # primary: strict, unchanged
+    assert extra["lenient"]["token_f1"] == 0.0
+    assert extra["abstention_variant"]["token_f1"] == 100.0
+    assert extra["_variant_items"][0]["abstained"]

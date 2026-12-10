@@ -3,6 +3,7 @@
 Primary metrics (pre-registered, IMPLEMENTATION_LOG.md Phase 3):
 * QA: token F1, v2 normalisation, STRICT abstention, max over gold answers.
   Secondary: lenient abstention; EM; answerable F1; no-answer accuracy.
+  Post-hoc sensitivity only: "variant" abstention (no-answer sentence without final ہے).
 * Summarisation: ROUGE-L F1 with the Urdu tokenizer (v2). Secondary: ROUGE-1/2.
 * Instructions: chrF++ on v2-normalised text (sacrebleu). Secondary: ROUGE-L, by category;
   for label-style categories (sentiment, classification) also label_match / label_exact.

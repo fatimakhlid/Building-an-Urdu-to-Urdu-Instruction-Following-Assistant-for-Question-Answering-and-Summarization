@@ -39,7 +39,7 @@ import yaml  # noqa: E402
 from urdu_assistant import evalsets  # noqa: E402
 from urdu_assistant.data_prep import stable_rng  # noqa: E402
 from urdu_assistant.env import describe_environment, recommended_compute_dtype  # noqa: E402
-from urdu_assistant.io_utils import read_jsonl, write_json  # noqa: E402
+from urdu_assistant.io_utils import read_jsonl, sha256_file, write_json  # noqa: E402
 from urdu_assistant.prompts import (  # noqa: E402
     cut_at_stop_strings,
     plan_prompt,
@@ -261,7 +261,17 @@ def main() -> int:
     stops = stop_token_ids(tokenizer, generation_eos_ids(tokenizer_path))
     special_stops = [t for t in tokenizer.convert_ids_to_tokens(stops) if t]
     stop_strings = list(spec.get("stop_strings") or []) + special_stops
-    engine = make_engine(engine_name, weights_path, dtype, engine_cfg, seed)
+    lora_path, lora_info = None, None
+    if spec.get("lora"):  # Phase 4: fine-tuned adapter on top of the base model
+        lora_dir = PROJECT_ROOT / spec["lora"]["path"]
+        adapter_file = lora_dir / "adapter_model.safetensors"
+        if not adapter_file.is_file():
+            raise SystemExit(f"LoRA adapter not found: {adapter_file}. Train first: python scripts/finetune_qlora.py")
+        lora_path = str(lora_dir)
+        lora_info = {**spec["lora"], "adapter_sha256": sha256_file(adapter_file)}
+        log(f"LoRA adapter: {lora_dir} (sha256 {lora_info['adapter_sha256'][:12]})")
+    engine = make_engine(engine_name, weights_path, dtype, engine_cfg, seed, lora_path,
+                         int((spec.get("lora") or {}).get("max_rank", 16)))
     use_logprobs = bool(config["decoding"]["logprobs"]) and engine_name != "llamacpp"
 
     info_path = output_dir / model_key / "run_info.json"
@@ -272,6 +282,7 @@ def main() -> int:
             "model": {k: v for k, v in spec.items() if k != "runs"},
             "resolved_revision": revision,
             "gguf": gguf_info,
+            "lora": lora_info,
             "prompt_style": style,
             "stop_token_ids": stops,
             "stop_strings": stop_strings,
@@ -370,6 +381,7 @@ def main() -> int:
     info["model_seconds_total_last_session"] = round(time.time() - started, 1)
     write_json(info_path, info)
     log(f"\nAll requested runs for {model_key} finished. Score with: python scripts/score_phase3.py"
+        + ("" if args.config.name == "phase3_baselines.yaml" else f" --config configs/{args.config.name}")
         + (" --smoke" if args.smoke else ""))
     return 0
 

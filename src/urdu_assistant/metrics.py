@@ -12,6 +12,12 @@ QA
       ``extract_answer_lenient``. It removes known format artefacts before the
       strict test so that, e.g., "نہیں، متن میں اس سوال کا جواب موجود نہیں ہے۔"
       or an abstention followed by an English "Answer:" block is recognised.
+    - ``variant`` (POST-HOC sensitivity analysis, added 2026-12-10 after the
+      Phase 3 outputs were seen, see IMPLEMENTATION_LOG.md "Phase 3 — abstention
+      variant"): exactly the strict rule, except that a prediction whose
+      normalised tokens equal ``NO_ANSWER_VARIANT_URDU`` (the no-answer sentence
+      without its final copula "ہے") also counts as an abstention. Nothing else
+      changes. It is NOT a primary metric and must never replace strict.
   Always report strict and lenient side by side; never only the better one.
 
 Summarisation
@@ -41,6 +47,9 @@ from typing import Dict, Iterable, List, Optional, Sequence
 from .normalize import UrduWordTokenizer, tokenize
 
 NO_ANSWER_URDU = "متن میں اس سوال کا جواب موجود نہیں ہے۔"
+# Same sentence without the final copula "ہے" (Llama-3.1-8B Q4_K_M zero-shot: 120/1000 test,
+# 76/600 dev, 11/100 frozen outputs). Only used by the post-hoc "variant" abstention mode.
+NO_ANSWER_VARIANT_URDU = "متن میں اس سوال کا جواب موجود نہیں۔"
 # The model sometimes writes the *positive* version of the abstention sentence
 # ("the text does contain the answer") before answering (12/100 Llama outputs).
 ANSWER_EXISTS_URDU = "متن میں اس سوال کا جواب موجود ہے۔"
@@ -133,15 +142,18 @@ def extract_answer_lenient(prediction: str, protocol: str = "v2") -> str:
 # ---------------------------------------------------------------------------
 # QA scoring
 # ---------------------------------------------------------------------------
+ABSTENTION_MODES = ("strict", "lenient", "variant")
+
+
 @dataclass(frozen=True)
 class QAConfig:
     protocol: str = "v2"  # "v1" reproduces the historical numbers
-    abstention: str = "strict"  # "strict" | "lenient"
+    abstention: str = "strict"  # "strict" | "lenient" | "variant" (post-hoc sensitivity)
     no_answer: str = NO_ANSWER_URDU
 
     def __post_init__(self) -> None:
-        if self.abstention not in ("strict", "lenient"):
-            raise ValueError("abstention must be 'strict' or 'lenient'.")
+        if self.abstention not in ABSTENTION_MODES:
+            raise ValueError(f"abstention must be one of {ABSTENTION_MODES}.")
 
 
 def score_qa_item(
@@ -157,9 +169,11 @@ def score_qa_item(
     EM and F1 are then the maximum over references (standard SQuAD practice).
     When omitted, the single ``reference`` is used, exactly as before.
     """
-    text = prediction if config.abstention == "strict" else extract_answer_lenient(prediction, config.protocol)
+    text = extract_answer_lenient(prediction, config.protocol) if config.abstention == "lenient" else prediction
     predicted = tokenize(text, config.protocol)
     no_answer_tokens = tokenize(config.no_answer, config.protocol)
+    if config.abstention == "variant" and predicted == tokenize(NO_ANSWER_VARIANT_URDU, config.protocol):
+        text, predicted = config.no_answer, no_answer_tokens  # whole prediction == variant sentence only
     abstained = predicted == no_answer_tokens
 
     if is_impossible:

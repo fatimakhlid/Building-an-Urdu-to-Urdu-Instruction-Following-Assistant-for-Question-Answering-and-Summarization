@@ -2,7 +2,7 @@
 
 import pytest
 
-from urdu_assistant.metrics import NO_ANSWER_URDU
+from urdu_assistant.metrics import NO_ANSWER_URDU, NO_ANSWER_VARIANT_URDU
 from urdu_assistant.scoring import (
     align,
     diagnostics,
@@ -39,6 +39,15 @@ def test_score_qa_lenient_accepts_padded_abstention():
     strict = score_qa(QA_ROWS, preds, "strict")["items"][1]
     lenient = score_qa(QA_ROWS, preds, "lenient")["items"][1]
     assert strict["exact_match"] == 0.0 and lenient["exact_match"] == 1.0
+
+
+def test_score_qa_variant_only_changes_variant_items():
+    preds = [{"prediction": "لاہور"}, {"prediction": NO_ANSWER_VARIANT_URDU}, {"prediction": "اسلام آباد"}]
+    strict = score_qa(QA_ROWS, preds, "strict")
+    variant = score_qa(QA_ROWS, preds, "variant")
+    assert strict["items"][1]["token_f1"] == 0.0 and variant["items"][1]["token_f1"] == 1.0
+    for i in (0, 2):
+        assert strict["items"][i] == variant["items"][i]
 
 
 def test_score_summaries_identity_is_perfect():

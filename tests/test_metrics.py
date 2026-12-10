@@ -9,6 +9,7 @@ import pytest
 from urdu_assistant.metrics import (
     ANSWER_EXISTS_URDU,
     NO_ANSWER_URDU,
+    NO_ANSWER_VARIANT_URDU,
     QAConfig,
     aggregate_qa,
     aggregate_summaries,
@@ -28,6 +29,7 @@ from urdu_assistant.metrics import (
 STRICT_V1 = QAConfig(protocol="v1", abstention="strict")
 STRICT_V2 = QAConfig(protocol="v2", abstention="strict")
 LENIENT_V2 = QAConfig(protocol="v2", abstention="lenient")
+VARIANT_V2 = QAConfig(protocol="v2", abstention="variant")
 
 
 # ---------------------------------------------------------------- token F1 / EM
@@ -124,6 +126,39 @@ def test_lenient_does_not_turn_long_answers_into_abstentions():
 def test_invalid_abstention_mode():
     with pytest.raises(ValueError):
         QAConfig(abstention="fuzzy")
+
+
+# ---------------------------------------------------------------- post-hoc abstention variant
+def test_variant_sentence_is_the_no_answer_sentence_without_final_copula():
+    assert NO_ANSWER_VARIANT_URDU.rstrip("۔").split() == NO_ANSWER_URDU.rstrip("۔").split()[:-1]
+
+
+def test_variant_mode_accepts_the_variant_on_unanswerable_items():
+    for prediction in (NO_ANSWER_VARIANT_URDU, "متن میں اس سوال کا جواب موجود نہیں", NO_ANSWER_URDU):
+        item = score_qa_item(prediction, "", True, VARIANT_V2)
+        assert item["abstained"] and item["exact_match"] == item["token_f1"] == 1.0
+
+
+def test_strict_and_lenient_still_reject_the_variant():
+    # The primary (strict) metric and the pre-registered lenient metric are unchanged.
+    assert not score_qa_item(NO_ANSWER_VARIANT_URDU, "", True, STRICT_V2)["abstained"]
+    assert not score_qa_item(NO_ANSWER_VARIANT_URDU, "", True, LENIENT_V2)["abstained"]
+
+
+def test_variant_on_answerable_item_is_a_false_abstention():
+    item = score_qa_item(NO_ANSWER_VARIANT_URDU, "کراچی", False, VARIANT_V2)
+    assert item["abstained"] and item["token_f1"] == 0.0 and not item["answered"]
+
+
+def test_variant_mode_matches_the_whole_prediction_only():
+    # No lenient extraction: extra words, other negations or padding are not abstentions.
+    for prediction in ("نہیں، " + NO_ANSWER_VARIANT_URDU, NO_ANSWER_VARIANT_URDU + " لاہور", "جواب موجود نہیں۔"):
+        assert not score_qa_item(prediction, "", True, VARIANT_V2)["abstained"]
+
+
+def test_variant_mode_equals_strict_for_ordinary_answers():
+    for prediction, reference in (("لاہور", "لاہور"), ("شہر لاہور", "لاہور"), ("", "کراچی")):
+        assert score_qa_item(prediction, reference, False, VARIANT_V2) == score_qa_item(prediction, reference, False, STRICT_V2)
 
 
 # ---------------------------------------------------------------- aggregation

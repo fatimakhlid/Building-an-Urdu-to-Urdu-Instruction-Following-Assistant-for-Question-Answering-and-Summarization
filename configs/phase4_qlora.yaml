@@ -1,0 +1,117 @@
+# Phase 4 — QLoRA fine-tuning of Llama-3.1-8B-Instruct + its evaluation.
+# Pre-registered 2026-12-10, BEFORE any training or Phase 4 output: IMPLEMENTATION_LOG.md,
+# "Phase 4 — amendment phase4_v1". Any change after the first full run = new config file + new folders.
+#
+# Used by:
+#   scripts/finetune_qlora.py      (the `training` block)
+#   scripts/generate_baselines.py  --config configs/phase4_qlora.yaml   (the `models` / `runs` blocks)
+#   scripts/score_phase3.py        --config configs/phase4_qlora.yaml   (scores + pre-registered tests)
+# Prompts, budgets and decoding are copied UNCHANGED from configs/phase3_baselines.yaml
+# (tests/test_phase4_config.py checks that they stay identical).
+
+version: phase4_v1
+data_manifest: data/manifests/splits_data_v2.json
+frozen_manifest: data/manifests/frozen_eval_v1.json
+output_dir: results_v2/phase4_generations
+scores_dir: results_v2/phase4_scores
+seed: 20261210
+
+training:
+  base:
+    repo_id: meta-llama/Llama-3.1-8B-Instruct      # gated: accept the licence on HF; token in .env
+    revision: 0e9e39f249a16976918f6564b8830bc894c89659
+  adapter_dir: results_v2/phase4_adapters/llama8b_qlora   # NOT in git (size); keep on the pod volume / download
+  train_files: [qa, summarization, instruction]   # evalsets.TRAIN_FILE: qa_train_main, summary_train, instruction_train
+  dev_subset_per_task: 100                        # fixed seeded dev items for the dev loss (checkpoint selection)
+  quantization: {quant_type: nf4, double_quant: true, compute_dtype: bfloat16}
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+    target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  optimisation:
+    learning_rate: 2.0e-4
+    lr_scheduler: cosine
+    warmup_ratio: 0.03
+    weight_decay: 0.0
+    max_grad_norm: 1.0
+    optimizer: paged_adamw_8bit
+    epochs: 1
+    per_device_batch_size: 1                      # x accumulation = effective batch 16
+    gradient_accumulation: 16
+    gradient_checkpointing: true
+  eval_every_steps: 75
+  save_total_limit: 3
+  logging_steps: 10
+
+models:
+  llama8b_bf16:                                    # matched control: base model, same engine, no adapter
+    repo_id: meta-llama/Llama-3.1-8B-Instruct
+    revision: 0e9e39f249a16976918f6564b8830bc894c89659
+    engine: vllm
+  llama8b_qlora:                                   # base + the Phase 4 LoRA adapter (bf16 inference)
+    repo_id: meta-llama/Llama-3.1-8B-Instruct
+    revision: 0e9e39f249a16976918f6564b8830bc894c89659
+    engine: vllm
+    lora:
+      path: results_v2/phase4_adapters/llama8b_qlora/adapter_best
+      max_rank: 16
+
+chat_template_date: "26 Jul 2024"
+
+decoding:
+  temperature: 0.0
+  logprobs: true                                   # vLLM records log-probabilities (used in Phase 5)
+
+budgets:
+  qa: {input: 2048, output: 48}
+  summarization: {input: 4096, output: 256}
+  instruction: {input: 1024, output: 512}
+
+runs:                                              # zero-shot only: the fine-tuned model is used without exemplars
+  zero_shot:
+    qa: [test, dev, frozen]
+    summarization: [test, dev, frozen]
+    instruction: [test, dev]
+
+few_shot:                                          # unused in Phase 4 (kept: the generation script expects it)
+  qa: {answerable: 2, unanswerable: 2, max_context_words: 120, max_answer_words: 5}
+  summarization: {examples: 1, article_words: [150, 300], summary_words: [20, 40]}
+
+prompts:
+  qa:
+    system: "سوال کا جواب دیے گئے متن میں تلاش کریں۔ اگر جواب موجود ہے تو متن سے مختصر جواب بعینہٖ نقل کریں، چاہے سوال اور متن کے الفاظ مختلف ہوں۔ صرف اردو رسم الخط میں جواب دیں اور کوئی وضاحت نہ دیں۔ اگر متن میں جواب کی کوئی واضح بنیاد نہ ہو تو صرف یہ جملہ لکھیں: متن میں اس سوال کا جواب موجود نہیں ہے۔"
+    user: "متن:\n{context}\n\nسوال: {question}\nمتن سے مختصر جواب:"
+  summarization:
+    system: "خبر کا مرکزی واقعہ اور اہم ترین تفصیل اپنے الفاظ میں بیان کریں۔ صرف اردو رسم الخط میں ایک مختصر پیراگراف لکھیں جس میں ایک یا دو مکمل جملے ہوں۔ عنوان، فہرست، غیر ضروری اقتباس اور متن سے باہر کی معلومات شامل نہ کریں۔"
+    user: "خبر:\n{text}\n\nمرکزی خبر کا مختصر خلاصہ اردو میں لکھیں۔"
+  instruction:
+    system: "آپ ایک مددگار اردو معاون ہیں۔ صارف کی ہدایت پر عمل کریں اور صرف اردو رسم الخط میں درست، واضح اور مختصر جواب دیں۔"
+    user: "{instruction}"
+
+scoring:
+  label_categories: [sentiment, classification]
+  # Phase 3 generations re-used as reference systems (scored again from their files; never modified).
+  reference_generations:
+    - {name: p3_llama8b_q4, dir: results_v2/phase3_generations, model: llama8b, settings: [zero_shot, few_shot]}
+    - {name: p3_alif8b_q4, dir: results_v2/phase3_generations, model: alif8b, settings: [zero_shot]}
+  # Pre-registered paired tests on TEST (Holm over these 8). [model, setting] pairs.
+  comparisons:
+    - [[llama8b_qlora, zero_shot], [llama8b_bf16, zero_shot], qa]
+    - [[llama8b_qlora, zero_shot], [llama8b_bf16, zero_shot], summarization]
+    - [[llama8b_qlora, zero_shot], [llama8b_bf16, zero_shot], instruction]
+    - [[llama8b_qlora, zero_shot], [p3_llama8b_q4, few_shot], qa]
+    - [[llama8b_qlora, zero_shot], [p3_llama8b_q4, zero_shot], summarization]
+    - [[llama8b_qlora, zero_shot], [p3_alif8b_q4, zero_shot], instruction]
+    - [[llama8b_qlora, zero_shot], [always_abstain, baseline], qa]
+    - [[llama8b_qlora, zero_shot], [lead2, baseline], summarization]
+
+engines:
+  vllm:
+    gpu_memory_utilization: 0.90
+    max_model_len: 4608                            # summary budget 4096 + 256 output (+ margin)
+    write_every: 256
+  hf:                                              # fallback if vLLM cannot be installed (slower)
+    quantization: null                             # bf16, like vLLM
+    batch_size: 8
+    write_every: 64

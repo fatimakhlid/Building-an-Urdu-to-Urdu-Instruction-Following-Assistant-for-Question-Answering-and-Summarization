@@ -1,15 +1,158 @@
 [
   {
     "task": "qa",
+    "a": "llama8b/zero_shot",
+    "b": "always_abstain/baseline",
+    "metric": "token_f1",
+    "difference": -12.52,
+    "ci95": [
+      -17.58,
+      -7.5
+    ],
+    "p_permutation": 9.999000099990002e-05,
+    "p_holm": 0.0011998800119988001
+  },
+  {
+    "task": "qa",
+    "a": "alif8b/zero_shot",
+    "b": "always_abstain/baseline",
+    "metric": "token_f1",
+    "difference": 0.54,
+    "ci95": [
+      -1.27,
+      2.42
+    ],
+    "p_permutation": 0.5558444155584441,
+    "p_holm": 0.5558444155584441
+  },
+  {
+    "task": "qa",
     "a": "qwen1.5b/zero_shot",
     "b": "always_abstain/baseline",
     "metric": "token_f1",
-    "difference": -36.37,
+    "difference": -11.5,
     "ci95": [
-      -39.99,
-      -32.77
+      -13.97,
+      -9.12
     ],
     "p_permutation": 9.999000099990002e-05,
-    "p_holm": 9.999000099990002e-05
+    "p_holm": 0.0011998800119988001
+  },
+  {
+    "task": "qa",
+    "a": "llama8b/zero_shot",
+    "b": "alif8b/zero_shot",
+    "metric": "token_f1",
+    "difference": -13.06,
+    "ci95": [
+      -17.76,
+      -8.4
+    ],
+    "p_permutation": 9.999000099990002e-05,
+    "p_holm": 0.0011998800119988001
+  },
+  {
+    "task": "qa",
+    "a": "llama8b/few_shot",
+    "b": "llama8b/zero_shot",
+    "metric": "token_f1",
+    "difference": 19.76,
+    "ci95": [
+      16.73,
+      22.83
+    ],
+    "p_permutation": 9.999000099990002e-05,
+    "p_holm": 0.0011998800119988001
+  },
+  {
+    "task": "qa",
+    "a": "alif8b/few_shot",
+    "b": "alif8b/zero_shot",
+    "metric": "token_f1",
+    "difference": -3.22,
+    "ci95": [
+      -6.69,
+      0.14
+    ],
+    "p_permutation": 0.06419358064193581,
+    "p_holm": 0.12838716128387162
+  },
+  {
+    "task": "summarization",
+    "a": "llama8b/zero_shot",
+    "b": "lead2/baseline",
+    "metric": "rougeL",
+    "difference": 5.0,
+    "ci95": [
+      4.27,
+      5.74
+    ],
+    "p_permutation": 9.999000099990002e-05,
+    "p_holm": 0.0011998800119988001
+  },
+  {
+    "task": "summarization",
+    "a": "alif8b/zero_shot",
+    "b": "lead2/baseline",
+    "metric": "rougeL",
+    "difference": 3.6,
+    "ci95": [
+      2.9,
+      4.29
+    ],
+    "p_permutation": 9.999000099990002e-05,
+    "p_holm": 0.0011998800119988001
+  },
+  {
+    "task": "summarization",
+    "a": "llama8b/zero_shot",
+    "b": "alif8b/zero_shot",
+    "metric": "rougeL",
+    "difference": 1.41,
+    "ci95": [
+      0.64,
+      2.17
+    ],
+    "p_permutation": 0.00019998000199980003,
+    "p_holm": 0.0011998800119988001
+  },
+  {
+    "task": "summarization",
+    "a": "qwen1.5b/zero_shot",
+    "b": "lead2/baseline",
+    "metric": "rougeL",
+    "difference": -1.51,
+    "ci95": [
+      -2.01,
+      -1.0
+    ],
+    "p_permutation": 9.999000099990002e-05,
+    "p_holm": 0.0011998800119988001
+  },
+  {
+    "task": "summarization",
+    "a": "qwen1.5b/few_shot",
+    "b": "qwen1.5b/zero_shot",
+    "metric": "rougeL",
+    "difference": 1.2,
+    "ci95": [
+      0.58,
+      1.78
+    ],
+    "p_permutation": 9.999000099990002e-05,
+    "p_holm": 0.0011998800119988001
+  },
+  {
+    "task": "instruction",
+    "a": "llama8b/zero_shot",
+    "b": "alif8b/zero_shot",
+    "metric": "chrf",
+    "difference": -5.6,
+    "ci95": [
+      -8.03,
+      -3.18
+    ],
+    "p_permutation": 0.00019998000199980003,
+    "p_holm": 0.0011998800119988001
   }
 ]
