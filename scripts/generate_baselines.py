@@ -57,12 +57,17 @@ def log(message: str) -> None:
 
 
 def load_dotenv_if_present() -> None:
-    try:
-        from dotenv import load_dotenv
-
-        load_dotenv(PROJECT_ROOT / ".env")
-    except ImportError:
-        pass
+    """Project .env wins over an HF_TOKEN already in the shell (pod templates often set a stale one)."""
+    env = PROJECT_ROOT / ".env"
+    if env.is_file():
+        for line in env.read_text(encoding="utf-8").splitlines():
+            if "=" in line and not line.lstrip().startswith("#"):
+                key, value = line.split("=", 1)
+                os.environ[key.strip()] = value.strip().strip('"').strip("'")
+    token = os.environ.get("HF_TOKEN", "")
+    source = ".env" if env.is_file() and "HF_TOKEN" in env.read_text(encoding="utf-8") else "shell environment"
+    log(f"HF_TOKEN: {'set (' + token[:5] + '…, from ' + source + ')' if token.startswith('hf_') else 'MISSING or invalid'}"
+        + ("" if token.startswith("hf_") else f" -> create {env} with the line HF_TOKEN=hf_... (gated Llama needs it)"))
 
 
 def pick(value: str, available, label: str):

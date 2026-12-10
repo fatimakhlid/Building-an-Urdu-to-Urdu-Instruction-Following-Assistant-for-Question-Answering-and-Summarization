@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import sys
 import time
@@ -51,12 +52,12 @@ def log(message: str) -> None:
 def load_dotenv_if_present() -> None:
     env = PROJECT_ROOT / ".env"
     if env.is_file():
-        import os
-
         for line in env.read_text(encoding="utf-8").splitlines():
             if "=" in line and not line.lstrip().startswith("#"):
                 key, value = line.split("=", 1)
-                os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+                os.environ[key.strip()] = value.strip().strip('"').strip("'")  # .env wins
+    log("HF_TOKEN: " + ("set" if os.environ.get("HF_TOKEN", "").startswith("hf_") else
+                        f"MISSING -> create {env} with HF_TOKEN=hf_..."))
 
 
 def main() -> int:
@@ -197,14 +198,18 @@ def main() -> int:
                 + " · ".join(f"{k} {v:.4g}" for k, v in logs.items() if isinstance(v, (int, float))))
 
     every = 5 if args.smoke else tcfg["eval_every_steps"]
-    training_args = TrainingArguments(
+    # Warm-up as an explicit step count (newer transformers removed ``warmup_ratio``): same 3 %.
+    total_steps = SMOKE_STEPS if args.smoke else -(-len(train) // effective_batch) * opt["epochs"]
+    warmup_steps = max(1, round(opt["warmup_ratio"] * total_steps))
+    log(f"optimiser steps: {total_steps} (warm-up {warmup_steps})")
+    arg_values = dict(
         output_dir=str(out_dir),
         per_device_train_batch_size=batch,
         per_device_eval_batch_size=batch,
         gradient_accumulation_steps=accumulation,
         learning_rate=opt["learning_rate"],
         lr_scheduler_type=opt["lr_scheduler"],
-        warmup_ratio=opt["warmup_ratio"],
+        warmup_steps=warmup_steps,
         weight_decay=opt["weight_decay"],
         max_grad_norm=opt["max_grad_norm"],
         optim=opt["optimizer"],
@@ -228,6 +233,13 @@ def main() -> int:
         report_to="none",
         dataloader_num_workers=2,
     )
+    import inspect
+
+    accepted = set(inspect.signature(TrainingArguments.__init__).parameters)
+    unknown = sorted(k for k in arg_values if k not in accepted)
+    if unknown:
+        raise SystemExit(f"This transformers version does not accept: {unknown}. Paste this line to get the fix.")
+    training_args = TrainingArguments(**arg_values)
     trainer = Trainer(
         model=model,
         args=training_args,
