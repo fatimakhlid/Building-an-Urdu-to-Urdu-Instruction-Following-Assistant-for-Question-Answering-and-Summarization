@@ -46,3 +46,18 @@ downloads ready in 0s
 [qwen1.5b/zero_shot/qa_frozen] done in 1.1 min (52.6 output tok/s)
 [qwen1.5b/zero_shot/summarization_test] 500 to generate (0 already done)
 [hf] out of memory; batch size -> 2
+PyTorch is not installed in this Python (/home/beown/miniconda3/bin/python). Wrong environment? Run `conda activate astar` (the notebook's kernel) and try again.
+python failed with exit status 1.
+GPU: NVIDIA GeForce RTX 3050 Laptop GPU · 3.68 GB (3.59 GB free) · dtype bfloat16 · engine hf
+Few-shot exemplars: {"qa": ["56e6fd9cde9d371400068114", "5acd89d907355d001abf465a", "56e7521e00c9c71400d76fb4", "5a82188631013a001a3351e7"], "summarization": ["xlsum_urdu-train-9570"]}
+
+=== qwen1.5b: Qwen/Qwen2.5-1.5B-Instruct @ 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 (hf) ===
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 934.74it/s]
+downloads ready in 0s
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<02:37,  2.14it/s]Loading weights:   1%|          | 4/338 [00:00<00:39,  8.52it/s]Loading weights:   5%|▍         | 16/338 [00:00<00:09, 34.49it/s]Loading weights:   8%|▊         | 28/338 [00:00<00:05, 54.75it/s]Loading weights:  12%|█▏        | 40/338 [00:00<00:04, 69.03it/s]Loading weights:  15%|█▌        | 52/338 [00:01<00:03, 80.22it/s]Loading weights:  19%|█▉        | 64/338 [00:01<00:03, 87.74it/s]Loading weights:  22%|██▏       | 76/338 [00:01<00:02, 89.06it/s]Loading weights:  26%|██▌       | 88/338 [00:01<00:02, 94.80it/s]Loading weights:  30%|██▉       | 100/338 [00:01<00:02, 97.19it/s]Loading weights:  33%|███▎      | 112/338 [00:01<00:02, 98.15it/s]Loading weights:  37%|███▋      | 124/338 [00:01<00:02, 97.39it/s]Loading weights:  40%|███▉      | 135/338 [00:01<00:02, 98.05it/s]Loading weights:  43%|████▎     | 147/338 [00:01<00:01, 98.26it/s]Loading weights:  47%|████▋     | 159/338 [00:02<00:01, 92.83it/s]Loading weights:  51%|█████     | 171/338 [00:02<00:01, 96.14it/s]Loading weights:  54%|█████▍    | 183/338 [00:02<00:01, 97.62it/s]Loading weights:  58%|█████▊    | 195/338 [00:02<00:01, 99.24it/s]Loading weights:  61%|██████    | 207/338 [00:02<00:01, 99.97it/s]Loading weights:  65%|██████▍   | 219/338 [00:02<00:01, 100.49it/s]Loading weights:  68%|██████▊   | 231/338 [00:02<00:01, 101.26it/s]Loading weights:  72%|███████▏  | 243/338 [00:02<00:00, 104.41it/s]Loading weights:  75%|███████▌  | 255/338 [00:03<00:00, 103.87it/s]Loading weights:  79%|███████▉  | 267/338 [00:03<00:00, 103.71it/s]Loading weights:  83%|████████▎ | 279/338 [00:03<00:00, 101.84it/s]Loading weights:  86%|████████▌ | 290/338 [00:03<00:00, 90.06it/s] Loading weights:  89%|████████▉ | 300/338 [00:03<00:00, 69.16it/s]Loading weights:  91%|█████████ | 308/338 [00:03<00:00, 65.40it/s]Loading weights:  93%|█████████▎| 316/338 [00:03<00:00, 66.94it/s]Loading weights:  97%|█████████▋| 327/338 [00:04<00:00, 74.58it/s]Loading weights:  99%|█████████▉| 335/338 [00:04<00:00, 72.65it/s]Loading weights: 100%|██████████| 338/338 [00:04<00:00, 81.01it/s]
+[hf] model loaded in 6s
+[qwen1.5b/zero_shot/qa_test] complete (1000 items)
+[qwen1.5b/zero_shot/qa_dev] complete (600 items)
+[qwen1.5b/zero_shot/qa_frozen] complete (100 items)
+[qwen1.5b/zero_shot/summarization_test] 500 to generate (0 already done)
+[hf] out of memory; batch size -> 2

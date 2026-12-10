@@ -1,16 +1,134 @@
 
 ##### starting child process for qwen1.5b #####
-GPU: NVIDIA GeForce RTX 3050 Laptop GPU · 3.68 GB (3.59 GB free) · dtype bfloat16 · engine hf
+llama_cpp: restarting with PyTorch's CUDA libraries on LD_LIBRARY_PATH (and the system libstdc++)
+GPU: NVIDIA GeForce RTX 3050 Laptop GPU · 3.68 GB (3.59 GB free) · dtype bfloat16 · engine llamacpp
 Few-shot exemplars: {"qa": ["56e6fd9cde9d371400068114", "5acd89d907355d001abf465a", "56e7521e00c9c71400d76fb4", "5a82188631013a001a3351e7"], "summarization": ["xlsum_urdu-train-9570"]}
 
-=== qwen1.5b: Qwen/Qwen2.5-1.5B-Instruct @ 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 (hf) ===
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 478.63it/s]
-downloads ready in 0s
-Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<00:53,  6.31it/s]Loading weights:   1%|          | 3/338 [00:00<00:29, 11.52it/s]Loading weights:   9%|▊         | 29/338 [00:00<00:02, 103.80it/s]Loading weights:  19%|█▉        | 64/338 [00:00<00:01, 185.21it/s]Loading weights:  30%|██▉       | 100/338 [00:00<00:00, 238.23it/s]Loading weights:  37%|███▋      | 126/338 [00:00<00:00, 243.80it/s]Loading weights:  47%|████▋     | 158/338 [00:00<00:00, 267.13it/s]Loading weights:  55%|█████▌    | 186/338 [00:00<00:00, 208.66it/s]Loading weights:  62%|██████▏   | 210/338 [00:01<00:00, 192.93it/s]Loading weights:  69%|██████▊   | 232/338 [00:01<00:00, 172.78it/s]Loading weights:  74%|███████▍  | 251/338 [00:01<00:00, 169.21it/s]Loading weights:  80%|███████▉  | 269/338 [00:01<00:00, 154.74it/s]Loading weights:  85%|████████▍ | 287/338 [00:01<00:00, 159.26it/s]Loading weights:  90%|████████▉ | 304/338 [00:01<00:00, 143.07it/s]Loading weights:  94%|█████████▍| 319/338 [00:02<00:00, 123.94it/s]Loading weights:  99%|█████████▊| 333/338 [00:02<00:00, 89.54it/s] Loading weights: 100%|██████████| 338/338 [00:02<00:00, 147.11it/s]
-[hf] model loaded in 10s
-[qwen1.5b/zero_shot/qa_test] complete (5 items)
-[qwen1.5b/zero_shot/qa_dev] complete (5 items)
-[qwen1.5b/zero_shot/qa_frozen] complete (5 items)
-[qwen1.5b/zero_shot/summarization_test] complete (5 items)
-[qwen1.5b/zero_shot/summarization_dev] complete (5 items)
+=== qwen1.5b: Qwen/Qwen2.5-1.5B-Instruct @ 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 (llamacpp) ===
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 939.69it/s]
+downloads ready in 684s
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 3770 MiB):
+  Device 0: NVIDIA GeForce RTX 3050 Laptop GPU, compute capability 8.6, VMM: yes, VRAM: 3770 MiB
+llama_context: n_ctx_seq (6144) < n_ctx_train (8192) -- the full capacity of the model will not be utilized
+[llamacpp] n_gpu_layers=28 n_ctx=6144
+[llamacpp] model loaded in 13s
+[qwen1.5b/zero_shot/qa_test] 5 to generate (0 already done)
+  [llamacpp] 5/5 · 1.4s/item · chunk ETA 0 min
+[qwen1.5b/zero_shot/qa_test] 5/5 saved · 0.1 min · ETA 0 min
+[qwen1.5b/zero_shot/qa_test] done in 0.1 min (19.4 output tok/s)
+[qwen1.5b/zero_shot/qa_dev] 5 to generate (0 already done)
+  [llamacpp] 5/5 · 1.1s/item · chunk ETA 0 min
+[qwen1.5b/zero_shot/qa_dev] 5/5 saved · 0.1 min · ETA 0 min
+[qwen1.5b/zero_shot/qa_dev] done in 0.1 min (24.0 output tok/s)
+[qwen1.5b/zero_shot/qa_frozen] 5 to generate (0 already done)
+  [llamacpp] 5/5 · 1.2s/item · chunk ETA 0 min
+[qwen1.5b/zero_shot/qa_frozen] 5/5 saved · 0.1 min · ETA 0 min
+[qwen1.5b/zero_shot/qa_frozen] done in 0.1 min (24.7 output tok/s)
+[qwen1.5b/zero_shot/summarization_test] 5 to generate (0 already done)
+  [llamacpp] 5/5 · 7.7s/item · chunk ETA 0 min
+[qwen1.5b/zero_shot/summarization_test] 5/5 saved · 0.6 min · ETA 0 min
+[qwen1.5b/zero_shot/summarization_test] done in 0.6 min (27.7 output tok/s)
+[qwen1.5b/zero_shot/summarization_dev] 5 to generate (0 already done)
+  [llamacpp] 5/5 · 7.5s/item · chunk ETA 0 min
+[qwen1.5b/zero_shot/summarization_dev] 5/5 saved · 0.6 min · ETA 0 min
+[qwen1.5b/zero_shot/summarization_dev] done in 0.6 min (27.0 output tok/s)
 [qwen1.5b/zero_shot/summarization_frozen] 5 to generate (0 already done)
+  [llamacpp] 5/5 · 8.1s/item · chunk ETA 0 min
+[qwen1.5b/zero_shot/summarization_frozen] 5/5 saved · 0.7 min · ETA 0 min
+[qwen1.5b/zero_shot/summarization_frozen] done in 0.7 min (26.6 output tok/s)
+[qwen1.5b/zero_shot/instruction_test] 5 to generate (0 already done)
+  [llamacpp] 5/5 · 9.0s/item · chunk ETA 0 min
+[qwen1.5b/zero_shot/instruction_test] 5/5 saved · 0.8 min · ETA 0 min
+[qwen1.5b/zero_shot/instruction_test] done in 0.8 min (28.9 output tok/s)
+[qwen1.5b/zero_shot/instruction_dev] 5 to generate (0 already done)
+  [llamacpp] 5/5 · 5.3s/item · chunk ETA 0 min
+[qwen1.5b/zero_shot/instruction_dev] 5/5 saved · 0.4 min · ETA 0 min
+[qwen1.5b/zero_shot/instruction_dev] done in 0.4 min (28.2 output tok/s)
+[qwen1.5b/few_shot/qa_test] 5 to generate (0 already done)
+  [llamacpp] 5/5 · 1.1s/item · chunk ETA 0 min
+[qwen1.5b/few_shot/qa_test] 5/5 saved · 0.1 min · ETA 0 min
+[qwen1.5b/few_shot/qa_test] done in 0.1 min (16.8 output tok/s)
+[qwen1.5b/few_shot/qa_dev] 5 to generate (0 already done)
+  [llamacpp] 5/5 · 0.8s/item · chunk ETA 0 min
+[qwen1.5b/few_shot/qa_dev] 5/5 saved · 0.1 min · ETA 0 min
+[qwen1.5b/few_shot/qa_dev] done in 0.1 min (16.9 output tok/s)
+[qwen1.5b/few_shot/summarization_test] 5 to generate (0 already done)
+  [llamacpp] 5/5 · 5.4s/item · chunk ETA 0 min
+[qwen1.5b/few_shot/summarization_test] 5/5 saved · 0.5 min · ETA 0 min
+[qwen1.5b/few_shot/summarization_test] done in 0.5 min (25.8 output tok/s)
+[qwen1.5b/few_shot/summarization_dev] 5 to generate (0 already done)
+  [llamacpp] 5/5 · 6.5s/item · chunk ETA 0 min
+[qwen1.5b/few_shot/summarization_dev] 5/5 saved · 0.5 min · ETA 0 min
+[qwen1.5b/few_shot/summarization_dev] done in 0.5 min (26.0 output tok/s)
+
+All requested runs for qwen1.5b finished. Score with: python scripts/score_phase3.py --smoke
+
+##### starting child process for llama8b #####
+llama_cpp: restarting with PyTorch's CUDA libraries on LD_LIBRARY_PATH (and the system libstdc++)
+GPU: NVIDIA GeForce RTX 3050 Laptop GPU · 3.68 GB (3.59 GB free) · dtype bfloat16 · engine llamacpp
+Few-shot exemplars: {"qa": ["56e6fd9cde9d371400068114", "5acd89d907355d001abf465a", "56e7521e00c9c71400d76fb4", "5a82188631013a001a3351e7"], "summarization": ["xlsum_urdu-train-9570"]}
+
+=== llama8b: meta-llama/Llama-3.1-8B-Instruct @ 0e9e39f249a16976918f6564b8830bc894c89659 (llamacpp) ===
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]
+httpx.HTTPStatusError: Client error '403 Forbidden' for url 'https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct/resolve/0e9e39f249a16976918f6564b8830bc894c89659/config.json'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/beown/Pictures/NLP/project/group12/Group-12/scripts/generate_baselines.py", line 378, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/beown/Pictures/NLP/project/group12/Group-12/scripts/generate_baselines.py", line 251, in main
+    tokenizer_path = download_tokenizer(spec["repo_id"], revision)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/beown/Pictures/NLP/project/group12/Group-12/src/urdu_assistant/generation.py", line 57, in download_tokenizer
+    return snapshot_download(repo_id, revision=revision, token=hf_token(), allow_patterns=TOKENIZER_PATTERNS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/beown/miniconda3/envs/astar/lib/python3.11/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/beown/miniconda3/envs/astar/lib/python3.11/site-packages/huggingface_hub/utils/_http.py", line 266, in _inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/beown/miniconda3/envs/astar/lib/python3.11/site-packages/huggingface_hub/_snapshot_download.py", line 532, in snapshot_download
+    hf_thread_map(
+  File "/home/beown/miniconda3/envs/astar/lib/python3.11/site-packages/huggingface_hub/utils/tqdm.py", line 441, in hf_thread_map
+    results[future_to_index[future]] = future.result()
+                                       ^^^^^^^^^^^^^^^
+  File "/home/beown/miniconda3/envs/astar/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/beown/miniconda3/envs/astar/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/beown/miniconda3/envs/astar/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/beown/miniconda3/envs/astar/lib/python3.11/site-packages/huggingface_hub/_snapshot_download.py", line 512, in _inner_hf_hub_download
+    hf_hub_download(  # type: ignore
+  File "/home/beown/miniconda3/envs/astar/lib/python3.11/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/beown/miniconda3/envs/astar/lib/python3.11/site-packages/huggingface_hub/utils/_http.py", line 266, in _inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/beown/miniconda3/envs/astar/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 1047, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/beown/miniconda3/envs/astar/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 1194, in _hf_hub_download_to_cache_dir
+    _raise_on_head_call_error(head_call_error, force_download, local_files_only)
+  File "/home/beown/miniconda3/envs/astar/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 1953, in _raise_on_head_call_error
+    raise head_call_error
+huggingface_hub.errors.GatedRepoError: 403 Client Error. (Request ID: Root=1-6b1a747a-163615f7726772db34b14e77;8a736739-8dc8-4d71-bdb8-c6c12051b96c)
+
+Cannot access gated repo for url https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct/resolve/0e9e39f249a16976918f6564b8830bc894c89659/config.json.
+Access to model meta-llama/Llama-3.1-8B-Instruct is restricted and you are not in the authorized list. Visit https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct to ask for access.
+##### llama8b failed with exit code 1; continuing with the next model #####
+
+##### starting child process for alif8b #####
+llama_cpp: restarting with PyTorch's CUDA libraries on LD_LIBRARY_PATH (and the system libstdc++)
+GPU: NVIDIA GeForce RTX 3050 Laptop GPU · 3.68 GB (3.59 GB free) · dtype bfloat16 · engine llamacpp
+Few-shot exemplars: {"qa": ["56e6fd9cde9d371400068114", "5acd89d907355d001abf465a", "56e7521e00c9c71400d76fb4", "5a82188631013a001a3351e7"], "summarization": ["xlsum_urdu-train-9570"]}
+
+=== alif8b: large-traversaal/Alif-1.0-8B-Instruct @ 03d549fb1d23bef6315eeb54755c2fd260b589cc (llamacpp) ===
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files:  20%|██        | 1/5 [00:01<00:04,  1.06s/it]Fetching 5 files:  40%|████      | 2/5 [00:01<00:01,  1.92it/s]Fetching 5 files: 100%|██████████| 5/5 [00:04<00:00,  1.22it/s]Fetching 5 files: 100%|██████████| 5/5 [00:04<00:00,  1.25it/s]

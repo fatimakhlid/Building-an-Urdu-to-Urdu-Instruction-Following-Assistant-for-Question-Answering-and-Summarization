@@ -106,18 +106,41 @@ def done_ids(path: Path) -> set:
 SYSTEM_LIBSTDCXX = "/usr/lib/x86_64-linux-gnu/libstdc++.so.6"
 
 
+def _cuda_lib_dirs():
+    """lib folders of the CUDA runtime/cuBLAS pip packages that come with PyTorch (nvidia/*/lib)."""
+    import site
+    dirs = []
+    for base in site.getsitepackages():
+        for sub in ("cuda_runtime", "cublas"):
+            lib = Path(base) / "nvidia" / sub / "lib"
+            if lib.is_dir():
+                dirs.append(str(lib))
+    return dirs
+
+
 def ensure_llama_cpp_loads() -> None:
-    """Conda environments often ship an older libstdc++ than the llama.cpp CUDA wheel needs
-    (error: GLIBCXX_3.4.30 not found). If importing llama_cpp fails for that reason, restart
-    this process with the (newer) system libstdc++ preloaded. Nothing in the environment changes."""
-    probe = subprocess.run([sys.executable, "-c", "import llama_cpp"], capture_output=True, text=True)
-    if probe.returncode == 0:
+    """Make the llama.cpp CUDA wheel loadable in a conda env, without changing the env:
+    * libcudart.so.12 / libcublas.so.12 not found -> add PyTorch's nvidia/*/lib to LD_LIBRARY_PATH;
+    * GLIBCXX_3.4.30 not found (old conda libstdc++) -> preload the newer system libstdc++.
+    If a fix is needed, the process restarts itself once with the fixed environment."""
+    def probe(env):
+        return subprocess.run([sys.executable, "-c", "import llama_cpp"], capture_output=True, text=True, env=env)
+
+    result = probe(os.environ)
+    if result.returncode == 0:
         return
-    if "GLIBCXX" in probe.stderr and Path(SYSTEM_LIBSTDCXX).is_file() and not os.environ.get("LD_PRELOAD"):
-        log(f"llama_cpp needs a newer libstdc++ than this conda env has; restarting with LD_PRELOAD={SYSTEM_LIBSTDCXX}")
-        env = {**os.environ, "LD_PRELOAD": SYSTEM_LIBSTDCXX}
+    if os.environ.get("GROUP12_LLAMA_ENV_FIXED"):
+        raise SystemExit("Cannot import llama_cpp even after the automatic fix:\n" + result.stderr[-2000:])
+    env = dict(os.environ, GROUP12_LLAMA_ENV_FIXED="1")
+    lib_dirs = _cuda_lib_dirs()
+    if lib_dirs:
+        env["LD_LIBRARY_PATH"] = ":".join(lib_dirs + [p for p in env.get("LD_LIBRARY_PATH", "").split(":") if p])
+    if Path(SYSTEM_LIBSTDCXX).is_file() and not env.get("LD_PRELOAD"):
+        env["LD_PRELOAD"] = SYSTEM_LIBSTDCXX
+    if probe(env).returncode == 0:
+        log("llama_cpp: restarting with PyTorch's CUDA libraries on LD_LIBRARY_PATH (and the system libstdc++)")
         os.execve(sys.executable, [sys.executable, str(Path(__file__).resolve()), *sys.argv[1:]], env)
-    raise SystemExit("Cannot import llama_cpp:\n" + probe.stderr[-2000:])
+    raise SystemExit("Cannot import llama_cpp:\n" + probe(env).stderr[-2000:])
 
 
 def main() -> int:
@@ -159,7 +182,7 @@ def main() -> int:
     engine_name = args.engine or spec.get("engine", "hf")
     if engine_name == "llamacpp":
         ensure_llama_cpp_loads()
-    engine_cfg = dict(config["engines"][engine_name])
+    engine_cfg = {**config["engines"][engine_name], **(spec.get("engine_options") or {})}
     if args.n_gpu_layers is not None:
         engine_cfg["n_gpu_layers"] = args.n_gpu_layers
     if args.hf_batch_size is not None:

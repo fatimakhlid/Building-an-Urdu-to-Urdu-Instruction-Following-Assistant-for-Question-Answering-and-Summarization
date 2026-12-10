@@ -6,10 +6,11 @@
 # Amendment phase3_local_v1 (2026-12-05, before any model output existed) replaces the rented-GPU
 # plan (phase3_v1, vLLM in 16-bit): see IMPLEMENTATION_LOG.md, "Phase 3 — local RTX 3050 amendment".
 #   * 8B models: GGUF Q4_K_M through llama.cpp, part of the layers on the GPU (8B 16-bit = 16 GB: impossible).
-#   * Qwen-1.5B: transformers + bitsandbytes NF4, the same loading path as the Phase 4 QLoRA evaluations.
+#   * Qwen-1.5B: official fp16 GGUF via llama.cpp (16-bit like the midterm; NF4 rejected after a failed
+#     reproduction check, amendment phase3_local_v2).
 #   * 8B models run a reduced plan (models.<key>.runs) to keep the total near one night per model.
 
-version: phase3_local_v1
+version: phase3_local_v2
 data_manifest: data/manifests/splits_data_v2.json
 frozen_manifest: data/manifests/frozen_eval_v1.json
 output_dir: results_v2/phase3_generations
@@ -17,9 +18,21 @@ seed: 20261205
 
 models:
   qwen1.5b:
-    repo_id: Qwen/Qwen2.5-1.5B-Instruct               # historical revision
+    repo_id: Qwen/Qwen2.5-1.5B-Instruct               # tokenizer + chat template, historical revision
     revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
-    engine: hf                                       # NF4 weights, ~1.2 GB VRAM
+    # 16-bit weights, like the midterm Qwen run (float16). Amendment phase3_local_v2 (2026-12-10):
+    # NF4 was tried first and failed the reproduction check on the frozen QA set (F1 12.7 vs 33.7
+    # historical, same prompt/revision; abstained on 6 % vs 60 %), see IMPLEMENTATION_LOG.md.
+    # 16-bit does not fit fully in 4 GB with transformers, so: Qwen's official fp16 GGUF via llama.cpp,
+    # 28 of 29 layers on the GPU.
+    engine: llamacpp
+    gguf:
+      repo_id: Qwen/Qwen2.5-1.5B-Instruct-GGUF
+      revision: 91cad51170dc346986eccefdc2dd33a9da36ead9
+      file: qwen2.5-1.5b-instruct-fp16.gguf          # 3.6 GB
+    engine_options:
+      n_gpu_layers: 28
+      n_ctx: 6144                                    # Qwen keeps few-shot summaries (4096 + 1-shot + 256)
     # runs: none given -> the full global plan below (zero- and few-shot, test/dev/frozen)
 
   llama8b:
@@ -56,7 +69,7 @@ chat_template_date: "26 Jul 2024"   # fixed Llama-3.1 template date (same as the
 
 decoding:                           # greedy, identical for every model
   temperature: 0.0
-  logprobs: true                    # HF engine only (llama.cpp without logits_all cannot return them)
+  logprobs: true                    # HF engine only; all three models now use llama.cpp -> none recorded
 
 budgets:   # tokens for the TARGET turn (instructions + source); few-shot exemplars come on top,
            # so the target text is truncated identically in zero- and few-shot. QA/summary = historical budgets.

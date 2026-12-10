@@ -72,3 +72,15 @@ def test_comparisons_refer_to_planned_runs_and_keep_family_size():
             if (model, setting) in baselines:
                 continue
             assert "test" in model_runs(CONFIG, model)[setting][task], (model, setting, task)
+
+
+def test_qwen_runs_in_16_bit_like_the_historical_run():
+    qwen = CONFIG["models"]["qwen1.5b"]
+    assert qwen["engine"] == "llamacpp" and qwen["gguf"]["file"].endswith("fp16.gguf")
+
+
+def test_qwen_context_fits_few_shot_summaries():
+    n_ctx = {**CONFIG["engines"]["llamacpp"], **CONFIG["models"]["qwen1.5b"]["engine_options"]}["n_ctx"]
+    budget = CONFIG["budgets"]["summarization"]
+    assert "summarization" in model_runs(CONFIG, "qwen1.5b")["few_shot"]
+    assert budget["input"] + budget["output"] + 1500 <= n_ctx
