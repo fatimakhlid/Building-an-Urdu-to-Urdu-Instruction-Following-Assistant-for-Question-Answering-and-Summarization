@@ -1,0 +1,503 @@
+{
+  "config_version": "phase4_v1",
+  "smoke": false,
+  "base": {
+    "repo_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+    "resolved_revision": "0e9e39f249a16976918f6564b8830bc894c89659"
+  },
+  "training_config": {
+    "base": {
+      "repo_id": "meta-llama/Llama-3.1-8B-Instruct",
+      "revision": "0e9e39f249a16976918f6564b8830bc894c89659"
+    },
+    "adapter_dir": "results_v2/phase4_adapters/llama8b_qlora",
+    "train_files": [
+      "qa",
+      "summarization",
+      "instruction"
+    ],
+    "dev_subset_per_task": 100,
+    "quantization": {
+      "quant_type": "nf4",
+      "double_quant": true,
+      "compute_dtype": "bfloat16"
+    },
+    "lora": {
+      "r": 16,
+      "alpha": 32,
+      "dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ]
+    },
+    "optimisation": {
+      "learning_rate": 0.0002,
+      "lr_scheduler": "cosine",
+      "warmup_ratio": 0.03,
+      "weight_decay": 0.0,
+      "max_grad_norm": 1.0,
+      "optimizer": "paged_adamw_8bit",
+      "epochs": 1,
+      "per_device_batch_size": 1,
+      "gradient_accumulation": 16,
+      "gradient_checkpointing": true
+    },
+    "eval_every_steps": 75,
+    "save_total_limit": 3,
+    "logging_steps": 10
+  },
+  "batch": {
+    "per_device": 1,
+    "accumulation": 16,
+    "effective": 16
+  },
+  "data": {
+    "train": {
+      "total_examples": 12000,
+      "total_tokens": 9423474,
+      "by_task": {
+        "qa": {
+          "n": 6000,
+          "tokens": 4193472,
+          "max_tokens": 1556,
+          "answer_truncated": 6,
+          "input_truncated": 0
+        },
+        "summarization": {
+          "n": 3000,
+          "tokens": 4597991,
+          "max_tokens": 3744,
+          "answer_truncated": 0,
+          "input_truncated": 0
+        },
+        "instruction": {
+          "n": 3000,
+          "tokens": 632011,
+          "max_tokens": 358,
+          "answer_truncated": 0,
+          "input_truncated": 0
+        }
+      }
+    },
+    "dev": {
+      "total_examples": 300,
+      "total_tokens": 255957,
+      "by_task": {
+        "instruction": {
+          "n": 100,
+          "tokens": 18899,
+          "max_tokens": 306,
+          "answer_truncated": 0,
+          "input_truncated": 0
+        },
+        "summarization": {
+          "n": 100,
+          "tokens": 169215,
+          "max_tokens": 4225,
+          "answer_truncated": 0,
+          "input_truncated": 1
+        },
+        "qa": {
+          "n": 100,
+          "tokens": 67843,
+          "max_tokens": 1172,
+          "answer_truncated": 0,
+          "input_truncated": 0
+        }
+      }
+    },
+    "first_train_ids": [
+      "56d315d159d6e41400146224",
+      "56ce771daab44d1400b887cf",
+      "5ad0c91e645df0001a2d033f",
+      "xlsum_urdu-train-62494",
+      "5735c2e7dc94161900571fd1"
+    ]
+  },
+  "data_manifest_version": "data_v2",
+  "best_checkpoint": "/workspace/Group-12/results_v2/phase4_adapters/llama8b_qlora/checkpoint-375",
+  "best_dev_loss": 0.6916243433952332,
+  "global_steps": 750,
+  "train_loss": 0.5882957808176676,
+  "dev_loss_curve": [
+    {
+      "step": 75,
+      "eval_loss": 0.7889584302902222
+    },
+    {
+      "step": 150,
+      "eval_loss": 0.7335748076438904
+    },
+    {
+      "step": 225,
+      "eval_loss": 0.7900707721710205
+    },
+    {
+      "step": 300,
+      "eval_loss": 0.6928024291992188
+    },
+    {
+      "step": 375,
+      "eval_loss": 0.6916243433952332
+    },
+    {
+      "step": 450,
+      "eval_loss": 0.6921604871749878
+    },
+    {
+      "step": 525,
+      "eval_loss": 0.7149503827095032
+    },
+    {
+      "step": 600,
+      "eval_loss": 0.7105888724327087
+    },
+    {
+      "step": 675,
+      "eval_loss": 0.7071689963340759
+    },
+    {
+      "step": 750,
+      "eval_loss": 0.7101695537567139
+    }
+  ],
+  "train_loss_curve": [
+    {
+      "step": 10,
+      "loss": 0.7786638259887695
+    },
+    {
+      "step": 20,
+      "loss": 0.7110063552856445
+    },
+    {
+      "step": 30,
+      "loss": 0.6509689331054688
+    },
+    {
+      "step": 40,
+      "loss": 0.6420325756072998
+    },
+    {
+      "step": 50,
+      "loss": 0.5860116004943847
+    },
+    {
+      "step": 60,
+      "loss": 0.5813375949859619
+    },
+    {
+      "step": 70,
+      "loss": 0.6064211368560791
+    },
+    {
+      "step": 80,
+      "loss": 0.6480930328369141
+    },
+    {
+      "step": 90,
+      "loss": 0.5899999141693115
+    },
+    {
+      "step": 100,
+      "loss": 0.650250244140625
+    },
+    {
+      "step": 110,
+      "loss": 0.6670845031738282
+    },
+    {
+      "step": 120,
+      "loss": 0.6221057891845703
+    },
+    {
+      "step": 130,
+      "loss": 0.5972642421722412
+    },
+    {
+      "step": 140,
+      "loss": 0.6593063831329345
+    },
+    {
+      "step": 150,
+      "loss": 0.6744007587432861
+    },
+    {
+      "step": 160,
+      "loss": 0.6069039821624755
+    },
+    {
+      "step": 170,
+      "loss": 0.6152423858642578
+    },
+    {
+      "step": 180,
+      "loss": 0.5523500919342041
+    },
+    {
+      "step": 190,
+      "loss": 0.6105480670928956
+    },
+    {
+      "step": 200,
+      "loss": 0.6262757301330566
+    },
+    {
+      "step": 210,
+      "loss": 0.6126053333282471
+    },
+    {
+      "step": 220,
+      "loss": 0.5601353645324707
+    },
+    {
+      "step": 230,
+      "loss": 0.6173598289489746
+    },
+    {
+      "step": 240,
+      "loss": 0.6652567386627197
+    },
+    {
+      "step": 250,
+      "loss": 0.6223171710968017
+    },
+    {
+      "step": 260,
+      "loss": 0.592953872680664
+    },
+    {
+      "step": 270,
+      "loss": 0.6244395256042481
+    },
+    {
+      "step": 280,
+      "loss": 0.5509682178497315
+    },
+    {
+      "step": 290,
+      "loss": 0.6101119518280029
+    },
+    {
+      "step": 300,
+      "loss": 0.5882958889007568
+    },
+    {
+      "step": 310,
+      "loss": 0.555792760848999
+    },
+    {
+      "step": 320,
+      "loss": 0.5987659931182862
+    },
+    {
+      "step": 330,
+      "loss": 0.5918943405151367
+    },
+    {
+      "step": 340,
+      "loss": 0.606754207611084
+    },
+    {
+      "step": 350,
+      "loss": 0.5755257606506348
+    },
+    {
+      "step": 360,
+      "loss": 0.5845242977142334
+    },
+    {
+      "step": 370,
+      "loss": 0.5931754112243652
+    },
+    {
+      "step": 380,
+      "loss": 0.6087530612945556
+    },
+    {
+      "step": 390,
+      "loss": 0.5446290969848633
+    },
+    {
+      "step": 400,
+      "loss": 0.5469741344451904
+    },
+    {
+      "step": 410,
+      "loss": 0.6311919689178467
+    },
+    {
+      "step": 420,
+      "loss": 0.542836332321167
+    },
+    {
+      "step": 430,
+      "loss": 0.49211602210998534
+    },
+    {
+      "step": 440,
+      "loss": 0.5854310035705567
+    },
+    {
+      "step": 450,
+      "loss": 0.6403195858001709
+    },
+    {
+      "step": 460,
+      "loss": 0.5787571430206299
+    },
+    {
+      "step": 470,
+      "loss": 0.5378054141998291
+    },
+    {
+      "step": 480,
+      "loss": 0.5073922634124756
+    },
+    {
+      "step": 490,
+      "loss": 0.5593799114227295
+    },
+    {
+      "step": 500,
+      "loss": 0.6241793155670166
+    },
+    {
+      "step": 510,
+      "loss": 0.5677787780761718
+    },
+    {
+      "step": 520,
+      "loss": 0.5584902286529541
+    },
+    {
+      "step": 530,
+      "loss": 0.5453856945037842
+    },
+    {
+      "step": 540,
+      "loss": 0.5862274646759034
+    },
+    {
+      "step": 550,
+      "loss": 0.6172279357910156
+    },
+    {
+      "step": 560,
+      "loss": 0.5881773948669433
+    },
+    {
+      "step": 570,
+      "loss": 0.5211573123931885
+    },
+    {
+      "step": 580,
+      "loss": 0.5257284641265869
+    },
+    {
+      "step": 590,
+      "loss": 0.5467236042022705
+    },
+    {
+      "step": 600,
+      "loss": 0.5388782501220704
+    },
+    {
+      "step": 610,
+      "loss": 0.5349754333496094
+    },
+    {
+      "step": 620,
+      "loss": 0.5459499835968018
+    },
+    {
+      "step": 630,
+      "loss": 0.5447268486022949
+    },
+    {
+      "step": 640,
+      "loss": 0.5639159202575683
+    },
+    {
+      "step": 650,
+      "loss": 0.5157778263092041
+    },
+    {
+      "step": 660,
+      "loss": 0.5358079433441162
+    },
+    {
+      "step": 670,
+      "loss": 0.5522048950195313
+    },
+    {
+      "step": 680,
+      "loss": 0.6046992778778076
+    },
+    {
+      "step": 690,
+      "loss": 0.5495728492736817
+    },
+    {
+      "step": 700,
+      "loss": 0.5603336811065673
+    },
+    {
+      "step": 710,
+      "loss": 0.556981086730957
+    },
+    {
+      "step": 720,
+      "loss": 0.5597421646118164
+    },
+    {
+      "step": 730,
+      "loss": 0.5069076538085937
+    },
+    {
+      "step": 740,
+      "loss": 0.566917896270752
+    },
+    {
+      "step": 750,
+      "loss": 0.6009859085083008
+    }
+  ],
+  "seconds": 12542.7,
+  "seconds_per_step": 16.72,
+  "peak_vram_gb": 17.1,
+  "trainable_parameters": 41943040,
+  "adapter_sha256": "b0e582d18f4302bfeaf8b04500f6805328bc4a4f8b13ddefa9707728da05bca6",
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+    "in_colab": false,
+    "gpu": {
+      "torch_installed": true,
+      "torch_version": "2.14.0+cu130",
+      "cuda_available": true,
+      "cuda_version": "13.0",
+      "device_count": 1,
+      "device_index": 0,
+      "gpu_name": "NVIDIA RTX PRO 4000 Blackwell",
+      "compute_capability": "12.0",
+      "total_vram_gb": 23.43,
+      "free_vram_gb": 23.2,
+      "bf16_supported": true
+    },
+    "packages": {
+      "torch": "2.14.0",
+      "transformers": "5.24.1",
+      "peft": "0.22.0",
+      "bitsandbytes": "0.50.2",
+      "accelerate": "1.16.0"
+    }
+  }
+}
