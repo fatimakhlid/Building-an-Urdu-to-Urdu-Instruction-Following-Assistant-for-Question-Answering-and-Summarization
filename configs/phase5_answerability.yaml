@@ -1,0 +1,42 @@
+# Phase 5 — C1 answerability: confidence-based answer/abstain decisions for the Phase 4 systems.
+# Pre-registered 2026-12-12, AFTER the Phase 4 scores were seen (they motivated this phase: the fine-tuned
+# model abstains on 41 % of answerable test questions) but BEFORE any confidence score was computed.
+# See IMPLEMENTATION_LOG.md, "Phase 5 — pre-registration phase5_v1".
+# Any change after the first full run = new config file + new folders.
+#
+# Used by:
+#   scripts/compute_confidence.py   (GPU, vLLM: log-probabilities per QA item)
+#   scripts/score_phase5.py         (CPU: threshold on dev, risk-coverage, calibration, tests)
+
+version: phase5_v1
+source_config: configs/phase4_qlora.yaml   # models, prompts, budgets, chat template, engine: reused UNCHANGED
+output_dir: results_v2/phase5_confidence
+scores_dir: results_v2/phase5_scores
+phase4_generations: results_v2/phase4_generations   # greedy outputs = the "no threshold" reference (read-only)
+
+models: [llama8b_qlora, llama8b_bf16]   # fine-tuned system + its matched base control
+splits: [dev, test, frozen]             # QA only. dev = threshold selection; test = results; frozen = continuity
+
+confidence:
+  # For each item: (1) log P(no-answer sentence | prompt), teacher-forced;
+  # (2) the best NON-abstention answer: greedy continuation of each of the top-k first tokens,
+  #     highest sequence log-probability among those that are not an abstention.
+  # Primary score: margin = logP(abstain) - logP(best answer)  (higher = more likely unanswerable).
+  top_k_first_tokens: 5
+  write_every: 256
+
+decision:
+  # abstain if margin >= tau, else output the best non-abstention answer.
+  # tau = the value that maximises strict token F1 on DEV (all midpoints between sorted dev margins,
+  # plus -inf / +inf). Ties: the tau closest to 0. Test and frozen data are never used for tau.
+  select_on: dev
+  metric: token_f1
+
+calibration:
+  ece_bins: 10          # equal-width bins on p_unanswerable = sigmoid(margin)
+
+# Pre-registered paired tests on TEST (strict token F1, sign-flip permutation, Holm over these 3).
+comparisons:
+  - [llama8b_qlora/threshold, llama8b_qlora/greedy]   # main C1 question: does the threshold help?
+  - [llama8b_bf16/threshold, llama8b_bf16/greedy]     # does it help the base model too?
+  - [llama8b_qlora/threshold, llama8b_bf16/threshold] # fine-tuning effect once both are thresholded

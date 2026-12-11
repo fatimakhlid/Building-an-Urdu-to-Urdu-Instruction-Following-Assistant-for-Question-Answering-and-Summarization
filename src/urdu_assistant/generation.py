@@ -139,6 +139,56 @@ class VLLMEngine:
             )
         return results
 
+    # --- Phase 5 (confidence scores). Greedy everywhere; log-probs are the model's own. ---
+    def _run(self, prompts: Sequence[List[int]], params) -> list:
+        return self.llm.generate([{"prompt_token_ids": list(p)} for p in prompts], params, use_tqdm=True,
+                                 lora_request=self.lora_request)
+
+    def first_token_topk(self, prompts: Sequence[List[int]], k: int) -> List[List[Dict]]:
+        """Per prompt: the ``k`` most likely first answer tokens, ``[{"token_id", "logprob"}]``, best first."""
+        from vllm import SamplingParams
+
+        outputs = self._run(prompts, SamplingParams(temperature=0.0, max_tokens=1, logprobs=k))
+        results = []
+        for output in outputs:
+            candidates = output.outputs[0].logprobs[0]  # {token_id: Logprob}
+            ranked = sorted(((int(t), float(lp.logprob)) for t, lp in candidates.items()), key=lambda x: -x[1])[:k]
+            results.append([{"token_id": t, "logprob": lp} for t, lp in ranked])
+        return results
+
+    def continuation_logprob(self, prompts: Sequence[List[int]], continuations: Sequence[List[int]]) -> List[float]:
+        """Teacher-forced log P(continuation | prompt): sum of the prompt log-probs of the appended tokens."""
+        from vllm import SamplingParams
+
+        joined = [list(p) + list(c) for p, c in zip(prompts, continuations)]
+        outputs = self._run(joined, SamplingParams(temperature=0.0, max_tokens=1, prompt_logprobs=1))
+        results = []
+        for output, ids, cont in zip(outputs, joined, continuations):
+            entries = output.prompt_logprobs
+            total = 0.0
+            for position in range(len(ids) - len(cont), len(ids)):
+                total += float(entries[position][ids[position]].logprob)
+            results.append(total)
+        return results
+
+    def greedy_tokens(self, prompts: Sequence[List[int]], max_new_tokens: int, stop_ids: Sequence[int]) -> List[Dict]:
+        """Greedy continuation with its token IDs and log-prob sum (stop tokens excluded from both)."""
+        from vllm import SamplingParams
+
+        params = SamplingParams(temperature=0.0, max_tokens=max_new_tokens, stop_token_ids=list(stop_ids), logprobs=1)
+        results = []
+        for output in self._run(prompts, params):
+            completion = output.outputs[0]
+            ids, total = [], 0.0
+            for token_id, candidates in zip(completion.token_ids, completion.logprobs or []):
+                if token_id in stop_ids:
+                    continue
+                ids.append(int(token_id))
+                total += float(candidates[token_id].logprob)
+            results.append({"token_ids": ids, "logprob_sum": total,
+                            "finish_reason": "length" if completion.finish_reason == "length" else "stop"})
+        return results
+
 
 class LlamaCppEngine:
     name = "llamacpp"
