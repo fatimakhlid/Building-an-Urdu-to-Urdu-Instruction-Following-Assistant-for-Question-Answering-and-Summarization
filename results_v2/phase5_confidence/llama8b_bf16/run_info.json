@@ -1,0 +1,100 @@
+{
+  "config_version": "phase5_v1",
+  "source_config_version": "phase4_v1",
+  "model": {
+    "repo_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+    "engine": "vllm"
+  },
+  "resolved_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "lora": null,
+  "prompt_style": "chat",
+  "stop_token_ids": [
+    128001,
+    128008,
+    128009
+  ],
+  "abstain_token_ids": [
+    10386,
+    102017,
+    100318,
+    150,
+    118,
+    100817,
+    124590,
+    46693,
+    5821,
+    107239,
+    71704,
+    106726,
+    51343,
+    151,
+    223,
+    14728,
+    150,
+    118,
+    220,
+    151,
+    223,
+    151,
+    240,
+    151,
+    242
+  ],
+  "top_k_first_tokens": 5,
+  "dtype": "bfloat16",
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+    "in_colab": false,
+    "gpu": {
+      "torch_installed": true,
+      "torch_version": "2.14.0+cu130",
+      "cuda_available": true,
+      "cuda_version": "13.0",
+      "device_count": 1,
+      "device_index": 0,
+      "gpu_name": "NVIDIA RTX PRO 4500 Blackwell",
+      "compute_capability": "12.0",
+      "total_vram_gb": 31.37,
+      "free_vram_gb": 31.12,
+      "bf16_supported": true
+    },
+    "packages": {
+      "torch": "2.14.0",
+      "transformers": "5.24.1",
+      "accelerate": "1.16.0",
+      "peft": "0.22.0",
+      "trl": "not installed",
+      "bitsandbytes": "0.51.0",
+      "unsloth": "not installed",
+      "vllm": "0.35.0",
+      "llama-cpp-python": "not installed",
+      "sacrebleu": "2.6.0",
+      "datasets": "4.8.5",
+      "huggingface-hub": "2.7.0",
+      "rouge-score": "0.1.2",
+      "numpy": "2.2.6",
+      "pytest": "9.2.0"
+    }
+  },
+  "data_manifest_version": "data_v2",
+  "runs": {
+    "qa_dev": {
+      "items": 600,
+      "scored_now": 600,
+      "seconds": 149.9
+    },
+    "qa_test": {
+      "items": 1000,
+      "scored_now": 1000,
+      "seconds": 283.4
+    },
+    "qa_frozen": {
+      "items": 100,
+      "scored_now": 100,
+      "seconds": 16.0
+    }
+  },
+  "seconds_total_last_session": 449.4
+}
