@@ -25,3 +25,6 @@ results_v2/phase4_generations_smoke/
 results_v2/phase4_scores_smoke/
 results_v2/phase4_training_smoke/
 env
+
+# Human-evaluation answer key: hidden from raters until scoring (rebuilt exactly by scripts/make_human_eval_sheets.py, fixed seed)
+results_v2/human_eval/KEY_do_not_share/

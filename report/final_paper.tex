@@ -1,0 +1,188 @@
+% Final report skeleton (IEEE conference format) -- Group 12.
+% Every number below is copied from results_v2/final_report/RESULTS.md or results_v2/phase5_scores/SUMMARY.md.
+% Places marked TODO need the team: author names, human evaluation (after ratings exist), Phase 6 (if run),
+% and a check of the bibliography entries. Do NOT add numbers that are not in those files.
+% Compile from this folder:  pdflatex final_paper.tex  (twice; figures are read from ../results_v2/)
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\begin{document}
+
+\title{Fine-Tuning an 8B Model into an Urdu Instruction-Following Assistant\\
+for Question Answering and Summarization, with Confidence-Based Abstention}
+
+\author{\IEEEauthorblockN{\todo{author names}}
+\IEEEauthorblockA{Group 12, NLP course\\Lahore University of Management Sciences (LUMS)}}
+
+\maketitle
+
+\begin{abstract}
+We build an Urdu-to-Urdu assistant for extractive question answering (QA) with unanswerable questions,
+news summarization and general instructions. Starting from pre-registered baselines (Qwen2.5-1.5B,
+Alif-1.0-8B and Llama-3.1-8B, zero- and few-shot), we fine-tune Llama-3.1-8B-Instruct with QLoRA on
+12{,}000 multitask examples in 3.5~GPU-hours. Against the same model without fine-tuning, QA F1 rises
+from 53.06 to 69.69, summary ROUGE-L from 23.22 to 31.76 and instruction chrF++ from 25.46 to 31.86
+(paired permutation tests, Holm-corrected $p<0.001$). Fine-tuning, however, makes the model refuse 41\,\%
+of answerable questions. A threshold on the model's own log-probability margin between abstaining and
+answering, chosen on dev data only, raises QA F1 to 71.95 and answerable F1 from 50.59 to 61.31. We
+report all results with bootstrap confidence intervals and discuss where automatic metrics overstate the gains.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Urdu, instruction tuning, QLoRA, question answering, abstention, summarization, low-resource NLP
+\end{IEEEkeywords}
+
+\section{Introduction}
+Urdu is spoken by more than 200 million people, yet open instruction-following models are mainly
+evaluated in English. In our midterm study, three open models reached only 13--51 F1 on 100 Urdu QA items,
+half of which cannot be answered from the given text.
+\todo{1--2 sentences on motivation from the proposal.}
+Contributions:
+(1) a cleaned, hash-verified Urdu benchmark for QA (50\,\% unanswerable), summarization and instructions;
+(2) pre-registered baselines for three open models;
+(3) a QLoRA-fine-tuned Llama-3.1-8B that outperforms all baselines on QA and summarization;
+(4) a dev-tuned confidence threshold that partly repairs the over-abstention introduced by fine-tuning.
+
+\section{Related Work}
+\todo{Short paragraphs, using the bibliography below:}
+Urdu QA and summarization resources~\cite{uqa,xlsum}; unanswerable questions~\cite{squad2};
+parameter-efficient fine-tuning~\cite{lora,qlora}; open models used~\cite{llama3,qwen25,alif};
+selective prediction and calibration~\cite{geifman2017,guo2017}.
+
+\section{Data}
+Table~\ref{tab:data} lists the splits. QA comes from UQA~\cite{uqa} (SQuAD~2.0~\cite{squad2} translated into Urdu),
+summaries from the Urdu part of XL-Sum~\cite{xlsum}, and instructions from \texttt{large-traversaal/urdu-instruct}
+(translation tasks removed). QA training and test data are balanced: 50\,\% unanswerable. Every file is checked
+against a SHA-256 manifest when it is loaded. We also keep the midterm evaluation sets (100 QA, 50 summaries)
+unchanged as ``frozen'' sets for continuity. Test data is used only for the final evaluation; every choice is made on dev.
+
+\begin{table}[t]
+\caption{Data splits (items)}\label{tab:data}
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Task & Train & Dev & Test \\
+\midrule
+QA (50\,\% unanswerable) & 6{,}000 & 600 & 1{,}000 \\
+Summarization & 3{,}000 & 300 & 500 \\
+Instructions & 3{,}000 & 100 & 200 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Method}
+\subsection{Baselines}
+Qwen2.5-1.5B-Instruct (fp16), Alif-1.0-8B-Instruct and Llama-3.1-8B-Instruct (both 4-bit GGUF Q4\_K\_M via llama.cpp),
+zero-shot and few-shot (four balanced QA exemplars, one summary exemplar), greedy decoding, with fixed prompts and
+token budgets (QA input 2048 / output 48 tokens; summaries 4096 / 256; instructions 1024 / 512). Trivial baselines:
+always abstain (QA) and the first two sentences of the article (lead-2, summaries).
+
+\subsection{QLoRA fine-tuning}
+Llama-3.1-8B-Instruct, 4-bit NF4 base with double quantisation, LoRA rank 16, $\alpha=32$, dropout 0.05 on all
+linear projections (41.9\,M trainable parameters), learning rate $2\cdot10^{-4}$ (cosine schedule, 3\,\% warm-up),
+effective batch 16, one epoch (750 steps), loss on answer tokens only, with the same prompts as at evaluation.
+We keep the checkpoint with the lowest dev loss (step 375 of 750). Evaluation uses vLLM in bf16, with the
+base model without adapter as a matched control.
+
+\subsection{Confidence-based abstention}
+For each QA item we compute $\log P(a_\emptyset\mid x)$ for the fixed no-answer sentence $a_\emptyset$
+(teacher-forced) and the best non-abstention answer $\hat a$ among greedy continuations of the five most likely
+first tokens. The model abstains if $m = \log P(a_\emptyset\mid x) - \log P(\hat a\mid x) \ge \tau$, where $\tau$
+maximises F1 on dev ($\tau=0.870$ for the fine-tuned model, $-4.750$ for the base model).
+
+\subsection{Evaluation}
+QA: token F1 after Urdu normalisation (strict: only the exact no-answer sentence counts as an abstention).
+Summaries: ROUGE-L~\cite{rouge} with an Urdu tokenizer. Instructions: chrF++~\cite{chrf}. We report 95\,\% bootstrap
+confidence intervals and pre-registered paired sign-flip permutation tests, Holm-corrected within each phase~\cite{holm}.
+
+\section{Results}
+\begin{table*}[t]
+\caption{Test results (95\,\% bootstrap CI in brackets). QA is 50\,\% unanswerable: always abstaining scores 50 F1.}
+\label{tab:main}
+\centering
+\begin{tabular}{lccccc}
+\toprule
+System & QA F1 & Answerable F1 & No-answer acc. & Summ. ROUGE-L & Instr. chrF++ \\
+\midrule
+Always abstain / lead-2 & 50.00 [46.9, 53.1] & 0.00 & 100.00 & 18.18 [17.6, 18.8] & -- \\
+Qwen2.5-1.5B fp16, zero-shot & 38.50 [35.6, 41.5] & 6.40 & 70.60 & 16.67 [16.1, 17.2] & 20.62 [18.2, 23.2] \\
+Alif-1.0-8B Q4, zero-shot & 50.54 [47.6, 53.6] & 10.69 & 90.40 & 21.77 [21.0, 22.5] & 30.90 [28.4, 33.6] \\
+Llama-3.1-8B Q4, zero-shot & 37.48 [34.8, 40.2] & 60.76 & 14.20 & 23.18 [22.4, 24.0] & 25.29 [23.0, 27.8] \\
+Llama-3.1-8B Q4, few-shot & 57.24 [54.4, 60.1] & 60.67 & 53.80 & -- & -- \\
+Llama-3.1-8B bf16 (control) & 53.06 [50.3, 55.8] & 59.12 & 47.00 & 23.22 [22.5, 24.0] & 25.46 [23.2, 27.9] \\
+\textbf{+ QLoRA (ours)} & 69.69 [67.0, 72.4] & 50.59 & 88.80 & \textbf{31.76} [30.6, 33.0] & \textbf{31.86} [29.0, 34.8] \\
+\textbf{+ QLoRA + threshold (ours)} & \textbf{71.95} [69.3, 74.6] & 61.31 & 82.60 & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\textbf{Baselines.} No model beats always-abstain on QA zero-shot (Alif-1.0-8B: $+0.54$, $p=0.56$; it abstains on
+85\,\% of items). Llama-3.1-8B answers well when it answers (answerable F1 60.76) but rarely abstains. Few-shot
+prompting helps it by $+19.76$ F1. One reason is formatting: zero-shot Llama often writes the no-answer sentence
+without its final word; counting that variant (a post-hoc check) raises its F1 from 37.48 to 48.15.
+
+\textbf{Fine-tuning.} QLoRA improves over the bf16 control on all three tasks: QA $+16.63$ [13.33, 20.02],
+summaries $+8.54$ [7.50, 9.60], instructions $+6.40$ [3.98, 8.90] (all $p_\mathrm{Holm}=0.0008$). Against Alif-1.0-8B
+on instructions the difference is not significant ($+0.96$, $p=0.30$); Alif was trained on the source of our
+instruction data. The QA gain comes from abstention: the fine-tuned model abstains on 41.0\,\% of answerable test
+questions (control 5.6\,\%), so its answerable F1 drops (50.59 vs 59.12). When it does answer, it is far more
+precise. Its summaries are also shorter (median 26 words; references 32, control 49), which partly explains the
+ROUGE gain.
+
+\textbf{Abstention threshold.} The margin $m$ separates unanswerable from answerable items well
+(AUROC 0.866 fine-tuned, 0.824 control; AURC 0.369 vs 0.477). The dev-tuned threshold raises fine-tuned QA F1 from
+69.69 to 71.95 ($p_\mathrm{Holm}=0.014$): false abstentions fall from 205 to 129 of 500, at the cost of answering
+31 more unanswerable questions. For the control, which over-answers, it raises F1 from 53.06 to 64.48. Fine-tuning
+still helps once both models use a threshold ($+7.48$, $p_\mathrm{Holm}=0.0003$). The margin is informative but not
+calibrated as a probability (ECE 0.166).
+Fig.~\ref{fig:rc} shows the risk--coverage curves.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../results_v2/phase5_scores/risk_coverage_test.png}
+\caption{Risk--coverage on the QA test set: questions are answered in order of model confidence.}
+\label{fig:rc}
+\end{figure}
+
+\textbf{Midterm continuity.} On the frozen midterm QA set (100 items), F1 rises from 51.23 (midterm Llama-8B, NF4)
+to 70.00 (fine-tuned) and 76.66 (with threshold); on the 50 frozen summaries ROUGE-L rises from 22.48 to 30.78.
+
+\textbf{Efficiency.} Training took 209 minutes on one 24\,GB GPU (16.7\,s/step, peak 17.1\,GB). Generating answers for
+the 1{,}000 test questions with vLLM takes about 1.3 minutes.
+
+\textbf{Human evaluation.} \todo{After task 7.4: inter-rater agreement and results for the QA gold audit (200 items),
+summaries (60 $\times$ 3 systems) and instructions (60 pairs). Do not fill in before the ratings exist.}
+
+\textbf{Roman Urdu (Phase 6).} \todo{Only if Phase 6 is run; otherwise list it under future work.}
+
+\section{Limitations}
+Baselines (4-bit GGUF) and fine-tuned systems (bf16) differ in precision and engine; the bf16 control isolates the
+fine-tuning effect. Hyperparameters were not tuned. Automatic metrics reward reference length and wording. The QA
+data is machine-translated from English. The abstention margin is not length-normalised.
+
+\section{Conclusion}
+\todo{3--4 sentences: summary of findings and future work (unanswerable-ratio ablation, Roman Urdu input, human evaluation).}
+
+\begin{thebibliography}{00}
+% TODO: check every entry (authors, venue, year) before submission.
+\bibitem{uqa} S. Arif, S. Farid, A. Athar and A. A. Raza, ``UQA: Corpus for Urdu Question Answering,'' in \emph{Proc. LREC-COLING}, 2024.
+\bibitem{xlsum} T. Hasan et al., ``XL-Sum: Large-Scale Multilingual Abstractive Summarization for 44 Languages,'' in \emph{Findings of ACL}, 2021.
+\bibitem{squad2} P. Rajpurkar, R. Jia and P. Liang, ``Know What You Don't Know: Unanswerable Questions for SQuAD,'' in \emph{Proc. ACL}, 2018.
+\bibitem{lora} E. J. Hu et al., ``LoRA: Low-Rank Adaptation of Large Language Models,'' in \emph{Proc. ICLR}, 2022.
+\bibitem{qlora} T. Dettmers, A. Pagnoni, A. Holtzman and L. Zettlemoyer, ``QLoRA: Efficient Finetuning of Quantized LLMs,'' in \emph{Proc. NeurIPS}, 2023.
+\bibitem{llama3} A. Grattafiori et al., ``The Llama 3 Herd of Models,'' arXiv:2407.21783, 2024.
+\bibitem{qwen25} Qwen Team, ``Qwen2.5 Technical Report,'' arXiv:2412.15115, 2024.
+\bibitem{alif} \todo{Alif-1.0-8B-Instruct reference (paper or model card, large-traversaal on Hugging Face).}
+\bibitem{geifman2017} Y. Geifman and R. El-Yaniv, ``Selective Classification for Deep Neural Networks,'' in \emph{Proc. NeurIPS}, 2017.
+\bibitem{guo2017} C. Guo, G. Pleiss, Y. Sun and K. Q. Weinberger, ``On Calibration of Modern Neural Networks,'' in \emph{Proc. ICML}, 2017.
+\bibitem{rouge} C.-Y. Lin, ``ROUGE: A Package for Automatic Evaluation of Summaries,'' in \emph{Text Summarization Branches Out}, 2004.
+\bibitem{chrf} M. Popovi\'c, ``chrF++: Words Helping Character N-grams,'' in \emph{Proc. WMT}, 2017.
+\bibitem{holm} S. Holm, ``A Simple Sequentially Rejective Multiple Test Procedure,'' \emph{Scand. J. Statist.}, vol. 6, pp. 65--70, 1979.
+\end{thebibliography}
+
+\end{document}

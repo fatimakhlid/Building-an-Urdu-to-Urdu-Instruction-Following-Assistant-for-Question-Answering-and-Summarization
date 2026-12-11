@@ -1,0 +1,86 @@
+# Phase 6 — C2 Roman Urdu input (SYNTHETIC questions + Dakshina transliteration check).
+# Pre-registered 2026-12-12, BEFORE any Phase 6 data or output exists: IMPLEMENTATION_LOG.md,
+# "Phase 6 — pre-registration phase6_v1". Any change after the first full run = new config + new folders.
+#
+# Deviation from the original plan (stated as a limitation): no human-written Roman Urdu questions
+# (plan task 6.4). The Roman Urdu questions are produced by a model + rule-based spelling noise.
+#
+# Used by:
+#   scripts/build_roman_data.py    (small M2M100 models; laptop GPU or CPU)
+#   scripts/generate_roman_qa.py   (the Phase 4 fine-tuned model; laptop llama.cpp or pod vLLM)
+#   scripts/score_phase6.py        (CPU)
+
+version: phase6_v1
+source_config: configs/phase4_qlora.yaml   # prompts, budgets, chat template, model revisions: unchanged
+seed: 20261213
+
+data_dir: data/processed/phase6_roman_v1
+manifest: data/manifests/phase6_roman_v1.json
+output_dir: results_v2/phase6_generations
+scores_dir: results_v2/phase6_scores
+
+items:                       # QA test items (contexts stay in Urdu script; only the QUESTION is Roman Urdu)
+  split: test
+  answerable: 150
+  unanswerable: 150
+
+transliteration:             # Butt, Varanasi & Neumann (LoResMT 2025); trained on Roman-Urdu-Parl + Dakshina
+  tokenizer: {repo_id: Mavkif/m2m100_rup_tokenizer_both, revision: 60692f83ff18639a2e8973940d93ba35a488c8ee}
+  urdu_to_roman: {repo_id: Mavkif/m2m100_rup_ur_to_rur, revision: 125c01925ce681db33d3657ba56b8b2bbdbc2c4c}
+  roman_to_urdu: {repo_id: Mavkif/m2m100_rup_rur_to_ur, revision: e723a8df73c09e6f06dc518bbba3ee9c13b0cc93}
+  max_tokens: 256
+  batch_size: 16
+
+noise:                       # probability that a word gets one random spelling change (roman.SPELLING_RULES)
+  1: 0.15
+  2: 0.30
+  3: 0.50
+
+dakshina:                    # human-romanized Urdu Wikipedia sentences (Roark et al., LREC 2020), CC BY-SA 4.0
+  url: https://storage.googleapis.com/gresearch/dakshina/dakshina_dataset_v1.0.tar
+  native_member: dakshina_dataset_v1.0/ur/romanized/ur.romanized.rejoined.test.native.txt
+  roman_member: dakshina_dataset_v1.0/ur/romanized/ur.romanized.rejoined.test.roman.txt
+  sample: 500
+  # CAVEAT: the transliteration models were fine-tuned on Dakshina; which sentences were held out is not
+  # documented, so overlap cannot be excluded -> Dakshina scores are reported as an optimistic upper bound.
+
+# Question conditions (same 300 items, same context, same prompt; only the question text differs)
+conditions:
+  urdu:             original Urdu question (control, same engine)
+  roman_direct:     clean Roman Urdu question given to the model as is
+  roman_pipeline:   clean Roman Urdu -> transliterated back to Urdu script -> model
+  noisy1_direct:    noise level 1, as is
+  noisy1_pipeline:  noise level 1, transliterated back
+  noisy2_direct:    noise level 2, as is
+  noisy2_pipeline:  noise level 2, transliterated back
+  noisy3_direct:    noise level 3, as is
+  noisy3_pipeline:  noise level 3, transliterated back
+
+models: [llama8b_qlora]       # optional second system: --models llama8b_bf16 (control)
+
+engines:
+  # Laptop (RTX 3050, 4 GB): Phase 3's Q4_K_M GGUF of the same Llama revision + the Phase 4 adapter
+  # converted to GGUF (see COLAB_EXECUTION_GUIDE.md, Phase 6). Conditions are compared WITHIN this engine.
+  llamacpp:
+    gguf: {repo_id: bartowski/Meta-Llama-3.1-8B-Instruct-GGUF, revision: bf5b95e96dac0462e2a09145ec66cae9a3f12067,
+           file: Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf}
+    lora_gguf: results_v2/phase6_lora_gguf/llama8b_qlora_adapter_f16.gguf
+    n_gpu_layers: 18
+    n_ctx: 2560                 # QA budget 2048 + 48 output (+ margin)
+    n_batch: 512
+    n_threads: null
+    flash_attn: true
+    write_every: 27             # 3 items x 9 conditions
+  vllm:                         # rented >= 24 GB GPU: bf16 + adapter, exactly the Phase 4 setup
+    gpu_memory_utilization: 0.90
+    max_model_len: 4608
+    write_every: 900
+
+scoring:
+  cer_buckets: [5, 15, 30]      # % CER of the back-transliterated question vs the original: [0,5) [5,15) [15,30) [30,inf)
+  # Pre-registered paired tests on the 300 items (strict token F1, sign-flip permutation, Holm over these 4):
+  comparisons:
+    - [roman_direct, urdu]            # cost of Roman input without help
+    - [roman_pipeline, urdu]          # cost that remains with the transliteration pipeline
+    - [roman_pipeline, roman_direct]  # does the pipeline help?
+    - [noisy3_pipeline, roman_pipeline]  # robustness to heavy spelling variation
