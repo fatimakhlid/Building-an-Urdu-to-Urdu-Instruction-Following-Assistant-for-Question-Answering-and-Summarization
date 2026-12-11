@@ -1,0 +1,41 @@
+[
+  {
+    "task": "qa",
+    "a": "llama8b_qlora/zero_shot",
+    "b": "llama8b_bf16/zero_shot",
+    "metric": "token_f1 (abstention variant, post-hoc)",
+    "difference": 16.53,
+    "ci95": [
+      13.24,
+      19.91
+    ],
+    "p_permutation": 9.999000099990002e-05,
+    "p_holm": 0.00029997000299970003
+  },
+  {
+    "task": "qa",
+    "a": "llama8b_qlora/zero_shot",
+    "b": "p3_llama8b_q4/few_shot",
+    "metric": "token_f1 (abstention variant, post-hoc)",
+    "difference": 12.46,
+    "ci95": [
+      9.14,
+      15.7
+    ],
+    "p_permutation": 9.999000099990002e-05,
+    "p_holm": 0.00029997000299970003
+  },
+  {
+    "task": "qa",
+    "a": "llama8b_qlora/zero_shot",
+    "b": "always_abstain/baseline",
+    "metric": "token_f1 (abstention variant, post-hoc)",
+    "difference": 19.69,
+    "ci95": [
+      16.59,
+      22.84
+    ],
+    "p_permutation": 9.999000099990002e-05,
+    "p_holm": 0.00029997000299970003
+  }
+]

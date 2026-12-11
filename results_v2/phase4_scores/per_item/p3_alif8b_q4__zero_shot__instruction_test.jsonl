@@ -1,0 +1,200 @@
+{"id": "urdu_instruct-test-104", "category": "ethics", "rougeL": 0.7272727272727272, "urdu_script_ratio": 1.0, "chrf": 0.6314679299106962}
+{"id": "urdu_instruct-test-549", "category": "ethics", "rougeL": 0.08695652173913043, "urdu_script_ratio": 1.0, "chrf": 0.22517049794371785}
+{"id": "urdu_instruct-test-170", "category": "sentiment", "rougeL": 0.1111111111111111, "urdu_script_ratio": 1.0, "chrf": 0.17766882547272594, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-330", "category": "reasoning", "rougeL": 0.2857142857142857, "urdu_script_ratio": 1.0, "chrf": 0.20308931542690614}
+{"id": "urdu_instruct-test-232", "category": "qa", "rougeL": 0.75, "urdu_script_ratio": 1.0, "chrf": 0.6474914278736431}
+{"id": "urdu_instruct-test-21", "category": "classification", "rougeL": 0.08695652173913045, "urdu_script_ratio": 1.0, "chrf": 0.178548006032031, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-282", "category": "qa", "rougeL": 0.64, "urdu_script_ratio": 1.0, "chrf": 0.752384769450495}
+{"id": "urdu_instruct-test-279", "category": "ethics", "rougeL": 0.375, "urdu_script_ratio": 1.0, "chrf": 0.4303425722407502}
+{"id": "urdu_instruct-test-535", "category": "classification", "rougeL": 0.0, "urdu_script_ratio": 1.0, "chrf": 0.06747544606398292, "label_match": 0.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-641", "category": "sentiment", "rougeL": 0.07692307692307693, "urdu_script_ratio": 1.0, "chrf": 0.12801035816530626, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-218", "category": "ethics", "rougeL": 0.3255813953488372, "urdu_script_ratio": 1.0, "chrf": 0.2942570603172495}
+{"id": "urdu_instruct-test-45", "category": "sentiment", "rougeL": 0.0909090909090909, "urdu_script_ratio": 1.0, "chrf": 0.12502252239914036, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-653", "category": "ethics", "rougeL": 0.5714285714285713, "urdu_script_ratio": 1.0, "chrf": 0.5675409386818596}
+{"id": "urdu_instruct-test-410", "category": "classification", "rougeL": 0.09523809523809523, "urdu_script_ratio": 1.0, "chrf": 0.1915750393678195, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-750", "category": "generation", "rougeL": 0.27692307692307694, "urdu_script_ratio": 1.0, "chrf": 0.21451731128978604}
+{"id": "urdu_instruct-test-485", "category": "qa", "rougeL": 0.39999999999999997, "urdu_script_ratio": 1.0, "chrf": 0.504200255570924}
+{"id": "urdu_instruct-test-9", "category": "sentiment", "rougeL": 0.10526315789473684, "urdu_script_ratio": 1.0, "chrf": 0.17220752734982753, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-12", "category": "classification", "rougeL": 0.07692307692307693, "urdu_script_ratio": 1.0, "chrf": 0.14519659594660936, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-60", "category": "generation", "rougeL": 0.34285714285714286, "urdu_script_ratio": 1.0, "chrf": 0.4081598518250604}
+{"id": "urdu_instruct-test-665", "category": "qa", "rougeL": 0.5405405405405405, "urdu_script_ratio": 1.0, "chrf": 0.44220899217788306}
+{"id": "urdu_instruct-test-89", "category": "sentiment", "rougeL": 0.05405405405405406, "urdu_script_ratio": 1.0, "chrf": 0.06896905645864164, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-706", "category": "classification", "rougeL": 0.0625, "urdu_script_ratio": 1.0, "chrf": 0.09283057718390574, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-141", "category": "qa", "rougeL": 0.27272727272727276, "urdu_script_ratio": 1.0, "chrf": 0.18958591364812194}
+{"id": "urdu_instruct-test-333", "category": "ethics", "rougeL": 0.26666666666666666, "urdu_script_ratio": 1.0, "chrf": 0.31110334098734066}
+{"id": "urdu_instruct-test-482", "category": "sentiment", "rougeL": 0.0909090909090909, "urdu_script_ratio": 1.0, "chrf": 0.11766566786032849, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-635", "category": "classification", "rougeL": 0.1, "urdu_script_ratio": 1.0, "chrf": 0.16309525637715327, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-288", "category": "classification", "rougeL": 0.0, "urdu_script_ratio": 1.0, "chrf": 0.022935779816513756, "label_match": 0.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-583", "category": "classification", "rougeL": 0.0, "urdu_script_ratio": 1.0, "chrf": 0.052276532186587, "label_match": 0.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-599", "category": "sentiment", "rougeL": 0.0909090909090909, "urdu_script_ratio": 1.0, "chrf": 0.11495982674264825, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-771", "category": "ethics", "rougeL": 0.4285714285714286, "urdu_script_ratio": 1.0, "chrf": 0.3896421133054487}
+{"id": "urdu_instruct-test-179", "category": "generation", "rougeL": 0.2619047619047619, "urdu_script_ratio": 1.0, "chrf": 0.28773050363051367}
+{"id": "urdu_instruct-test-408", "category": "generation", "rougeL": 0.3, "urdu_script_ratio": 1.0, "chrf": 0.33420075098776364}
+{"id": "urdu_instruct-test-378", "category": "reasoning", "rougeL": 0.32432432432432434, "urdu_script_ratio": 1.0, "chrf": 0.2871889851127134}
+{"id": "urdu_instruct-test-560", "category": "sentiment", "rougeL": 0.1, "urdu_script_ratio": 1.0, "chrf": 0.17529173038887047, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-737", "category": "generation", "rougeL": 0.11494252873563218, "urdu_script_ratio": 1.0, "chrf": 0.13755783290974077}
+{"id": "urdu_instruct-test-4", "category": "qa", "rougeL": 0.3692307692307692, "urdu_script_ratio": 1.0, "chrf": 0.3912629150564383}
+{"id": "urdu_instruct-test-993", "category": "ethics", "rougeL": 0.4, "urdu_script_ratio": 1.0, "chrf": 0.4174380593502967}
+{"id": "urdu_instruct-test-119", "category": "reasoning", "rougeL": 0.3555555555555555, "urdu_script_ratio": 1.0, "chrf": 0.4233510894383944}
+{"id": "urdu_instruct-test-1018", "category": "classification", "rougeL": 0.25, "urdu_script_ratio": 1.0, "chrf": 0.4282509149391512, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-507", "category": "ethics", "rougeL": 0.6363636363636365, "urdu_script_ratio": 1.0, "chrf": 0.7323691407288955}
+{"id": "urdu_instruct-test-743", "category": "reasoning", "rougeL": 0.2978723404255319, "urdu_script_ratio": 1.0, "chrf": 0.3296482030056948}
+{"id": "urdu_instruct-test-225", "category": "sentiment", "rougeL": 0.10526315789473684, "urdu_script_ratio": 1.0, "chrf": 0.16466209136937177, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-445", "category": "sentiment", "rougeL": 0.18181818181818182, "urdu_script_ratio": 1.0, "chrf": 0.27587184592163444, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-86", "category": "reasoning", "rougeL": 0.48648648648648657, "urdu_script_ratio": 0.8148148148148148, "chrf": 0.46184521099516584}
+{"id": "urdu_instruct-test-719", "category": "ethics", "rougeL": 0.5, "urdu_script_ratio": 1.0, "chrf": 0.41391865990223276}
+{"id": "urdu_instruct-test-487", "category": "ethics", "rougeL": 0.20833333333333331, "urdu_script_ratio": 1.0, "chrf": 0.26770538310136854}
+{"id": "urdu_instruct-test-400", "category": "qa", "rougeL": 0.5797101449275363, "urdu_script_ratio": 1.0, "chrf": 0.6142551526832056}
+{"id": "urdu_instruct-test-75", "category": "generation", "rougeL": 0.27027027027027023, "urdu_script_ratio": 1.0, "chrf": 0.3113283667917109}
+{"id": "urdu_instruct-test-763", "category": "ethics", "rougeL": 0.3636363636363636, "urdu_script_ratio": 1.0, "chrf": 0.26825190850764213}
+{"id": "urdu_instruct-test-381", "category": "generation", "rougeL": 0.17582417582417584, "urdu_script_ratio": 1.0, "chrf": 0.25965572311212853}
+{"id": "urdu_instruct-test-568", "category": "reasoning", "rougeL": 0.2, "urdu_script_ratio": 1.0, "chrf": 0.14445665093760277}
+{"id": "urdu_instruct-test-275", "category": "classification", "rougeL": 0.125, "urdu_script_ratio": 1.0, "chrf": 0.26748057110689205, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-594", "category": "classification", "rougeL": 0.14814814814814814, "urdu_script_ratio": 1.0, "chrf": 0.27390956477045036, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-619", "category": "ethics", "rougeL": 0.15, "urdu_script_ratio": 1.0, "chrf": 0.27398651389675505}
+{"id": "urdu_instruct-test-464", "category": "qa", "rougeL": 0.4444444444444445, "urdu_script_ratio": 1.0, "chrf": 0.41102554492894505}
+{"id": "urdu_instruct-test-646", "category": "sentiment", "rougeL": 0.1, "urdu_script_ratio": 1.0, "chrf": 0.12822952394277784, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-1012", "category": "sentiment", "rougeL": 0.1111111111111111, "urdu_script_ratio": 1.0, "chrf": 0.1569495657889915, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-129", "category": "ethics", "rougeL": 0.1702127659574468, "urdu_script_ratio": 1.0, "chrf": 0.22616077398247575}
+{"id": "urdu_instruct-test-28", "category": "qa", "rougeL": 0.6086956521739131, "urdu_script_ratio": 1.0, "chrf": 0.6355108356908301}
+{"id": "urdu_instruct-test-546", "category": "generation", "rougeL": 0.22857142857142856, "urdu_script_ratio": 1.0, "chrf": 0.2603044883532683}
+{"id": "urdu_instruct-test-844", "category": "sentiment", "rougeL": 0.1, "urdu_script_ratio": 1.0, "chrf": 0.15125038689211864, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-1046", "category": "qa", "rougeL": 0.6896551724137931, "urdu_script_ratio": 1.0, "chrf": 0.6052938638392104}
+{"id": "urdu_instruct-test-252", "category": "ethics", "rougeL": 0.25641025641025644, "urdu_script_ratio": 1.0, "chrf": 0.2319919265334213}
+{"id": "urdu_instruct-test-900", "category": "sentiment", "rougeL": 0.1, "urdu_script_ratio": 1.0, "chrf": 0.18979116094743106, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-281", "category": "classification", "rougeL": 0.07999999999999999, "urdu_script_ratio": 1.0, "chrf": 0.26629106374621175, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-613", "category": "sentiment", "rougeL": 0.09523809523809523, "urdu_script_ratio": 1.0, "chrf": 0.16231328159588862, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-18", "category": "generation", "rougeL": 0.08823529411764706, "urdu_script_ratio": 1.0, "chrf": 0.12734947528717772}
+{"id": "urdu_instruct-test-158", "category": "reasoning", "rougeL": 0.33333333333333326, "urdu_script_ratio": 1.0, "chrf": 0.08687271533928564}
+{"id": "urdu_instruct-test-260", "category": "qa", "rougeL": 0.5714285714285714, "urdu_script_ratio": 1.0, "chrf": 0.4646020776889946}
+{"id": "urdu_instruct-test-80", "category": "generation", "rougeL": 0.29411764705882354, "urdu_script_ratio": 1.0, "chrf": 0.26846751157438403}
+{"id": "urdu_instruct-test-962", "category": "reasoning", "rougeL": 0.7999999999999999, "urdu_script_ratio": 0.6808510638297872, "chrf": 0.5676883226771118}
+{"id": "urdu_instruct-test-1048", "category": "ethics", "rougeL": 0.3448275862068966, "urdu_script_ratio": 1.0, "chrf": 0.39257963920379313}
+{"id": "urdu_instruct-test-965", "category": "generation", "rougeL": 0.29333333333333333, "urdu_script_ratio": 1.0, "chrf": 0.2960244228534162}
+{"id": "urdu_instruct-test-757", "category": "sentiment", "rougeL": 0.0, "urdu_script_ratio": 1.0, "chrf": 0.09575440164353627, "label_match": 0.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-880", "category": "generation", "rougeL": 0.13043478260869568, "urdu_script_ratio": 1.0, "chrf": 0.14828326566560052}
+{"id": "urdu_instruct-test-434", "category": "classification", "rougeL": 0.16, "urdu_script_ratio": 1.0, "chrf": 0.2987406000912484, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-927", "category": "generation", "rougeL": 0.39669421487603307, "urdu_script_ratio": 1.0, "chrf": 0.4155262357919103}
+{"id": "urdu_instruct-test-286", "category": "qa", "rougeL": 0.6363636363636364, "urdu_script_ratio": 1.0, "chrf": 0.4945115294074367}
+{"id": "urdu_instruct-test-76", "category": "sentiment", "rougeL": 0.07999999999999999, "urdu_script_ratio": 1.0, "chrf": 0.1389243691140762, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-88", "category": "reasoning", "rougeL": 0.2222222222222222, "urdu_script_ratio": 1.0, "chrf": 0.23439085537432716}
+{"id": "urdu_instruct-test-998", "category": "sentiment", "rougeL": 0.1111111111111111, "urdu_script_ratio": 1.0, "chrf": 0.13892032015195904, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-835", "category": "ethics", "rougeL": 0.29090909090909095, "urdu_script_ratio": 1.0, "chrf": 0.3612190353768171}
+{"id": "urdu_instruct-test-34", "category": "sentiment", "rougeL": 0.07999999999999999, "urdu_script_ratio": 1.0, "chrf": 0.07951075397247973, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-303", "category": "qa", "rougeL": 0.2608695652173913, "urdu_script_ratio": 1.0, "chrf": 0.34835203260260156}
+{"id": "urdu_instruct-test-130", "category": "reasoning", "rougeL": 0.30769230769230765, "urdu_script_ratio": 1.0, "chrf": 0.23949544694367314}
+{"id": "urdu_instruct-test-174", "category": "qa", "rougeL": 0.0784313725490196, "urdu_script_ratio": 1.0, "chrf": 0.17028222662298206}
+{"id": "urdu_instruct-test-1021", "category": "classification", "rougeL": 0.08333333333333333, "urdu_script_ratio": 1.0, "chrf": 0.09000801547658507, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-923", "category": "reasoning", "rougeL": 0.6829268292682926, "urdu_script_ratio": 0.8170731707317073, "chrf": 0.7225318063572468}
+{"id": "urdu_instruct-test-380", "category": "ethics", "rougeL": 0.2857142857142857, "urdu_script_ratio": 1.0, "chrf": 0.2537603109934295}
+{"id": "urdu_instruct-test-56", "category": "reasoning", "rougeL": 0.21052631578947367, "urdu_script_ratio": 1.0, "chrf": 0.40168026708213334}
+{"id": "urdu_instruct-test-83", "category": "generation", "rougeL": 0.3714285714285714, "urdu_script_ratio": 1.0, "chrf": 0.3510854511395793}
+{"id": "urdu_instruct-test-711", "category": "generation", "rougeL": 0.23809523809523808, "urdu_script_ratio": 1.0, "chrf": 0.27493543152554034}
+{"id": "urdu_instruct-test-772", "category": "reasoning", "rougeL": 0.6666666666666666, "urdu_script_ratio": 1.0, "chrf": 0.5310247563332154}
+{"id": "urdu_instruct-test-447", "category": "qa", "rougeL": 0.6285714285714286, "urdu_script_ratio": 1.0, "chrf": 0.533255220979385}
+{"id": "urdu_instruct-test-667", "category": "reasoning", "rougeL": 0.6842105263157895, "urdu_script_ratio": 0.7142857142857143, "chrf": 0.5309519757875495}
+{"id": "urdu_instruct-test-679", "category": "classification", "rougeL": 0.06666666666666667, "urdu_script_ratio": 1.0, "chrf": 0.12678357942510493, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-228", "category": "reasoning", "rougeL": 0.25, "urdu_script_ratio": 1.0, "chrf": 0.3158966314253065}
+{"id": "urdu_instruct-test-455", "category": "reasoning", "rougeL": 0.48648648648648646, "urdu_script_ratio": 0.6666666666666666, "chrf": 0.19624316148780402}
+{"id": "urdu_instruct-test-47", "category": "sentiment", "rougeL": 0.09523809523809523, "urdu_script_ratio": 1.0, "chrf": 0.16231328159588862, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-1060", "category": "classification", "rougeL": 0.08695652173913045, "urdu_script_ratio": 1.0, "chrf": 0.14101003113085284, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-269", "category": "ethics", "rougeL": 0.37837837837837834, "urdu_script_ratio": 1.0, "chrf": 0.39530267621443493}
+{"id": "urdu_instruct-test-187", "category": "generation", "rougeL": 0.2028985507246377, "urdu_script_ratio": 1.0, "chrf": 0.3434893994684273}
+{"id": "urdu_instruct-test-258", "category": "ethics", "rougeL": 0.8333333333333334, "urdu_script_ratio": 1.0, "chrf": 0.7092966298977784}
+{"id": "urdu_instruct-test-387", "category": "qa", "rougeL": 0.7999999999999999, "urdu_script_ratio": 1.0, "chrf": 0.6792308026905701}
+{"id": "urdu_instruct-test-483", "category": "classification", "rougeL": 0.10526315789473684, "urdu_script_ratio": 1.0, "chrf": 0.11308169503445914, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-208", "category": "qa", "rougeL": 0.9, "urdu_script_ratio": 1.0, "chrf": 0.8100993675075955}
+{"id": "urdu_instruct-test-946", "category": "qa", "rougeL": 0.3333333333333333, "urdu_script_ratio": 1.0, "chrf": 0.3131628647798763}
+{"id": "urdu_instruct-test-1011", "category": "qa", "rougeL": 0.7317073170731706, "urdu_script_ratio": 1.0, "chrf": 0.7160273692593093}
+{"id": "urdu_instruct-test-448", "category": "classification", "rougeL": 0.07999999999999999, "urdu_script_ratio": 1.0, "chrf": 0.13206874591326515, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-694", "category": "qa", "rougeL": 0.761904761904762, "urdu_script_ratio": 1.0, "chrf": 0.700235392240563}
+{"id": "urdu_instruct-test-438", "category": "sentiment", "rougeL": 0.1111111111111111, "urdu_script_ratio": 1.0, "chrf": 0.267611100301141, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-524", "category": "classification", "rougeL": 0.0689655172413793, "urdu_script_ratio": 1.0, "chrf": 0.18559441398267298, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-976", "category": "sentiment", "rougeL": 0.11764705882352941, "urdu_script_ratio": 1.0, "chrf": 0.16974210405599544, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-471", "category": "ethics", "rougeL": 0.4782608695652174, "urdu_script_ratio": 1.0, "chrf": 0.45089347753363584}
+{"id": "urdu_instruct-test-372", "category": "ethics", "rougeL": 0.20408163265306123, "urdu_script_ratio": 1.0, "chrf": 0.24428543737911132}
+{"id": "urdu_instruct-test-790", "category": "generation", "rougeL": 0.3466666666666666, "urdu_script_ratio": 1.0, "chrf": 0.3378074174136218}
+{"id": "urdu_instruct-test-670", "category": "classification", "rougeL": 0.09523809523809523, "urdu_script_ratio": 1.0, "chrf": 0.15125038689211864, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-851", "category": "ethics", "rougeL": 0.5833333333333334, "urdu_script_ratio": 1.0, "chrf": 0.5439501693322336}
+{"id": "urdu_instruct-test-506", "category": "classification", "rougeL": 0.1, "urdu_script_ratio": 1.0, "chrf": 0.11906693355458431, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-436", "category": "reasoning", "rougeL": 0.15384615384615385, "urdu_script_ratio": 1.0, "chrf": 0.25224719959985326}
+{"id": "urdu_instruct-test-547", "category": "generation", "rougeL": 0.2, "urdu_script_ratio": 1.0, "chrf": 0.25917080369204615}
+{"id": "urdu_instruct-test-257", "category": "sentiment", "rougeL": 0.07692307692307693, "urdu_script_ratio": 1.0, "chrf": 0.13664782466842693, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-287", "category": "sentiment", "rougeL": 0.13333333333333333, "urdu_script_ratio": 1.0, "chrf": 0.14929324990751444, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-845", "category": "generation", "rougeL": 0.2692307692307692, "urdu_script_ratio": 1.0, "chrf": 0.19030983027771378}
+{"id": "urdu_instruct-test-967", "category": "generation", "rougeL": 0.19565217391304346, "urdu_script_ratio": 1.0, "chrf": 0.1761206083007795}
+{"id": "urdu_instruct-test-348", "category": "reasoning", "rougeL": 0.5714285714285714, "urdu_script_ratio": 0.0, "chrf": 0.31837309105057426}
+{"id": "urdu_instruct-test-846", "category": "qa", "rougeL": 0.19469026548672566, "urdu_script_ratio": 1.0, "chrf": 0.29975951872548856}
+{"id": "urdu_instruct-test-29", "category": "generation", "rougeL": 0.17333333333333334, "urdu_script_ratio": 1.0, "chrf": 0.28702475576131026}
+{"id": "urdu_instruct-test-256", "category": "reasoning", "rougeL": 0.4210526315789474, "urdu_script_ratio": 0.5675675675675675, "chrf": 0.4359729494566549}
+{"id": "urdu_instruct-test-1020", "category": "qa", "rougeL": 0.8333333333333333, "urdu_script_ratio": 1.0, "chrf": 0.7282829326098528}
+{"id": "urdu_instruct-test-721", "category": "classification", "rougeL": 0.07692307692307693, "urdu_script_ratio": 1.0, "chrf": 0.10639655204562586, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-997", "category": "ethics", "rougeL": 0.2162162162162162, "urdu_script_ratio": 1.0, "chrf": 0.31208300641265335}
+{"id": "urdu_instruct-test-295", "category": "reasoning", "rougeL": 0.27586206896551724, "urdu_script_ratio": 0.5714285714285714, "chrf": 0.1724803449649583}
+{"id": "urdu_instruct-test-418", "category": "qa", "rougeL": 0.9090909090909091, "urdu_script_ratio": 1.0, "chrf": 0.8773709263111461}
+{"id": "urdu_instruct-test-125", "category": "reasoning", "rougeL": 0.34782608695652173, "urdu_script_ratio": 0.2727272727272727, "chrf": 0.169706914752724}
+{"id": "urdu_instruct-test-1032", "category": "generation", "rougeL": 0.15053763440860216, "urdu_script_ratio": 1.0, "chrf": 0.22759844581807875}
+{"id": "urdu_instruct-test-315", "category": "generation", "rougeL": 0.275, "urdu_script_ratio": 1.0, "chrf": 0.3025185448001731}
+{"id": "urdu_instruct-test-543", "category": "qa", "rougeL": 0.7500000000000001, "urdu_script_ratio": 1.0, "chrf": 0.6109221718909426}
+{"id": "urdu_instruct-test-701", "category": "reasoning", "rougeL": 0.5454545454545455, "urdu_script_ratio": 0.6842105263157895, "chrf": 0.26410614455343745}
+{"id": "urdu_instruct-test-74", "category": "sentiment", "rougeL": 0.07407407407407407, "urdu_script_ratio": 1.0, "chrf": 0.11014247332172859, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-700", "category": "reasoning", "rougeL": 0.3414634146341463, "urdu_script_ratio": 1.0, "chrf": 0.26508497925523333}
+{"id": "urdu_instruct-test-818", "category": "generation", "rougeL": 0.2278481012658228, "urdu_script_ratio": 1.0, "chrf": 0.34860415688208496}
+{"id": "urdu_instruct-test-942", "category": "generation", "rougeL": 0.2608695652173913, "urdu_script_ratio": 1.0, "chrf": 0.2915027214555948}
+{"id": "urdu_instruct-test-227", "category": "generation", "rougeL": 0.36065573770491804, "urdu_script_ratio": 1.0, "chrf": 0.416521126764305}
+{"id": "urdu_instruct-test-897", "category": "classification", "rougeL": 0.07692307692307693, "urdu_script_ratio": 1.0, "chrf": 0.08303206820348623, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-388", "category": "sentiment", "rougeL": 0.09523809523809523, "urdu_script_ratio": 1.0, "chrf": 0.12050198384514987, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-446", "category": "classification", "rougeL": 0.08695652173913045, "urdu_script_ratio": 1.0, "chrf": 0.1719074249858634, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-128", "category": "ethics", "rougeL": 0.4736842105263158, "urdu_script_ratio": 1.0, "chrf": 0.40693109352169854}
+{"id": "urdu_instruct-test-739", "category": "reasoning", "rougeL": 0.6285714285714286, "urdu_script_ratio": 0.6521739130434783, "chrf": 0.5410836085247476}
+{"id": "urdu_instruct-test-1042", "category": "reasoning", "rougeL": 0.2857142857142857, "urdu_script_ratio": 1.0, "chrf": 0.14285760535290784}
+{"id": "urdu_instruct-test-567", "category": "qa", "rougeL": 0.3225806451612903, "urdu_script_ratio": 1.0, "chrf": 0.3096952243642517}
+{"id": "urdu_instruct-test-837", "category": "ethics", "rougeL": 0.10416666666666664, "urdu_script_ratio": 0.9665271966527197, "chrf": 0.22835774920487023}
+{"id": "urdu_instruct-test-588", "category": "classification", "rougeL": 0.0, "urdu_script_ratio": 1.0, "chrf": 0.057434429065380765, "label_match": 0.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-783", "category": "reasoning", "rougeL": 0.47058823529411764, "urdu_script_ratio": 1.0, "chrf": 0.19836789717421563}
+{"id": "urdu_instruct-test-15", "category": "reasoning", "rougeL": 0.4285714285714286, "urdu_script_ratio": 1.0, "chrf": 0.24925424245002367}
+{"id": "urdu_instruct-test-815", "category": "classification", "rougeL": 0.0, "urdu_script_ratio": 1.0, "chrf": 0.020325203252032516, "label_match": 0.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-893", "category": "reasoning", "rougeL": 0.5625, "urdu_script_ratio": 0.7368421052631579, "chrf": 0.49151800927569345}
+{"id": "urdu_instruct-test-787", "category": "reasoning", "rougeL": 0.3333333333333333, "urdu_script_ratio": 0.8909090909090909, "chrf": 0.26381263448837194}
+{"id": "urdu_instruct-test-91", "category": "qa", "rougeL": 0.8421052631578948, "urdu_script_ratio": 1.0, "chrf": 0.6879151541793105}
+{"id": "urdu_instruct-test-368", "category": "sentiment", "rougeL": 0.14285714285714288, "urdu_script_ratio": 1.0, "chrf": 0.2820773284416986, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-307", "category": "qa", "rougeL": 0.2941176470588235, "urdu_script_ratio": 1.0, "chrf": 0.40066396418759176}
+{"id": "urdu_instruct-test-816", "category": "generation", "rougeL": 0.19047619047619047, "urdu_script_ratio": 1.0, "chrf": 0.1940783879069257}
+{"id": "urdu_instruct-test-1000", "category": "reasoning", "rougeL": 0.24489795918367346, "urdu_script_ratio": 1.0, "chrf": 0.26083064309983195}
+{"id": "urdu_instruct-test-52", "category": "reasoning", "rougeL": 0.5, "urdu_script_ratio": 1.0, "chrf": 0.40764190817478085}
+{"id": "urdu_instruct-test-548", "category": "reasoning", "rougeL": 0.4848484848484848, "urdu_script_ratio": 1.0, "chrf": 0.37272970265908045}
+{"id": "urdu_instruct-test-168", "category": "qa", "rougeL": 0.7777777777777778, "urdu_script_ratio": 1.0, "chrf": 0.5564182337486098}
+{"id": "urdu_instruct-test-409", "category": "ethics", "rougeL": 0.5789473684210527, "urdu_script_ratio": 1.0, "chrf": 0.6066458804214846}
+{"id": "urdu_instruct-test-684", "category": "ethics", "rougeL": 0.3018867924528302, "urdu_script_ratio": 1.0, "chrf": 0.27831139612408884}
+{"id": "urdu_instruct-test-184", "category": "generation", "rougeL": 0.10714285714285714, "urdu_script_ratio": 1.0, "chrf": 0.15096583697981816}
+{"id": "urdu_instruct-test-1023", "category": "classification", "rougeL": 0.1111111111111111, "urdu_script_ratio": 1.0, "chrf": 0.16309525637715327, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-577", "category": "qa", "rougeL": 0.3773584905660377, "urdu_script_ratio": 1.0, "chrf": 0.465190922799312}
+{"id": "urdu_instruct-test-685", "category": "classification", "rougeL": 0.1875, "urdu_script_ratio": 1.0, "chrf": 0.39035926133984994, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-480", "category": "classification", "rougeL": 0.0689655172413793, "urdu_script_ratio": 1.0, "chrf": 0.10715660581615032, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-526", "category": "ethics", "rougeL": 0.4736842105263158, "urdu_script_ratio": 1.0, "chrf": 0.5607809335036229}
+{"id": "urdu_instruct-test-497", "category": "qa", "rougeL": 0.6470588235294118, "urdu_script_ratio": 1.0, "chrf": 0.6016790908727149}
+{"id": "urdu_instruct-test-136", "category": "qa", "rougeL": 1.0, "urdu_script_ratio": 1.0, "chrf": 1.0}
+{"id": "urdu_instruct-test-397", "category": "sentiment", "rougeL": 0.052631578947368425, "urdu_script_ratio": 1.0, "chrf": 0.08284706205605431, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-1049", "category": "sentiment", "rougeL": 0.125, "urdu_script_ratio": 1.0, "chrf": 0.21339178256752495, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-755", "category": "sentiment", "rougeL": 0.07999999999999999, "urdu_script_ratio": 1.0, "chrf": 0.22449341173678333, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-5", "category": "sentiment", "rougeL": 0.1111111111111111, "urdu_script_ratio": 1.0, "chrf": 0.14709651929003728, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-849", "category": "sentiment", "rougeL": 0.0909090909090909, "urdu_script_ratio": 1.0, "chrf": 0.10990513359489046, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-180", "category": "sentiment", "rougeL": 0.07692307692307693, "urdu_script_ratio": 1.0, "chrf": 0.07951075397247973, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-67", "category": "qa", "rougeL": 0.8750000000000001, "urdu_script_ratio": 1.0, "chrf": 0.6728153163491694}
+{"id": "urdu_instruct-test-544", "category": "generation", "rougeL": 0.46511627906976755, "urdu_script_ratio": 1.0, "chrf": 0.4344763112357308}
+{"id": "urdu_instruct-test-801", "category": "classification", "rougeL": 0.1, "urdu_script_ratio": 1.0, "chrf": 0.12822952394277784, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-960", "category": "classification", "rougeL": 0.09523809523809523, "urdu_script_ratio": 1.0, "chrf": 0.27500395619433976, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-350", "category": "reasoning", "rougeL": 0.4, "urdu_script_ratio": 1.0, "chrf": 0.4747576736838268}
+{"id": "urdu_instruct-test-952", "category": "sentiment", "rougeL": 0.07407407407407407, "urdu_script_ratio": 1.0, "chrf": 0.10417937541333294, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-874", "category": "generation", "rougeL": 0.17391304347826086, "urdu_script_ratio": 1.0, "chrf": 0.233920254891214}
+{"id": "urdu_instruct-test-1037", "category": "reasoning", "rougeL": 0.12500000000000003, "urdu_script_ratio": 1.0, "chrf": 0.029296874999999997}
+{"id": "urdu_instruct-test-54", "category": "ethics", "rougeL": 0.4782608695652174, "urdu_script_ratio": 1.0, "chrf": 0.49289469727810614}
+{"id": "urdu_instruct-test-420", "category": "ethics", "rougeL": 0.36, "urdu_script_ratio": 1.0, "chrf": 0.36774599888249815}
+{"id": "urdu_instruct-test-995", "category": "generation", "rougeL": 0.10714285714285714, "urdu_script_ratio": 1.0, "chrf": 0.20385839392061048}
+{"id": "urdu_instruct-test-986", "category": "ethics", "rougeL": 0.55, "urdu_script_ratio": 1.0, "chrf": 0.5266786175533539}
+{"id": "urdu_instruct-test-1026", "category": "classification", "rougeL": 0.0, "urdu_script_ratio": 1.0, "chrf": 0.029069767441860465, "label_match": 0.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-1053", "category": "qa", "rougeL": 0.8, "urdu_script_ratio": 1.0, "chrf": 0.7509766020401336}
+{"id": "urdu_instruct-test-175", "category": "classification", "rougeL": 0.06451612903225806, "urdu_script_ratio": 1.0, "chrf": 0.10624568172524075, "label_match": 1.0, "label_exact": 0.0}
+{"id": "urdu_instruct-test-919", "category": "generation", "rougeL": 0.2528735632183908, "urdu_script_ratio": 1.0, "chrf": 0.32362084631827365}
+{"id": "urdu_instruct-test-231", "category": "ethics", "rougeL": 0.42105263157894735, "urdu_script_ratio": 1.0, "chrf": 0.2981897593181081}
+{"id": "urdu_instruct-test-64", "category": "generation", "rougeL": 0.22857142857142854, "urdu_script_ratio": 1.0, "chrf": 0.23029016118811663}
