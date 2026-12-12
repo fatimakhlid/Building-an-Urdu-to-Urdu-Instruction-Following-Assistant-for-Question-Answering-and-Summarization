@@ -1,0 +1,268 @@
+{
+  "config_version": "phase6_v1",
+  "smoke": false,
+  "n_items": 300,
+  "transliteration": {
+    "round_trip_clean": {
+      "n": 300,
+      "exact_match_pct": 46.33333333333333,
+      "cer_pct": 5.316486601965452,
+      "cer_nospace_pct": 6.405448840590801,
+      "wer_pct": 6.996681415929204
+    },
+    "round_trip_noisy1": {
+      "n": 300,
+      "exact_match_pct": 21.666666666666668,
+      "cer_pct": 8.655313434657877,
+      "cer_nospace_pct": 10.316063365730466,
+      "wer_pct": 13.96570796460177
+    },
+    "round_trip_noisy2": {
+      "n": 300,
+      "exact_match_pct": 16.333333333333332,
+      "cer_pct": 10.101934932552036,
+      "cer_nospace_pct": 12.213974133312925,
+      "wer_pct": 17.533185840707965
+    },
+    "round_trip_noisy3": {
+      "n": 300,
+      "exact_match_pct": 4.0,
+      "cer_pct": 13.459073429774767,
+      "cer_nospace_pct": 16.285298844417234,
+      "wer_pct": 26.023230088495577
+    },
+    "dakshina_roman_to_urdu": {
+      "n": 500,
+      "exact_match_pct": 15.0,
+      "cer_pct": 9.25346553715826,
+      "cer_nospace_pct": 10.384591979553338,
+      "wer_pct": 20.792510341824517
+    }
+  },
+  "noise_words_changed_mean": {
+    "noisy1": 1.5766666666666667,
+    "noisy2": 2.8066666666666666,
+    "noisy3": 4.88
+  },
+  "models": {
+    "llama8b_qlora": {
+      "conditions": {
+        "urdu": {
+          "token_f1": 64.01,
+          "ci": [
+            58.69,
+            69.17
+          ],
+          "exact_match": 60.67,
+          "answerable_f1": 40.01,
+          "no_answer_accuracy": 88.0,
+          "same_answer_as_urdu_pct": 100.0,
+          "same_decision_as_urdu_pct": 100.0
+        },
+        "roman_direct": {
+          "token_f1": 54.67,
+          "ci": [
+            48.99,
+            60.24
+          ],
+          "exact_match": 53.33,
+          "answerable_f1": 28.01,
+          "no_answer_accuracy": 81.33,
+          "same_answer_as_urdu_pct": 79.0,
+          "same_decision_as_urdu_pct": 81.67
+        },
+        "roman_pipeline": {
+          "token_f1": 62.54,
+          "ci": [
+            57.11,
+            67.82
+          ],
+          "exact_match": 59.67,
+          "answerable_f1": 36.41,
+          "no_answer_accuracy": 88.67,
+          "same_answer_as_urdu_pct": 92.33,
+          "same_decision_as_urdu_pct": 93.0
+        },
+        "noisy1_direct": {
+          "token_f1": 54.37,
+          "ci": [
+            48.75,
+            59.87
+          ],
+          "exact_match": 52.67,
+          "answerable_f1": 25.4,
+          "no_answer_accuracy": 83.33,
+          "same_answer_as_urdu_pct": 79.67,
+          "same_decision_as_urdu_pct": 82.67
+        },
+        "noisy1_pipeline": {
+          "token_f1": 62.56,
+          "ci": [
+            57.22,
+            67.92
+          ],
+          "exact_match": 60.0,
+          "answerable_f1": 35.79,
+          "no_answer_accuracy": 89.33,
+          "same_answer_as_urdu_pct": 92.67,
+          "same_decision_as_urdu_pct": 93.33
+        },
+        "noisy2_direct": {
+          "token_f1": 53.98,
+          "ci": [
+            48.34,
+            59.52
+          ],
+          "exact_match": 52.67,
+          "answerable_f1": 23.95,
+          "no_answer_accuracy": 84.0,
+          "same_answer_as_urdu_pct": 78.67,
+          "same_decision_as_urdu_pct": 80.67
+        },
+        "noisy2_pipeline": {
+          "token_f1": 59.0,
+          "ci": [
+            53.39,
+            64.43
+          ],
+          "exact_match": 57.67,
+          "answerable_f1": 29.33,
+          "no_answer_accuracy": 88.67,
+          "same_answer_as_urdu_pct": 86.33,
+          "same_decision_as_urdu_pct": 87.0
+        },
+        "noisy3_direct": {
+          "token_f1": 52.48,
+          "ci": [
+            46.77,
+            58.02
+          ],
+          "exact_match": 51.33,
+          "answerable_f1": 22.96,
+          "no_answer_accuracy": 82.0,
+          "same_answer_as_urdu_pct": 76.33,
+          "same_decision_as_urdu_pct": 78.33
+        },
+        "noisy3_pipeline": {
+          "token_f1": 57.14,
+          "ci": [
+            51.55,
+            62.63
+          ],
+          "exact_match": 55.33,
+          "answerable_f1": 25.61,
+          "no_answer_accuracy": 88.67,
+          "same_answer_as_urdu_pct": 83.0,
+          "same_decision_as_urdu_pct": 83.67
+        }
+      },
+      "cer_buckets": {
+        "roman_pipeline": {
+          "[0,5)": {
+            "n": 196,
+            "token_f1": 65.89
+          },
+          "[5,15)": {
+            "n": 66,
+            "token_f1": 53.74
+          },
+          "[15,30)": {
+            "n": 30,
+            "token_f1": 60.0
+          },
+          "[30,inf)": {
+            "n": 8,
+            "token_f1": 62.5
+          }
+        },
+        "noisy1_pipeline": {
+          "[0,5)": {
+            "n": 139,
+            "token_f1": 63.42
+          },
+          "[5,15)": {
+            "n": 105,
+            "token_f1": 62.4
+          },
+          "[15,30)": {
+            "n": 41,
+            "token_f1": 60.98
+          },
+          "[30,inf)": {
+            "n": 15,
+            "token_f1": 60.0
+          }
+        },
+        "noisy2_pipeline": {
+          "[0,5)": {
+            "n": 107,
+            "token_f1": 67.47
+          },
+          "[5,15)": {
+            "n": 122,
+            "token_f1": 53.93
+          },
+          "[15,30)": {
+            "n": 58,
+            "token_f1": 48.28
+          },
+          "[30,inf)": {
+            "n": 13,
+            "token_f1": 84.62
+          }
+        },
+        "noisy3_pipeline": {
+          "[0,5)": {
+            "n": 72,
+            "token_f1": 59.81
+          },
+          "[5,15)": {
+            "n": 116,
+            "token_f1": 58.67
+          },
+          "[15,30)": {
+            "n": 87,
+            "token_f1": 55.52
+          },
+          "[30,inf)": {
+            "n": 25,
+            "token_f1": 48.0
+          }
+        }
+      },
+      "phase4_bf16_same_items_f1": 65.23
+    }
+  },
+  "tests": {
+    "llama8b_qlora": [
+      {
+        "a": "roman_direct",
+        "b": "urdu",
+        "difference": -9.33,
+        "p": 9.999000099990002e-05,
+        "p_holm": 0.00039996000399960006
+      },
+      {
+        "a": "roman_pipeline",
+        "b": "urdu",
+        "difference": -1.47,
+        "p": 0.276972302769723,
+        "p_holm": 0.276972302769723
+      },
+      {
+        "a": "roman_pipeline",
+        "b": "roman_direct",
+        "difference": 7.87,
+        "p": 0.00039996000399960006,
+        "p_holm": 0.0011998800119988001
+      },
+      {
+        "a": "noisy3_pipeline",
+        "b": "roman_pipeline",
+        "difference": -5.4,
+        "p": 0.0057994200579942,
+        "p_holm": 0.0115988401159884
+      }
+    ]
+  }
+}

@@ -5,8 +5,9 @@ CPU only, a few seconds. Reads ONLY files that earlier phases wrote (never chang
   results_v2/phase3_scores/{scores,comparisons}.json
   results_v2/phase4_scores/{scores,comparisons}.json
   results_v2/phase5_scores/scores.json
+  results_v2/phase6_scores/scores.json (optional; Roman Urdu section is added when it exists)
   results_v2/phase3_generations/*/run_info.json, phase4_generations/*/run_info.json,
-  results_v2/phase4_training/train_info.json, phase5_confidence/*/run_info.json
+  results_v2/phase4_training/train_info.json, phase5_confidence/*/run_info.json, phase6_generations/*/run_info.json
 and writes results_v2/final_report/:
   RESULTS.md            main test table, frozen continuity table, every pre-registered test, efficiency
   main_results_test.csv the main table as CSV (for the paper / spreadsheets)
@@ -109,6 +110,13 @@ def all_tests(phase3_cmp: list, phase4_cmp: list, phase5: dict) -> list:
     for t in phase5["tests"]:
         out.append({"family": "Phase 5 (3 tests)", "task": "qa", "a": t["a"], "b": t["b"], "metric": "token_f1",
                     "difference": t["difference"], "ci95": None, "p": t["p"], "p_holm": t["p_holm"]})
+    p6_path = R / "phase6_scores" / "scores.json"
+    if p6_path.is_file() and not load(p6_path).get("smoke"):
+        for model, tests in load(p6_path)["tests"].items():
+            for t in tests:
+                out.append({"family": f"Phase 6 ({len(tests)} tests, {model}, Q4)", "task": "qa", "a": t["a"],
+                            "b": t["b"], "metric": "token_f1", "difference": t["difference"], "ci95": None,
+                            "p": t["p"], "p_holm": t["p_holm"]})
     return out
 
 
@@ -153,7 +161,48 @@ def efficiency_rows() -> list:
             "output_tokens_per_second": None, "peak_vram_gb": None,
             "notes": f"top-{info['top_k_first_tokens']} first tokens + teacher-forced abstention",
         })
+    for info_path in sorted((R / "phase6_generations").glob("*/run_info.json")):
+        info = load(info_path)
+        n, seconds = info.get("generated_last_session"), info.get("seconds_last_session")
+        rows.append({
+            "stage": f"Phase 6 generation, 300 QA x 9 conditions: {info_path.parent.name}",
+            "hardware": info["environment"]["gpu"].get("gpu_name"), "engine": info.get("engine"),
+            "items": n, "minutes": round(seconds / 60, 1) if seconds else None,
+            "seconds_per_item": round(seconds / n, 3) if n and seconds else None,
+            "output_tokens_per_second": None, "peak_vram_gb": None,
+            "notes": f"GGUF {info['engine_config']['gguf']['file']} + GGUF LoRA, "
+                     f"{info['engine_config'].get('n_gpu_layers')} GPU layers; timing = last session only",
+        })
     return rows
+
+
+def phase6_section() -> list:
+    """Roman Urdu (Phase 6) tables, copied from results_v2/phase6_scores/scores.json; [] if not scored yet."""
+    path = R / "phase6_scores" / "scores.json"
+    if not path.is_file():
+        return []
+    p6 = load(path)
+    if p6.get("smoke"):
+        raise SystemExit("phase6_scores is a SMOKE run. Score the full run first: python scripts/score_phase6.py")
+    md = ["", "## Roman Urdu input (Phase 6, laptop Q4 GGUF + GGUF LoRA)", "",
+          f"{p6['n_items']} QA test items (150 answerable / 150 unanswerable); Urdu-script contexts. Roman questions are "
+          "SYNTHETIC (M2M100 Urdu→Roman + rule-based spelling noise). Strict token F1, 95 % bootstrap CIs. "
+          "Engine differs from Phases 4–5 (Q4 llama.cpp vs bf16 vLLM); compare conditions within this table.", "",
+          "| Model | Condition | QA F1 [CI] | answerable F1 | no-answer acc | same answer/abstain decision as Urdu % |",
+          "|---|---|---|---:|---:|---:|"]
+    for model, res in p6["models"].items():
+        for cond, d in res["conditions"].items():
+            md.append(f"| {model} | {cond} | {with_ci(d['token_f1'], d['ci'])} | {num(d['answerable_f1'])} | "
+                      f"{num(d['no_answer_accuracy'])} | {num(d['same_decision_as_urdu_pct'])} |")
+        if res.get("phase4_bf16_same_items_f1") is not None:
+            md.append(f"\nEngine effect ({model}, same 300 items): Phase 4 bf16 F1 {res['phase4_bf16_same_items_f1']:.2f} "
+                      f"vs Q4 Urdu condition {res['conditions']['urdu']['token_f1']:.2f}.")
+    md += ["", "| Transliteration set | n | CER % | WER % | exact % |", "|---|---:|---:|---:|---:|"]
+    for name, a in p6["transliteration"].items():
+        md.append(f"| {name} | {a['n']} | {num(a['cer_pct'])} | {num(a['wer_pct'])} | {num(a['exact_match_pct'])} |")
+    md += ["", "Round trip uses the same transliteration model family in both directions (optimistic). Dakshina = "
+           "human romanizations, but the transliterators were trained on Dakshina: an upper bound."]
+    return md
 
 
 def main() -> int:
@@ -206,6 +255,7 @@ def main() -> int:
         ci = f" [{t['ci95'][0]:+.2f}, {t['ci95'][1]:+.2f}]" if t["ci95"] else ""
         md.append(f"| {t['family']} | {t['task']} | {t['a']} | {t['b']} | {t['difference']:+.2f}{ci} | "
                   f"{t['p']:.4f} | {t['p_holm']:.4f} |")
+    md += phase6_section()
     md += ["", "## Efficiency", "",
            "| Stage | Hardware | Engine | Items | Minutes | s / item | output tok/s | Peak VRAM (GB) | Notes |",
            "|---|---|---|---:|---:|---:|---:|---:|---|"]

@@ -158,12 +158,25 @@ the 1{,}000 test questions with vLLM takes about 1.3 minutes.
 \textbf{Human evaluation.} \todo{After task 7.4: inter-rater agreement and results for the QA gold audit (200 items),
 summaries (60 $\times$ 3 systems) and instructions (60 pairs). Do not fill in before the ratings exist.}
 
-\textbf{Roman Urdu (Phase 6).} \todo{Only if Phase 6 is run; otherwise list it under future work.}
+\textbf{Roman Urdu (Phase 6).} We test the fine-tuned model on 300 QA test items (150 answerable) whose questions
+are converted to Roman Urdu with an M2M100 transliterator, optionally with rule-based spelling noise at three levels
+(on average 1.6, 2.8 and 4.9 words changed), while contexts stay in Urdu script. Each Roman question is given to the
+model either directly or after transliterating it back to Urdu script (pipeline). This run uses the 4-bit GGUF model with
+the adapter on a 4\,GB laptop GPU; on the same items its Urdu-script F1 (64.01) is close to the bf16 result (65.23).
+Roman questions given directly lower F1 by 9.33 points (64.01 $\to$ 54.67, $p_\text{Holm}=0.0004$), mostly through
+answerable questions (40.01 $\to$ 28.01) that the model then declines to answer. The pipeline recovers most of this: it
+beats direct input by 7.87 points ($p_\text{Holm}=0.0012$) and its difference from Urdu input ($-1.47$) is not
+significant ($p_\text{Holm}=0.28$; this does not show equivalence). Heavy spelling noise still costs the pipeline 5.40
+points ($p_\text{Holm}=0.012$). The back-transliteration CER is 5.3\% for clean and 13.5\% for heavily noised
+questions; on 500 human-romanized Dakshina sentences it is 9.3\%, between our noise levels 1 and 2 (pipeline F1 62.56
+and 59.00). Two caveats: the Roman questions are synthetic, and the clean round trip uses the same model family in both
+directions, so the clean pipeline result is optimistic; the transliterators were also trained on Dakshina, so 9.3\% is
+a lower bound on real-world CER. Typical failures are English names lost in romanization (e.g.\ ``Wianki'' $\to$ ``se'').
 
 \section{Limitations}
 Baselines (4-bit GGUF) and fine-tuned systems (bf16) differ in precision and engine; the bf16 control isolates the
 fine-tuning effect. Hyperparameters were not tuned. Automatic metrics reward reference length and wording. The QA
-data is machine-translated from English. The abstention margin is not length-normalised.
+data is machine-translated from English. The abstention margin is not length-normalised. Phase 6 uses synthetic Roman Urdu questions and a 4-bit engine; no human-written Roman questions were collected.
 
 \section{Conclusion}
 \todo{3--4 sentences: summary of findings and future work (unanswerable-ratio ablation, Roman Urdu input, human evaluation).}

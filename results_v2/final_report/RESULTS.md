@@ -66,6 +66,38 @@ QA is 50 % unanswerable, so always-abstain scores 50 F1: read F1 together with a
 | Phase 5 (3 tests) | qa | llama8b_qlora/threshold | llama8b_qlora/greedy | +2.26 | 0.0141 | 0.0141 |
 | Phase 5 (3 tests) | qa | llama8b_bf16/threshold | llama8b_bf16/greedy | +11.42 | 0.0001 | 0.0003 |
 | Phase 5 (3 tests) | qa | llama8b_qlora/threshold | llama8b_bf16/threshold | +7.48 | 0.0001 | 0.0003 |
+| Phase 6 (4 tests, llama8b_qlora, Q4) | qa | roman_direct | urdu | -9.33 | 0.0001 | 0.0004 |
+| Phase 6 (4 tests, llama8b_qlora, Q4) | qa | roman_pipeline | urdu | -1.47 | 0.2770 | 0.2770 |
+| Phase 6 (4 tests, llama8b_qlora, Q4) | qa | roman_pipeline | roman_direct | +7.87 | 0.0004 | 0.0012 |
+| Phase 6 (4 tests, llama8b_qlora, Q4) | qa | noisy3_pipeline | roman_pipeline | -5.40 | 0.0058 | 0.0116 |
+
+## Roman Urdu input (Phase 6, laptop Q4 GGUF + GGUF LoRA)
+
+300 QA test items (150 answerable / 150 unanswerable); Urdu-script contexts. Roman questions are SYNTHETIC (M2M100 Urdu→Roman + rule-based spelling noise). Strict token F1, 95 % bootstrap CIs. Engine differs from Phases 4–5 (Q4 llama.cpp vs bf16 vLLM); compare conditions within this table.
+
+| Model | Condition | QA F1 [CI] | answerable F1 | no-answer acc | same answer/abstain decision as Urdu % |
+|---|---|---|---:|---:|---:|
+| llama8b_qlora | urdu | 64.01 [58.7, 69.2] | 40.01 | 88.00 | 100.00 |
+| llama8b_qlora | roman_direct | 54.67 [49.0, 60.2] | 28.01 | 81.33 | 81.67 |
+| llama8b_qlora | roman_pipeline | 62.54 [57.1, 67.8] | 36.41 | 88.67 | 93.00 |
+| llama8b_qlora | noisy1_direct | 54.37 [48.8, 59.9] | 25.40 | 83.33 | 82.67 |
+| llama8b_qlora | noisy1_pipeline | 62.56 [57.2, 67.9] | 35.79 | 89.33 | 93.33 |
+| llama8b_qlora | noisy2_direct | 53.98 [48.3, 59.5] | 23.95 | 84.00 | 80.67 |
+| llama8b_qlora | noisy2_pipeline | 59.00 [53.4, 64.4] | 29.33 | 88.67 | 87.00 |
+| llama8b_qlora | noisy3_direct | 52.48 [46.8, 58.0] | 22.96 | 82.00 | 78.33 |
+| llama8b_qlora | noisy3_pipeline | 57.14 [51.5, 62.6] | 25.61 | 88.67 | 83.67 |
+
+Engine effect (llama8b_qlora, same 300 items): Phase 4 bf16 F1 65.23 vs Q4 Urdu condition 64.01.
+
+| Transliteration set | n | CER % | WER % | exact % |
+|---|---:|---:|---:|---:|
+| round_trip_clean | 300 | 5.32 | 7.00 | 46.33 |
+| round_trip_noisy1 | 300 | 8.66 | 13.97 | 21.67 |
+| round_trip_noisy2 | 300 | 10.10 | 17.53 | 16.33 |
+| round_trip_noisy3 | 300 | 13.46 | 26.02 | 4.00 |
+| dakshina_roman_to_urdu | 500 | 9.25 | 20.79 | 15.00 |
+
+Round trip uses the same transliteration model family in both directions (optimistic). Dakshina = human romanizations, but the transliterators were trained on Dakshina: an upper bound.
 
 ## Efficiency
 
@@ -79,3 +111,4 @@ QA is 50 % unanswerable, so always-abstain scores 50 F1: read F1 together with a
 | Phase 4 generation, QA test: llama8b_qlora | NVIDIA RTX PRO 4500 Blackwell | vllm | 1000 | 1.3 | 0.08 | 258.3 | – | weights bfloat16 |
 | Phase 5 confidence scores, QA test: llama8b_bf16 | NVIDIA RTX PRO 4500 Blackwell | vllm | 1000 | 4.7 | 0.28 | – | – | top-5 first tokens + teacher-forced abstention |
 | Phase 5 confidence scores, QA test: llama8b_qlora | NVIDIA RTX PRO 4500 Blackwell | vllm | 1000 | 4.9 | 0.29 | – | – | top-5 first tokens + teacher-forced abstention |
+| Phase 6 generation, 300 QA x 9 conditions: llama8b_qlora | NVIDIA GeForce RTX 3050 Laptop GPU | llamacpp | 2700 | 171.7 | 3.82 | – | – | GGUF Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf + GGUF LoRA, 18 GPU layers; timing = last session only |
