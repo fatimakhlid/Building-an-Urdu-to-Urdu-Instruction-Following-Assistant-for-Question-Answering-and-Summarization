@@ -1,0 +1,82 @@
+{
+  "config_version": "phase6_v1",
+  "source_config_version": "phase4_v1",
+  "model": "llama8b_qlora",
+  "resolved_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "engine": "llamacpp",
+  "engine_config": {
+    "gguf": {
+      "repo_id": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF",
+      "revision": "bf5b95e96dac0462e2a09145ec66cae9a3f12067",
+      "file": "Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf"
+    },
+    "lora_gguf": "results_v2/phase6_lora_gguf/llama8b_qlora_adapter_f16.gguf",
+    "n_gpu_layers": 18,
+    "n_ctx": 2560,
+    "n_batch": 512,
+    "n_threads": null,
+    "flash_attn": true,
+    "write_every": 27
+  },
+  "lora": {
+    "gguf_adapter": "results_v2/phase6_lora_gguf/llama8b_qlora_adapter_f16.gguf",
+    "sha256": "2a285dc592ea865c443a50df729279be78890edd8519a526c71135d22001d0fa",
+    "peft_adapter_sha256_source": "b0e582d18f4302bfeaf8b04500f6805328bc4a4f8b13ddefa9707728da05bca6"
+  },
+  "prompt_style": "chat",
+  "stop_token_ids": [
+    128001,
+    128008,
+    128009
+  ],
+  "dtype": "bfloat16",
+  "environment": {
+    "python": "3.11.13",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "in_colab": false,
+    "gpu": {
+      "torch_installed": true,
+      "torch_version": "2.9.1+cu128",
+      "cuda_available": true,
+      "cuda_version": "12.8",
+      "device_count": 1,
+      "device_index": 0,
+      "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "compute_capability": "8.6",
+      "total_vram_gb": 3.68,
+      "free_vram_gb": 3.59,
+      "bf16_supported": true
+    },
+    "packages": {
+      "torch": "2.9.1",
+      "transformers": "5.22.1",
+      "accelerate": "1.16.0",
+      "peft": "not installed",
+      "trl": "not installed",
+      "bitsandbytes": "0.50.2",
+      "unsloth": "not installed",
+      "vllm": "not installed",
+      "llama-cpp-python": "0.3.19",
+      "sacrebleu": "2.6.0",
+      "datasets": "4.8.5",
+      "huggingface-hub": "1.33.0",
+      "rouge-score": "0.1.2",
+      "numpy": "2.2.6",
+      "pytest": "9.2.0"
+    }
+  },
+  "phase6_manifest_sha256": "d6766bb72c34eff38a4f221f2099ffa73aaa518d0a375915e0eea296f6388e94",
+  "conditions": [
+    "urdu",
+    "roman_direct",
+    "roman_pipeline",
+    "noisy1_direct",
+    "noisy1_pipeline",
+    "noisy2_direct",
+    "noisy2_pipeline",
+    "noisy3_direct",
+    "noisy3_pipeline"
+  ],
+  "seconds_last_session": 10303.3,
+  "generated_last_session": 2700
+}

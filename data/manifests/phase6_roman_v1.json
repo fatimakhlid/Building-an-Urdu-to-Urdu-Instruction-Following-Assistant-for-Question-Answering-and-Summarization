@@ -1,0 +1,49 @@
+{
+  "version": "phase6_v1",
+  "seed": 20261213,
+  "source_data_manifest_version": "data_v2",
+  "transliteration": {
+    "tokenizer": {
+      "repo_id": "Mavkif/m2m100_rup_tokenizer_both",
+      "revision": "60692f83ff18639a2e8973940d93ba35a488c8ee"
+    },
+    "urdu_to_roman": {
+      "repo_id": "Mavkif/m2m100_rup_ur_to_rur",
+      "revision": "125c01925ce681db33d3657ba56b8b2bbdbc2c4c"
+    },
+    "roman_to_urdu": {
+      "repo_id": "Mavkif/m2m100_rup_rur_to_ur",
+      "revision": "e723a8df73c09e6f06dc518bbba3ee9c13b0cc93"
+    },
+    "max_tokens": 256,
+    "batch_size": 16
+  },
+  "noise": {
+    "1": 0.15,
+    "2": 0.3,
+    "3": 0.5
+  },
+  "dakshina": {
+    "url": "https://storage.googleapis.com/gresearch/dakshina/dakshina_dataset_v1.0.tar",
+    "native_member": "dakshina_dataset_v1.0/ur/romanized/ur.romanized.rejoined.test.native.txt",
+    "roman_member": "dakshina_dataset_v1.0/ur/romanized/ur.romanized.rejoined.test.roman.txt",
+    "sample": 500
+  },
+  "files": {
+    "qa_roman": {
+      "path": "data/processed/phase6_roman_v1/qa_roman_300.jsonl",
+      "sha256": "3754b0974ac401e344d25b9e44dfc2539290618fd03cf0482b37b9e8a3523067",
+      "rows": 300
+    },
+    "dakshina": {
+      "path": "data/processed/phase6_roman_v1/dakshina_test_sample.jsonl",
+      "sha256": "893178de94fa1d3d85c24cb8ef10bb1af6183207f48980608b55aa1bc1c2cb30",
+      "rows": 500
+    }
+  },
+  "flags": {
+    "roman_hit_limit": 0,
+    "roman_not_latin": 0,
+    "dakshina_hit_limit": 3
+  }
+}

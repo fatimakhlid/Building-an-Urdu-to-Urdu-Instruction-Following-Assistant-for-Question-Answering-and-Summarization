@@ -28,3 +28,8 @@ env
 
 # Human-evaluation answer key: hidden from raters until scoring (rebuilt exactly by scripts/make_human_eval_sheets.py, fixed seed)
 results_v2/human_eval/KEY_do_not_share/
+
+# Phase 6 GGUF copy of the adapter (large; rebuilt from the Phase 4 adapter)
+results_v2/phase6_lora_gguf/
+results_v2/phase6_generations_smoke/
+results_v2/phase6_scores_smoke/

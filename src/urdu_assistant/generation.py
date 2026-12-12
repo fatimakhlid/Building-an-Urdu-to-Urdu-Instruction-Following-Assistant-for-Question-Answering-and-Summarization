@@ -219,6 +219,7 @@ class LlamaCppEngine:
                     seed=seed,
                     logits_all=False,
                     verbose=bool(cfg.get("verbose", False)),
+                    **({"lora_path": cfg["lora_path"]} if cfg.get("lora_path") else {}),  # Phase 6: GGUF adapter
                 )
                 break
             except (ValueError, RuntimeError) as error:  # usually: CUDA buffer allocation failed
@@ -364,7 +365,7 @@ class HFEngine:
 def make_engine(name: str, weights_path: str, dtype: str, engine_cfg: Dict, seed: int,
                 lora_path: Optional[str] = None, max_lora_rank: int = 16):
     """``weights_path``: HF snapshot folder (hf, vllm) or a .gguf file (llamacpp).
-    ``lora_path``: optional PEFT adapter folder (vllm, hf only)."""
+    ``lora_path``: optional PEFT adapter folder (vllm, hf) or a GGUF LoRA file (llamacpp, Phase 6)."""
     started = time.time()
     if name == "vllm":
         engine = VLLMEngine(
@@ -374,10 +375,10 @@ def make_engine(name: str, weights_path: str, dtype: str, engine_cfg: Dict, seed
     elif name == "hf":
         engine = HFEngine(weights_path, dtype, int(engine_cfg.get("batch_size", 4)), engine_cfg.get("quantization"),
                           lora_path)
-    elif lora_path:
-        raise ValueError("LoRA adapters are only supported by the vllm and hf engines.")
     elif name == "llamacpp":
-        engine = LlamaCppEngine(weights_path, engine_cfg, seed)
+        if lora_path and not str(lora_path).endswith(".gguf"):
+            raise ValueError("llama.cpp needs the LoRA adapter converted to GGUF (see COLAB_EXECUTION_GUIDE.md, Phase 6).")
+        engine = LlamaCppEngine(weights_path, {**engine_cfg, **({"lora_path": str(lora_path)} if lora_path else {})}, seed)
     else:
         raise ValueError(f"Unknown engine {name!r}")
     print(f"[{name}] model loaded in {time.time() - started:.0f}s", flush=True)
