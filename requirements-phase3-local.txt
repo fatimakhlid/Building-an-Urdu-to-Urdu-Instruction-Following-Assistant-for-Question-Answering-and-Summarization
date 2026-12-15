@@ -1,3 +1,6 @@
-
+# Phase 3 / Phase 6 / laptop demo (llama.cpp engine, NVIDIA GPU). Install AFTER requirements-phase1/2/3.txt.
+# The CUDA build of llama-cpp-python is a prebuilt wheel (do NOT use plain `pip install llama-cpp-python`,
+# which compiles a CPU-only build):
+#   pip install llama-cpp-python==0.3.19 --only-binary=llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cu124
 bitsandbytes>=0.45
 accelerate>=1.0

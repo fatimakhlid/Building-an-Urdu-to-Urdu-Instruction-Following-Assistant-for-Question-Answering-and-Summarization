@@ -1,0 +1,104 @@
+{
+ "about": "Demo examples copied from the public TEST splits (never used for training or selection). saved_outputs are copied from committed result files; the live demo may differ (engine, precision, threshold).",
+ "examples": [
+  {
+   "name": "1. Urdu question, answerable",
+   "task": "qa",
+   "source_id": "57106644b654c5140001f8e7",
+   "context": "فرانس میں پروٹسٹنٹ تحریک اور ریفارمڈ چرچ کی ترقی کے لئے مقامی زبانوں میں بائبل کی دستیابی اہم تھی۔ پروٹسٹنٹ ریفارمیشن کے آخر میں پہنچنے تک ملک میں پوپ کے ساتھ جدوجہد کی ایک لمبی تاریخ تھی۔ 1294 کے آس پاس ، رومن کیتھولک پادری ، گیارڈ ڈی مولن کے ذریعہ صحیفوں کا ایک فرانسیسی ورژن تیار کیا گیا تھا۔ جین ڈی ریلی کے ذریعہ ، 1487 میں پیرس میں اس کے مخطوطے پر مبنی دو جلدوں کا تصویری فولیو پیراگراف ورژن پرنٹ کیا گیا تھا۔",
+   "question": "صحیفوں کا یہ ترجمہ کس نے کیا؟",
+   "reference": [
+    "گیارڈ ڈی مولن"
+   ],
+   "saved_outputs": {
+    "phase6_laptop_q4_greedy(urdu)": "گیارڈ ڈی مولن",
+    "phase5_bf16_threshold(urdu question)": "گیارڈ ڈی مولن"
+   },
+   "note": "Short extractive answer copied from the passage."
+  },
+  {
+   "name": "2. Unanswerable question",
+   "task": "qa",
+   "source_id": "5ad3d689604f3c001a3ff30d",
+   "context": "پانی کو ابلنے اور بھاپ کی فراہمی کے لئے درکار گرمی مختلف ذرائع سے حاصل کی جاسکتی ہے ، عام طور پر ایک بند جگہ میں ہوا کی مناسب فراہمی کے ساتھ دھلنے والے مواد کو جلانے سے (جس کو مختلف طور پر دہن چیمبر ، فائر باکس کہا جاتا ہے۔) کچھ معاملات میں گرمی کا ذریعہ جوہری ری ایکٹر ، جیو تھرمل توانائی ، شمسی توانائی یا اندرونی دہن انجن یا صنعتی عمل سے ضائع ہونے والی گرمی ہے۔ ماڈل یا کھلونا بھاپ انجنوں کی صورت میں ، گرمی کا ذریعہ بجلی کا حرارتی عنصر ہوسکتا ہے۔",
+   "question": "صنعتی عمل میں پانی کے ابلنے کے لئے گرمی کا عام ذریعہ کیا ہے؟",
+   "reference": [
+    "(labelled unanswerable)"
+   ],
+   "saved_outputs": {
+    "phase6_laptop_q4_greedy(urdu)": "متن میں اس سوال کا جواب موجود نہیں ہے۔",
+    "phase5_bf16_threshold(urdu question)": "متن میں اس سوال کا جواب موجود نہیں ہے۔"
+   },
+   "note": "The passage does not answer it; the expected output is the no-answer sentence."
+  },
+  {
+   "name": "3. Roman Urdu question",
+   "task": "qa",
+   "source_id": "56de3d594396321400ee26cb",
+   "context": "انگلینڈ کی نارمن فتح سے پہلے ہی ، نارمن ویلز کے ساتھ رابطے میں آچکے تھے۔ ایڈورڈ دی کنفیسر نے مذکورہ بالا رالف کو ہیرفورڈ کے ارل کے طور پر قائم کیا تھا اور اسے مارچز کا دفاع کرنے اور ویلش کے ساتھ جنگ کرنے کا الزام لگایا تھا۔ ان اصل منصوبوں میں ، نارمن ویلز میں کوئی پیشرفت کرنے میں ناکام رہے۔",
+   "question": "ralf kis ke sath jung mein honay ka incharge tha?",
+   "reference": [
+    "ویلش"
+   ],
+   "saved_outputs": {
+    "phase6_laptop_q4_greedy(roman_pipeline)": "ویلش",
+    "phase5_bf16_threshold(urdu question)": "ویلش"
+   },
+   "note": "Synthetic Roman question from Phase 6. Given directly, the model refused (saved: roman_direct); after transliteration to Urdu it answers."
+  },
+  {
+   "name": "4. Summarization",
+   "task": "summarization",
+   "source_id": "xlsum_urdu-test-2770",
+   "text": "اتحادی فوج کی جانب سے جاری ہونے والے ایک بیان میں کہا گیا ہے کہ یہ واقعہ جنوبی صوبے ہلمند کے نوزاد ڈسٹرکٹ میں اس وقت پیش آیا جب اتحادی فوج کی ایک گشتی گاڑی سڑک پر نصب بارودی سرنگ سے ٹکرا گئی۔\n\n\n\nاس واقعے میں تین دیگر فوجی زخمی بھی ہوئے ہیں اور ہلاک اور زخمی ہونے والے فوجیوں کی قومیت تاحال ظاہر نہیں کی گئی ہے۔ افغانستان میں اس برس تیس سے زیادہ غیر ملکی فوجی مارے جا چکے ہیں جن میں سے زیادہ تر امریکی تھے۔\n\nدریں اثناء اتحادی اور افغان افواج نے ارزگان صوبے میں ایک کارروائی میں بارہ مشتبہ طالبان کو ہلاک کر دیا ہے۔ اتحادی افواج کے مطابق اس جھڑپ میں دو افغان فوجی زخمی بھی ہوئے ہیں۔ یہ واقعہ اس وقت پیش آیا جب اتحادی اور افغان فوج نے طالبان کے ایک ٹھکانے پر حملہ کیا جس کے نتیجے میں جھڑپ شروع ہوئی۔ \n\n",
+   "reference": [
+    "امریکی فوجی حکام کا کہنا ہے کہ افغانستان میں اتحادی فوج کا ایک رکن بارودی سرنگ کے دھماکے میں ہلاک ہوگیا ہے۔"
+   ],
+   "saved_outputs": {
+    "phase4_bf16_greedy": "افغانستان میں اتحادی فوج کے ایک فوجی کو بارودی سرنگ سے ٹکرانے کے نتیجے میں ہلاک کر دیا گیا ہے۔"
+   },
+   "note": "One-sentence news summary (XL-Sum test article)."
+  },
+  {
+   "name": "5. Instruction",
+   "task": "instruction",
+   "source_id": "urdu_instruct-test-60",
+   "instruction": "جوانی اور بڑھاپے کی خوبصورتی پر غور و فکر کریں۔",
+   "reference": [
+    "جوانی خوابوں اور ولولے کی عمر ہوتی ہے جہاں زندگی کے نئے رنگ دیکھنے کو ملتے ہیں۔ جبکہ بڑھاپا پختگی اور تجربے کی خوبصورتی سے مالا مال ہوتا ہے۔ دونوں عمر کی اپنی اپنی خوبصورتی اور اہمیت ہے۔"
+   ],
+   "saved_outputs": {
+    "phase4_bf16_greedy": "جوانی اور بڑھاپے دونوں اپنی اپنی خوبصورتی رکھتے ہیں۔ جوانی میں لچک اور توانائی ہوتی ہے، جبکہ بڑھاپے میں تجربہ اور مہارت ہوتی ہے۔ دونوں کی اپنی اپنی اہمیت ہے۔"
+   },
+   "note": "Open-ended generation instruction."
+  },
+  {
+   "name": "6. Failure: English name lost in Roman Urdu",
+   "task": "qa",
+   "source_id": "57339dd94776f41900660ece",
+   "context": "ہر سال کئی یادگاری تقریبات منعقد ہوتی ہیں۔ مڈ سمر نائٹ پر وِسلا کے کنارے ہزاروں لوگوں کا اجتماع وِنکی (پولش زبان میں گلدستوں کے لئے) نامی ایک تہوار کے لئے ایک روایت اور وارسا میں ثقافتی واقعات کے پروگرام میں ایک سالانہ تقریب بن گیا ہے۔ اس تہوار کی جڑیں ایک پرامن بت پرست رسم میں پائی جاتی ہیں جہاں لڑکیاں اپنی جڑی بوٹیوں کے گلدستے پانی پر تیراتی ہیں تاکہ یہ پیش گوئی کی جاسکے کہ وہ کب شادی کریں گی ، اور کس سے۔ 19 ویں صدی تک یہ روایت ایک تہوار کا واقعہ بن گئی تھی ، اور یہ آج بھی جاری ہے۔ سٹی کونسل کنسرٹ اور دیگر واقعات کا اہتمام کرتی ہے۔ ہر مڈ سمر کی شام ، سرکاری طور پر گلدستوں کے تیرنے ، آگ پر کودنے ، فرن پھول کی تلاش میں ، دریا کے کنارے موسیقی کی پرفارمنس ، عہدیداروں کی تقریریں ، میلے اور آتش بازی ہوتی ہیں۔",
+   "question": "se fistyol kab munaqqid kya jata hai ?",
+   "reference": [
+    "مڈ سمر نائٹ"
+   ],
+   "saved_outputs": {
+    "phase6_laptop_q4_greedy(roman_pipeline)": "متن میں اس سوال کا جواب موجود نہیں ہے۔",
+    "phase5_bf16_threshold(urdu question)": "ہر مڈ سمر کی شام"
+   },
+   "note": "GENUINE FAILURE. Urdu->Roman conversion dropped the name 'Wianki' (became 'se'); back-transliteration gives 'اکاؤنٹس فیسٹیول'. The model then refuses, although the Urdu question is answered correctly."
+  },
+  {
+   "name": "(spare) Failure: trick arithmetic copied from a flawed reference",
+   "task": "instruction",
+   "source_id": "urdu_instruct-test-330",
+   "instruction": "صیاد نے 3 پرندے پکڑے اور بعد میں 4 چھوڑ دیے۔ اب کتنے پرندے رہ گئے؟",
+   "reference": [
+    "پکڑے گئے پرندے:\n3\nچھوڑے گئے پرندے:\n4\nمجموعی نتیجہ منفی میں ہو گا:\n3 - 4 = -1\n-1 پرندے"
+   ],
+   "saved_outputs": {
+    "phase4_bf16_greedy": "پہلے پرندے:\n3\nچھوڑے گئے پرندے:\n4\nکل پرندے:\n3 - 4 = -1\n-1 پرندے"
+   },
+   "note": "GENUINE FAILURE (spare): the model answers 3 - 4 = -1 birds. The test REFERENCE says the same, so this is a data-quality problem that automatic metrics reward."
+  }
+ ]
+}

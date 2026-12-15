@@ -1,0 +1,8 @@
+# Demo (demo/app.py). Install on top of the engine you use:
+#   laptop:  requirements-phase1/2/3.txt + requirements-phase3-local.txt (+ the llama-cpp-python CUDA wheel)
+#   pod:     pip install vllm, then requirements-phase4.txt
+gradio>=4.44,<6
+transformers>=4.45
+sentencepiece>=0.2      # M2M100 tokenizer of the Roman Urdu transliterator (Phase 6)
+torch>=2.1
+pyyaml>=6.0

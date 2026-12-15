@@ -1,0 +1,22 @@
+# Keep byte-exact files on every OS. Data files are checked against SHA-256 hashes in data/manifests/,
+# so Windows must NOT convert their line endings (core.autocrlf would break the hash check).
+*.jsonl   text eol=lf
+*.json    text eol=lf
+*.yaml    text eol=lf
+*.yml     text eol=lf
+*.py      text eol=lf
+*.md      text eol=lf
+*.tex     text eol=lf
+*.txt     text eol=lf
+*.ipynb   text eol=lf
+*.html    text eol=lf
+*.ini     text eol=lf
+# CSV files written by Python's csv module use CRLF row ends with LF inside fields: store them as-is.
+*.csv     -text
+*.pdf     binary
+*.png     binary
+*.jpg     binary
+*.safetensors binary
+*.gguf    binary
+*.bin     binary
+*.zip     binary
