@@ -1,4 +1,4 @@
-"""Phase 5 answer/abstain functions (written by the assistant, NOT executed by it). Pure CPU checks."""
+"""Phase 5 answer/abstain functions. Pure CPU checks."""
 
 import math
 

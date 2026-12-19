@@ -1,4 +1,4 @@
-"""Tests for urdu_assistant.metrics (written by the assistant, NOT executed by it).
+"""Tests for urdu_assistant.metrics.
 
 The lenient-abstention cases are real output patterns copied from
 results/{alif,llama}/qa_predictions.jsonl.

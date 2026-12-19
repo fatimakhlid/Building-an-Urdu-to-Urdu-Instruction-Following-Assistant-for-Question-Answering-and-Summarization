@@ -2,7 +2,7 @@
 
 LUMS NLP course project, Group 12. We fine-tune **Llama-3.1-8B-Instruct** with **QLoRA** on Urdu question answering (with unanswerable questions), news summarization and general instructions. A **confidence threshold**, chosen on dev data, then decides when the model should say *"متن میں اس سوال کا جواب موجود نہیں ہے۔"* ("the text does not contain the answer"). Roman Urdu questions are handled by transliterating them to Urdu script first.
 
-**Quick links:** [final result tables](results_v2/final_report/RESULTS.md) · [demo](#demo) · [GPU guide](GPU_EXECUTION_GUIDE.md) · [paper draft](report/final_paper.tex) · [human evaluation](results_v2/human_eval/subset_v1/SUBSET_INFO.md) · [error analysis](results_v2/error_analysis/README.md) · [project log](docs/PROJECT_LOG.md)
+**Quick links:** [final result tables](results_v2/final_report/RESULTS.md) · [demo](#demo) · [GPU guide](GPU_EXECUTION_GUIDE.md) · [final paper](report/final_paper.tex) · [human evaluation](results_v2/human_eval/subset_v1/SUBSET_INFO.md) · [error analysis](results_v2/error_analysis/README.md) · [project log](docs/PROJECT_LOG.md)
 
 All numbers below are copied from [`results_v2/final_report/RESULTS.md`](results_v2/final_report/RESULTS.md), which `scripts/final_report.py` generates from the committed score files.
 
@@ -67,8 +67,8 @@ Install: `pip install -r requirements-demo.txt` on top of the engine's requireme
 | `results_v2/` | Everything produced by this project: generations, scores, logs, the final report, human-evaluation sheets |
 | `tests/` | `pytest` unit tests (CPU only, no model downloads) |
 | `demo/` | Gradio demo and its examples |
-| `docs/` | Execution guide, project log and implementation plan (copies of the team's working files) |
-| `progress-review/` | Independent audit of the repository (14 Dec 2026) and its check script |
+| `docs/` | [Execution guide](docs/EXECUTION_GUIDE.md) and [project log](docs/PROJECT_LOG.md) |
+| `progress-review/` | [Supplementary analysis](progress-review/PROGRESS_AUDIT.md) and the script used to select the 30 review cases |
 | `notebooks/` | Notebooks used to run Phases 1–3; `*_full_mode.ipynb` are the original midterm baselines |
 
 ## Data
@@ -107,7 +107,7 @@ Create a `.env` file in the project root with your Hugging Face token (`HF_TOKEN
 
 ## Reproducing
 
-Run every command from the project root. GPU steps need one GPU with at least 24 GB of memory (we rented RTX A5000 and RTX PRO 4000/4500 Blackwell cards). CPU steps also run on a laptop.
+Run every command from the project root. Training and bf16 inference used rented GPUs with at least 24 GB of memory. The Q4 demo and Roman Urdu evaluation also run on a 4 GB laptop GPU.
 
 | Step | Command | Hardware | Output |
 |---|---|---|---|

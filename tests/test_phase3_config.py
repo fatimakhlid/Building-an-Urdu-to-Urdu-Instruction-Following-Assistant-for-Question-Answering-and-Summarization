@@ -1,4 +1,4 @@
-"""Consistency checks for configs/phase3_baselines.yaml (written by the assistant, NOT executed by it).
+"""Consistency checks for configs/phase3_baselines.yaml.
 
 Pure file checks: no model download, no GPU.
 """

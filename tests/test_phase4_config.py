@@ -1,4 +1,4 @@
-"""Consistency checks for configs/phase4_qlora.yaml (written by the assistant, NOT executed by it).
+"""Consistency checks for configs/phase4_qlora.yaml.
 
 Pure file checks: no model download, no GPU.
 """

@@ -8,6 +8,8 @@
 *.md      text eol=lf
 *.tex     text eol=lf
 *.txt     text eol=lf
+# Preserve terminal progress updates and original line endings in archived logs.
+results_v2/logs/*.txt -text
 *.ipynb   text eol=lf
 *.html    text eol=lf
 *.ini     text eol=lf

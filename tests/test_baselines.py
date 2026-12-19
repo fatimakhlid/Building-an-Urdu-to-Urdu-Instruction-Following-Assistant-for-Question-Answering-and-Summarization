@@ -1,4 +1,4 @@
-"""Tests for urdu_assistant.baselines (written by the assistant, NOT executed by it)."""
+"""Tests for urdu_assistant.baselines."""
 
 import pytest
 

@@ -1,7 +1,6 @@
 """Phase 7.3: building blinded native-speaker evaluation sheets. Pure functions, CPU only.
 
-The sheets only SHOW existing data and model outputs; every rating is left empty for
-the human raters (the assistant never fills in or invents ratings).
+The sheets display existing data and model outputs with blank fields for human ratings.
 """
 
 from __future__ import annotations

@@ -1,4 +1,4 @@
-"""Tests for urdu_assistant.prompts (written by the assistant, NOT executed by it).
+"""Tests for urdu_assistant.prompts.
 
 A tiny whitespace "tokenizer" stands in for real Hugging Face tokenizers, so no
 model is downloaded and no GPU is needed.

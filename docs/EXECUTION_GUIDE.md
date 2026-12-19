@@ -1,11 +1,10 @@
-> Copy of the team's execution guide (the working copy `COLAB_EXECUTION_GUIDE.md` is not tracked). For the final demo and GPU steps, use `GPU_EXECUTION_GUIDE.md` in the project root.
+# Experiment execution guide
 
-# COLAB_EXECUTION_GUIDE.md — run guide (local VS Code, local RTX 3050 GPU)
+For the final demo and adapter setup, see the [GPU guide](../GPU_EXECUTION_GUIDE.md). Earlier notebooks refer to this guide as `COLAB_EXECUTION_GUIDE.md`.
 
-This guide is updated after each phase. Run **only** the steps listed for the current phase, then send back the files named under "Return to the assistant". (The file name is historical: since Phase 2 everything runs locally in VS Code, including the GPU work on the laptop's RTX 3050 Laptop GPU, 4 GB. No rented GPU, no Colab.)
+## Setup
 
-General rules:
-- **Close open notebooks in VS Code before pulling or receiving new code.** VS Code keeps its own copy of an open notebook and saving it overwrites the updated file (this caused the repeated Cell 5 error in Phase 2).
+- Close open notebooks before pulling changes to avoid overwriting a newer copy.
 - Never edit files in `frozen/`, `results/`, `data/processed/`, the original `notebooks/*_full_mode.ipynb` or `prototype/`.
 - Tokens live only in `.env` (git-ignored): one line `HF_TOKEN=hf_...`. Never paste them into notebooks or commit them.
 - Notebooks find the project folder by themselves. If that fails, set `GROUP12_PROJECT_DIR` in `.env`.
@@ -36,13 +35,12 @@ General rules:
 4. `SUMMARY.md` shows, for the `v1_strict` rows: Llama overall F1 = 51.57, Qwen = 34.46, Alif = 13.59, always-abstain = 50.53, with confidence intervals around each.
 5. No file under `results/` or `frozen/` changed. The tests check this; you can also compare Drive's "last modified" dates.
 
-**Return to the assistant:**
+**Phase 1 outputs**
 - `results_v2/logs/phase1_pytest.txt` (complete)
 - `results_v2/logs/phase1_rescore.txt` (complete)
 - `results_v2/phase1_outputs.zip`, or at least `parity_report.json`, `SUMMARY.md` and `protocol_changes_qa.jsonl` from `results_v2/phase1_rescored_historical/`
-- Any error traceback, in full
 
-**If something fails:** do not edit the code yourself; send the full log. The most informative failures are:
+**Troubleshooting**
 - `test_v1_strict_reproduces_archived_metrics`: the assertion message lists each mismatching number.
 - `test_v1_splits_word_at_unhandled_combining_mark` or `test_default_rouge_tokenizer_is_unusable_for_urdu`: these check assumptions about Python and `rouge_score` behaviour, not our logic. A failure changes a documented claim, not the metrics.
 
@@ -66,7 +64,7 @@ General rules:
 | 7 | Check counts and isolation | 12 lines starting `OK`; `Non-zero isolation checks: none` |
 | 8 | Zip reports + manifest | `Created …/results_v2/phase2_outputs.zip` |
 
-**Stop after Cell 5 and look** at `results_v2/phase2_source_inspection/INSPECTION.md` if any source shows `ERROR`. Do not change `configs/data_v1.yaml` to work around it; send the report.
+If Cell 5 reports an error, inspect `results_v2/phase2_source_inspection/INSPECTION.md` before proceeding. Keep the original configuration unchanged.
 
 **Acceptance criteria:**
 1. Cell 4: 0 failed, 0 errors.
@@ -75,23 +73,18 @@ General rules:
 4. Cell 1 of the Phase 1 notebook (or `verify_frozen_files`) still reports both frozen files `ok: True`. The builder also checks this first.
 5. `results/` and `frozen/` unchanged.
 
-**Return to the assistant:**
-- Full output of Cells 4–7 (copy, or save the notebook with outputs)
-- `results_v2/phase2_outputs.zip` (inspection report, build/contamination reports, `DATA_REPORT.md`, review samples, manifest)
-- Optional but recommended: a team member fills `human_review` in a few `review_samples/*.jsonl` files (fluent Urdu? answer/label correct?). Never fill these automatically.
-
-Do **not** send the data files themselves; they are reproducible from the manifest and config.
+The archive `results_v2/phase2_outputs.zip` contains the inspection and build reports, review samples and manifest. The `human_review` fields are reserved for manual assessment.
 
 ---
 
 ## Phase 2b — Rebuild data as data_v2 (completed 2026-12-05, commit e706bdd)
 
-Reviewed and accepted: all 12 files verified, isolation checks all zero, instruction categories balanced (dev 16–17, test 33–34 per category), QA pool 11,466 questions (no question lost to translation variants), 138 answerable test questions with ≥ 2 gold answers. Details: `IMPLEMENTATION_LOG.md`, "Phase 2b — review".
+Reviewed and accepted: all 12 files verified, isolation checks all zero, instruction categories balanced (dev 16–17, test 33–34 per category), QA pool 11,466 questions (no question lost to translation variants), 138 answerable test questions with ≥ 2 gold answers. See the Phase 2b review in the [project log](PROJECT_LOG.md).
 Re-running `notebooks/02b_phase2_data_v2.ipynb` only re-verifies the hashes (it never rebuilds without `--overwrite`).
 
 ---
 
-## Phase 3 — Baselines on your laptop GPU (current)
+## Phase 3 — Laptop baselines
 
 **Hardware:** RTX 3050 Laptop GPU (4 GB), 14 GB RAM. No rented GPU, no Colab.
 **Why the setup looks like this:** an 8B model needs 16 GB in 16-bit and ≈5 GB in 4-bit, so it cannot sit entirely in 4 GB. The 8B models therefore run as GGUF Q4_K_M files through llama.cpp with ≈18 of 33 layers on the GPU and the rest on the CPU. That works but is slow (several seconds per item), so the 8B models run a reduced plan (below) and each takes about one night. Qwen-1.5B runs in full 16-bit like the midterm run, from Qwen's official fp16 GGUF (28 of 29 layers on the GPU). Its first 4-bit (NF4) run failed the reproduction check against the midterm Qwen (F1 12.7 vs 33.7 on the frozen QA set), so it was replaced; those files are kept as `qwen1.5b_nf4_partial`.
@@ -206,12 +199,11 @@ Cells C1 (`SMOKE = False`) and C2. Expected: tables per task and split, the dev-
 3. Summary `trunc` column a few per cent at most; `at limit` small for QA (48-token cap).
 4. Frozen-set tables show the historical midterm rows next to the new runs.
 
-**Return to the assistant:** `results_v2/phase3_outputs.zip` (created by Cell C2: scores, comparisons, `run_info.json` files and all `phase3_*` logs). Smoke results alone are worth sending if something looks wrong.
+Cell C2 packages scores, comparisons, run metadata and logs in `results_v2/phase3_outputs.zip`.
 
----
+## Phase 4 — QLoRA training
 
-## Phase 4 onward
-Not yet released. Added after the Phase 3 results are reviewed. Note: an 8B model cannot be fine-tuned in 4 GB, so the Phase 4 plan needs a decision (see `IMPLEMENTATION_PLAN.md`, "Local hardware").
+See the [training and scoring commands](../README.md#reproducing) and [Phase 4 configuration](../configs/phase4_qlora.yaml).
 
 ## Phase 5 — answerability (C1) on the GPU pod (~1 h GPU, then scoring on the laptop)
 1. Pod (24–32 GB GPU), in `/workspace/Group-12`: `git pull`; if it is a new pod, install as in Phase 4 (`pip install vllm`, `pip install -r requirements-phase4.txt`, `.env` with HF_TOKEN).

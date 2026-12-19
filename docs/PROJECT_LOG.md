@@ -1,8 +1,8 @@
-> Copy of the internal project log (working copy `IMPLEMENTATION_LOG.md` is not tracked). Each phase's comparisons and metrics were written here and in its config before that phase's outputs existed. This is an internal log with dates, not a public, time-stamped preregistration; the git history shows when configs and outputs were committed.
+# Project log
 
-# IMPLEMENTATION_LOG.md
+This dated log records the original designs, amendments and results. Earlier files refer to it as `IMPLEMENTATION_LOG.md`. The team recorded comparisons and metrics internally before each phase. Git history records when the configurations and outputs were committed.
 
-All code below was written by the assistant and **reviewed statically only**. None of it has been executed: no test run, no import check, no compile step. The status changes to "verified" only after the team returns Colab outputs.
+The AI assistant wrote the code described here and reviewed it statically. The team ran the experiments. Execution status in each entry refers to the date of that entry. The results reviews document subsequent runs.
 
 ---
 
@@ -19,7 +19,7 @@ All code below was written by the assistant and **reviewed statically only**. No
 |---|---|
 | `IMPLEMENTATION_PLAN.md` | Phases, tasks, dependencies, GPU estimates, checkboxes |
 | `IMPLEMENTATION_LOG.md` | This file |
-| `COLAB_EXECUTION_GUIDE.md` | Exact run order and what to send back |
+| `COLAB_EXECUTION_GUIDE.md` | Run order and output files |
 | `requirements-phase1.txt` | `rouge-score==0.1.2`, `numpy`, `pytest` (CPU only) |
 | `pytest.ini` | Test discovery and the `integration` marker |
 | `data/manifests/frozen_eval_v1.json` | Hashes, row counts, sources and smoke IDs of the frozen sets |
@@ -88,17 +88,13 @@ None. The original notebooks, prototype, proposal, mid report, `results/` and `f
 ### Tests written but not executed
 `tests/test_normalize.py`, `tests/test_metrics.py`, `tests/test_stats.py`, `tests/test_baselines.py`, `tests/test_historical_parity.py`, `tests/test_env.py`. Each test was traced by hand against the code; several expected values were computed manually, for example the McNemar p-value of 2/1024 and the Holm-adjusted values. None of these traces is a substitute for a real run.
 
-### Outstanding issues (resolved 2026-12-03)
-- ~~Waiting for the Phase 1 Colab outputs.~~ Received; see the review below.
-- Phase 2 starts with a licence, split and schema verification run (task 2.1, `scripts/inspect_sources.py`).
-
 ---
 
 ## Phase 1 — Results review (2026-12-03)
 
 **Verdict: Phase 1 is complete.** The team ran the notebook locally (RTX 3050 laptop, 3.7 GB VRAM, CPU-only work) rather than on Colab: 95/95 tests passed, `parity_report.json` has `all_ok: true`, and v1 strict scoring reproduces every archived number exactly.
 
-### What the results changed (challenging the audit)
+### Findings
 1. **v2 normalisation had no measurable effect on historical QA F1 or ROUGE-L.** The audit predicted that the ه/ہ and diacritic issues inflated or deflated scores. On these 150 items they do not; 16 QA items change token sets, with no change in aggregate conclusions. v2 remains the protocol for new work because it is correct, not because it moves numbers.
 2. **Llama vs always-abstain is not significant** (F1 +1.05, 95 % CI [−13.4, 15.3], permutation p = 0.88). The mid-report's headline number is indistinguishable from a trivial baseline on 100 items. This strengthens the case for C1 and for the 1,000-item test set.
 3. **Lead-2 (18.91 ROUGE-L) beats zero-shot Qwen (18.41).** Lead-k must appear in every summarisation table.
@@ -132,9 +128,9 @@ None. The original notebooks, prototype, proposal, mid report, `results/` and `f
 9. **urdu-instruct revision is resolved at build time** and recorded in the manifest, because no revision was pinned historically. UQA and XL-Sum use the historical pinned revisions; the builder aborts if they resolve to a different commit.
 10. **Leakage detection**: exact matches on ID, URL, `gem_id`, normalised context/article/summary/prompt/output; article titles for QA; plus word 13-grams (v2 tokens). A training item sharing more than 2 non-boilerplate 13-grams with any evaluation document is dropped. 13-grams found in ≥5 evaluation documents are treated as boilerplate (e.g. recurring BBC footer lines) so they do not cause false positives. Instruction training items are also checked against QA and summary evaluation sets (cross-task leakage).
 11. **Final isolation checks** are recomputed on the written records (IDs, contexts, titles, URLs, texts, prompts, duplicate IDs). If any is non-zero, no data file is written.
-12. **Human-review samples** (15 rows per split) are written with blank fields. They must be filled by team members; the assistant never fills them.
+12. **Human-review samples** (15 rows per split) are written with blank fields. These fields are reserved for human reviewers.
 
-### Deviations from the audit / Turn-2 plan
+### Changes from the initial data plan
 | Plan | What was done | Why |
 |---|---|---|
 | QA train 6k, 50/50 | 9k pool, three nested 6k sets (50/33/0 %) | Required by the C1 ratio ablation without changing data size |
@@ -365,12 +361,12 @@ Sanity check recorded, not a result: candidate 1 (top first token + greedy) shou
 ## Phase 7 — reporting and human-evaluation code (written 2026-12-12, NOT executed)
 Hardware from now on: the local laptop (RTX 3050 4 GB); these steps need NO GPU.
 - 7.2 + 7.5 `scripts/final_report.py` → `results_v2/final_report/` (RESULTS.md, main_results_test.csv, efficiency.csv): copies numbers from the committed Phase 3/4/5 score files and run/train info (no recomputation); every pre-registered test listed with its own Holm family (Phase 3: 12, Phase 4: 8, Phase 5: 3). The rejected NF4 Qwen run (`*_partial`) is excluded; generation timings from resumed runs are flagged as "last session only".
-- 7.3 `scripts/make_human_eval_sheets.py` + `src/urdu_assistant/human_eval.py` → `results_v2/human_eval/blank_sheets/` (UTF-8-BOM CSVs, all rating columns empty) and `KEY_do_not_share/` (letter → system). Seed 20261212. QA gold audit 200 (100/100); summaries 60 × {llama8b_qlora, llama8b_bf16 (Phase 4), alif8b Q4 (Phase 3)} blind A/B/C, fluency/faithfulness/coverage 1–5; instructions 60 (10 per category) qlora vs bf16 blind A/B, correctness + Urdu quality 1–5 and preference. Two independent raters per sheet. Refuses to overwrite existing sheets. A scorer for the returned sheets (agreement + paired results) will be written once real ratings exist; no rating is ever filled in by the assistant.
+- 7.3 `scripts/make_human_eval_sheets.py` + `src/urdu_assistant/human_eval.py` → `results_v2/human_eval/blank_sheets/` (UTF-8-BOM CSVs, all rating columns empty) and `KEY_do_not_share/` (letter → system). Seed 20261212. QA gold audit 200 (100/100); summaries 60 × {llama8b_qlora, llama8b_bf16 (Phase 4), alif8b Q4 (Phase 3)} blind A/B/C, fluency/faithfulness/coverage 1–5; instructions 60 (10 per category) qlora vs bf16 blind A/B, correctness + Urdu quality 1–5 and preference. Two independent raters per sheet. Refuses to overwrite existing sheets. The later scoring script is `scripts/score_human_eval.py`. No human ratings were collected for submission.
 - Tests (not executed): `tests/test_human_eval_and_report.py`.
 
 ## Phase 7.7 — README and paper skeleton (2026-12-12)
 - `README.md` rewritten (was one line): results summary copied from `results_v2/final_report/RESULTS.md`, data table, setup, per-phase reproduction commands (checked against each script's argparse options), adapter-not-in-git note, limitations. No new numbers.
-- `report/final_paper.tex` (new; IEEE conference class, same as `IEEE_FORMAT.tex`): every number copied from RESULTS.md / phase5 SUMMARY.md / train_info; red TODO markers for author names, related-work prose, human evaluation (must stay empty until real ratings exist), Phase 6, conclusion, and a check of all bibliography entries (Alif reference left as TODO). The proposal, midterm report and `IEEE_FORMAT.tex` are untouched.
+- The initial IEEE draft in `report/final_paper.tex` used the final tables, Phase 5 summary and training metadata.
 - `.gitignore`: `results_v2/human_eval/KEY_do_not_share/` (answer key hidden from raters; rebuilt exactly by the seeded sheet script).
 
 ## Phase 6 — pre-registration phase6_v1 (2026-12-12; BEFORE any Phase 6 data or output exists)

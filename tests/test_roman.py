@@ -1,4 +1,4 @@
-"""Phase 6 Roman Urdu helpers and config (written by the assistant, NOT executed by it). CPU only, no models."""
+"""Phase 6 Roman Urdu helpers and config. CPU only, no models."""
 
 import random
 import re

@@ -1,4 +1,4 @@
-"""Consistency checks for configs/phase5_answerability.yaml (written by the assistant, NOT executed by it).
+"""Consistency checks for configs/phase5_answerability.yaml.
 
 Pure file checks: no model, no GPU.
 """

@@ -1,6 +1,6 @@
 # GPU execution guide (final demo)
 
-All experiments are finished. The only GPU work left is the **demo**. Two ways to run it:
+The demo supports two GPU configurations.
 
 | | Laptop (RTX 3050, 4 GB) | Rented GPU (recommended: **RTX A5000 24 GB, $0.27/h**) |
 |---|---|---|
@@ -10,9 +10,7 @@ All experiments are finished. The only GPU work left is the **demo**. Two ways t
 | Speed | QA 5–30 s, summary ~1–2 min | a few seconds |
 | Cost | free | about $0.30–0.60 for one session |
 
-Use the laptop for the live presentation if the room has no reliable internet. Rent a GPU once to record
-the best system (backup video) and to save `--check` outputs. **Say in the presentation which one is running**
-(the UI prints it at the top).
+The interface identifies the active model and decoding method.
 
 Any 24 GB card works (A5000, 3090, 4090). 48 GB cards (A40, A6000) work too but are unnecessary.
 Do not use cards older than Ampere (no bf16).

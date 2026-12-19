@@ -1,4 +1,4 @@
-"""Integration tests on the real repository files (written by the assistant, NOT executed by it).
+"""Integration tests on the real repository files.
 
 The most important test here is ``test_v1_strict_reproduces_archived_metrics``:
 the shared metric code, run with the historical protocol, must reproduce every

@@ -1,6 +1,6 @@
-"""Tests for urdu_assistant.sft (Phase 4 training examples). Written by the assistant, NOT executed by it.
+"""Tests for urdu_assistant.sft (Phase 4 training examples).
 
-The key property (plan task 4.1, "mask unit test"): the loss only sees the answer tokens,
+The loss only sees the answer tokens,
 and the prompt is byte-identical to the Phase 3 zero-shot evaluation prompt.
 """
 
