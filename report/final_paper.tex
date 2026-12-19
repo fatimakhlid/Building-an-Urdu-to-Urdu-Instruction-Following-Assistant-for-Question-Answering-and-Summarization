@@ -1,7 +1,7 @@
 % Final report (IEEE conference format) -- Group 12.
 % Every number is copied from results_v2/final_report/RESULTS.md, results_v2/phase4_scores/, phase5_scores/SUMMARY.md
-% or phase6_scores/SUMMARY.md. Red \todo{} = still needed from the team (authors, human ratings, verified error categories).
-% Do NOT add numbers that are not in those files; do NOT fill the human-evaluation table before ratings exist.
+% or phase6_scores/SUMMARY.md. The only red \todo{} left is the author names.
+% The human evaluation was NOT carried out; do not add ratings unless real ratings are scored with scripts/score_human_eval.py.
 % Compile from this folder:  pdflatex final_paper.tex  (twice; the figure is read from ../results_v2/)
 \documentclass[conference]{IEEEtran}
 \usepackage{cite}
@@ -33,8 +33,7 @@ instruction chrF++ from 25.46 to 31.86 (paired permutation tests, Holm-corrected
 from refusing unanswerable questions: fine-tuning makes the model refuse 41\,\% of answerable questions. A threshold on
 the model's own log-probability margin between refusing and answering, chosen on dev data, raises QA F1 to 71.95 and
 answerable F1 from 50.59 to 61.31. For synthetic Roman Urdu questions, giving them to the model directly costs 9.3 F1;
-transliterating them to Urdu script first recovers most of this loss (62.54 vs 64.01 for Urdu questions). We report
-confidence intervals throughout and show where automatic metrics overstate the gains.
+transliterating them to Urdu script first recovers most of this loss (62.54 vs 64.01 for Urdu questions). We report confidence intervals throughout and show where automatic metrics overstate the gains; the planned native-speaker evaluation was prepared but not completed, so all results are automatic.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -253,12 +252,12 @@ not count these as transliteration errors.
 the five prompt-development items per task used in the midterm and a different engine, so they are descriptive only.
 
 \textbf{Efficiency.} Training took 209 minutes on one 24\,GB GPU (16.7\,s/step, peak 17.1\,GB). Answering the 1{,}000 test
-questions with vLLM takes about 1.3 minutes; the 2{,}700 Roman Urdu answers took 172 minutes on the 4\,GB laptop GPU.
+questions with vLLM takes about 1.3 minutes; the 2{,}700 Roman Urdu answers took 172 minutes on the 4\,GB laptop GPU. The demo (4-bit model, greedy decoding, so not the threshold system) runs on the same laptop and took 3--25\,s per request on its six examples.
 
 \section{Error Analysis}
 We inspected 30 test cases, five from each of six groups chosen to expose failures (selected by hash order, not at random
 from the test set). The counts below describe this sample only; they are not error rates.
-\todo{Team: confirm or correct each category in results\_v2/error\_analysis/error\_review\_sheet.csv, then update this section.}
+The categories were assigned in one review pass against the passages and references; they were not checked by a second annotator (sheet: \texttt{results\_v2/error\_analysis/}).
 \begin{itemize}
 \item \textbf{Over-refusal.} In 4 of 5 refused answerable questions the answer is stated in the passage, e.g.\ a date range (``between the 1960s and the 1990s'') that the model ignores. One reference itself looks wrong.
 \item \textbf{Adversarial unanswerable questions.} The new answers that the threshold gives to ``unanswerable'' questions
@@ -275,19 +274,16 @@ faithful paraphrase that ROUGE scores poorly; one omits the justification of the
 repetition loop, and two items where the reference label itself is debatable.
 \end{itemize}
 
-\section{Human Evaluation}
-\textbf{Design.} Native Urdu speakers from the team rate blinded outputs (system names hidden, order shuffled per item),
-two raters per item, working independently. Because the full plan (200 QA references, 60 summary triples, 60 instruction
+\section{Human Evaluation (Prepared, Not Completed)} \textbf{Design.} We planned for native Urdu speakers from the team to rate blinded outputs (system names hidden, order shuffled per item),
+with two independent raters per item. Because the full plan (200 QA references, 60 summary triples, 60 instruction
 pairs) would take about 25 rater-hours, we fixed a smaller, balanced subset \emph{before} rating started, using the sheets'
 existing random order: 60 QA references (30 answerable, 30 unanswerable) checked for correctness; 30 articles with three
 summaries each (fine-tuned, control, Alif) rated 1--5 for fluency, faithfulness and coverage; 30 instruction pairs
 (5 per category; fine-tuned vs control) rated 1--5 for correctness and Urdu quality plus a preference; and 30 QA items
 (15 answerable) where the final system and the untuned control are judged for correctness, support in the passage and the
-right answer/refuse decision. We report percent agreement and Cohen's kappa (weighted kappa for 1--5 scales) before any
-discussion, per-system means and win/tie/loss rates.
+right answer/refuse decision. The scoring script reports percent agreement and Cohen's kappa (weighted kappa for 1--5 scales), per-system means and win/tie/loss rates.
 
-\textbf{Results.} \pending{ratings in progress. Fill from results\_v2/human\_eval/scores/SUMMARY.md after running
-scripts/score\_human\_eval.py. If ratings are not finished, state that no human evaluation was completed.}
+\textbf{Status.} The ratings were not collected before the submission deadline, so this paper reports \emph{no} human judgments. The blinded sheets, the private answer key and the scoring script are in the repository, so the evaluation can be run as designed. Until then, the claims about summary quality and faithfulness rest on ROUGE only, which rewards length and wording (Sec.~V).
 
 \section{Deviations from the Proposal}
 (1) We fine-tuned Llama-3.1-8B-\emph{Instruct} instead of the base model: the Instruct model follows the Urdu prompts
@@ -295,13 +291,12 @@ zero-shot, so the untuned control is meaningful. (2) We used 12{,}000 training e
 GPU time. (3) Alif was evaluated, not retrained. (4) Baselines ran as 4-bit GGUF on a laptop GPU instead of NF4; a bf16
 control isolates the fine-tuning effect. (5) Hyperparameters were not tuned on validation data; only the checkpoint and
 threshold were chosen on dev. (6) The paired Urdu/Roman questions are synthetic instead of human-written, and no held-out
-Roman-Urdu-Parl evaluation was run. (7) The human evaluation was reduced to the subset above. Speech remained out of scope.
+Roman-Urdu-Parl evaluation was run. (7) The native-speaker evaluation was reduced to the subset above and then not carried out in time; no human results are reported. Speech remained out of scope.
 
 \section{Limitations}
 Baselines (4-bit GGUF) and fine-tuned systems (bf16) differ in precision and engine. The QA data is machine-translated from
 English; some references and labels are wrong. Automatic metrics reward reference length and wording. The abstention margin
-is not length-normalized and not calibrated. The Roman Urdu experiment uses synthetic questions, a 4-bit engine and no
-threshold. Some answers contain Latin letters (22 of 1{,}000 final QA outputs); for 23 answerable questions every reference itself contains Latin letters (names, abbreviations), so strict copying and Urdu-only output conflict there.
+is not length-normalized and not calibrated. The Roman Urdu experiment uses synthetic questions, a 4-bit engine and no threshold. There is no human evaluation, so fluency and faithfulness were not judged by people. Some answers contain Latin letters (22 of 1{,}000 final QA outputs); for 23 answerable questions every reference itself contains Latin letters (names, abbreviations), so strict copying and Urdu-only output conflict there.
 
 \section{Conclusion}
 A small, task-focused QLoRA fine-tune (12k Urdu examples, 3.5 GPU-hours) clearly improved Llama-3.1-8B on Urdu QA,
@@ -311,7 +306,7 @@ recovered much of this, and with it the model answers answerable questions about
 refusing far more unanswerable ones. For Roman Urdu input, a transliteration step before the model was much better than
 direct input on synthetic questions, but misspellings and lost names remain the main failure. Future work: human-typed Roman
 Urdu questions, training with different shares of unanswerable questions to test why refusals increase, length-normalized
-confidence, and completing the human evaluation \pending{update once ratings exist}.
+confidence, and carrying out the prepared native-speaker evaluation.
 
 \begin{thebibliography}{00}
 \bibitem{uqa} S. Arif, S. Farid, A. Athar and A. A. Raza, ``UQA: Corpus for Urdu Question Answering,'' in \emph{Proc. LREC-COLING}, 2024.

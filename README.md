@@ -32,7 +32,7 @@ All numbers below are copied from [`results_v2/final_report/RESULTS.md`](results
 
 Direct Roman input loses 9.3 F1 (p_Holm = 0.0004); the pipeline recovers 7.9 of it (p_Holm = 0.001); its gap to Urdu (−1.5) is not significant. The Roman questions are **synthetic** (machine-romanized + rule-based noise), and the same transliterator family is used in both directions, so the clean pipeline result is optimistic. These numbers use a different engine and item set than the 71.95 above. Details: [`results_v2/phase6_scores/SUMMARY.md`](results_v2/phase6_scores/SUMMARY.md).
 
-**Pending:** native-speaker ratings (sheets ready in [`results_v2/human_eval/subset_v1/`](results_v2/human_eval/subset_v1/SUBSET_INFO.md)).
+**Not completed:** the native-speaker evaluation was prepared (blinded sheets in [`results_v2/human_eval/subset_v1/`](results_v2/human_eval/subset_v1/SUBSET_INFO.md), scorer `scripts/score_human_eval.py`) but no ratings were collected before submission; all reported results are automatic.
 
 ## Demo
 
@@ -146,7 +146,7 @@ The trained adapter is not in git because of GitHub's 100 MB file limit. Its SHA
 
 - Phase 3 baselines use 4-bit GGUF weights (llama.cpp); Phases 4–5 use bf16 (vLLM). The matched bf16 control row isolates the effect of fine-tuning.
 - Hyperparameters were not tuned (standard QLoRA settings, one epoch). The checkpoint was selected by dev loss.
-- Automatic metrics only, until the native-speaker ratings are in.
+- Automatic metrics only: the native-speaker evaluation was prepared but not carried out.
 - Roman Urdu questions are synthetic; no human-typed Roman questions were collected. Phase 6 uses the 4-bit engine and greedy decoding, not the Phase 5 threshold.
 - The maximum article length for summary training examples (1,100 words) was set to cover the length distribution of the TEST articles (95th percentile about 1,016 words; aggregate statistic only, see `configs/data_v2.yaml`). No test content or reference was used.
 - The Phase 5 confidence score is a relative log-probability margin. It is not a calibrated probability (ECE 0.17).
