@@ -1,5 +1,3 @@
-"""Phase 5 answer/abstain functions (written by the assistant, NOT executed by it). Pure CPU checks."""
-
 import math
 
 import pytest

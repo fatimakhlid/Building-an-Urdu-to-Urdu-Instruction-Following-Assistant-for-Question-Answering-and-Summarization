@@ -1,13 +1,3 @@
-"""Thin loaders for the Hugging Face sources (network access; imported lazily).
-
-Kept separate from ``data_prep.py`` so the pure functions can be unit-tested
-without ``datasets`` or internet access.
-
-Authentication: public datasets need no token. If a token is required, set the
-environment variable ``HF_TOKEN`` (the Colab notebook copies it from Colab
-Secrets). Tokens are never printed or written to disk.
-"""
-
 from __future__ import annotations
 
 import os

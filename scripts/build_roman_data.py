@@ -1,21 +1,3 @@
-#!/usr/bin/env python
-"""Phase 6, step 1: build the synthetic Roman Urdu QA questions and the Dakshina check set.
-
-Small models only (two 418 M M2M100 transliterators): runs on the laptop GPU (RTX 3050) in a few
-minutes, or on the CPU (slower). Reads the hash-verified QA test split; never changes existing data.
-
-Writes (refuses to overwrite unless --overwrite):
-  data/processed/phase6_roman_v1/qa_roman_300.jsonl       per item: Urdu question, clean + 3 noisy Roman
-                                                          versions, and each Roman version transliterated back
-  data/processed/phase6_roman_v1/dakshina_test_sample.jsonl  500 human-romanized sentences + model's Urdu
-  data/manifests/phase6_roman_v1.json                     hashes, model revisions, counts
-
-Usage:
-  python scripts/build_roman_data.py
-  python scripts/build_roman_data.py --dakshina-tar ~/Downloads/dakshina_dataset_v1.0.tar   # local copy
-  python scripts/build_roman_data.py --skip-dakshina                                         # QA part only
-"""
-
 from __future__ import annotations
 
 import argparse

@@ -1,32 +1,3 @@
-#!/usr/bin/env python
-"""Phase 2, step B: build the data_v1 evaluation and training splits.
-
-Reads configs/data_v1.yaml, downloads the sources at pinned revisions, and writes:
-
-  data/processed/data_v1/
-      qa_test.jsonl            1,000  UQA validation (= translated SQuAD 2.0 dev), 500/500
-      qa_dev.jsonl               600  held-out UQA *train articles*, 300/300
-      qa_train_pool.jsonl      9,000  6,000 answerable + 3,000 unanswerable, with pool_rank
-      qa_train_main.jsonl      6,000  3,000/3,000 (50 % unanswerable)  = rank prefix of the pool
-      qa_train_ratio33.jsonl   6,000  4,000/2,000 (33 % unanswerable)  = rank prefix of the pool
-      qa_train_ratio00.jsonl   6,000  6,000/0     (0 % unanswerable)   = rank prefix of the pool
-      summary_test.jsonl         500  XL-Sum Urdu official test minus the frozen 50
-      summary_dev.jsonl          300  XL-Sum Urdu official validation
-      summary_train.jsonl      3,000  XL-Sum Urdu official train (quality-filtered)
-      instruction_dev.jsonl      100  urdu-instruct held-out split (translation removed)
-      instruction_test.jsonl     200
-      instruction_train.jsonl  3,000
-  data/manifests/splits_data_v1.json      hashes, counts, resolved revisions, licences
-  results_v2/phase2_data_build/
-      build_report.json, contamination_report.json, DATA_REPORT.md,
-      review_samples/*.jsonl  (blank fields for HUMAN review — never auto-filled)
-
-The frozen historical sets (frozen/*.jsonl) are verified by hash first and are
-only READ: their IDs, contexts, articles and titles are excluded from every new split.
-
-Usage:  python scripts/build_datasets.py [--config configs/data_v2.yaml] [--overwrite]
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -700,9 +671,6 @@ def main() -> int:
     config = yaml.safe_load(config_bytes.decode("utf-8"))
     protected = [PROJECT_ROOT / "results", PROJECT_ROOT / "frozen"]
     manifest_path = PROJECT_ROOT / config["output"]["manifest"]
-    # The manifest is written LAST, so it exists only after a complete build.
-    # A completed build is protected (needs --overwrite); leftovers of an
-    # interrupted or failed build are replaced automatically.
     if manifest_path.exists() and not args.overwrite:
         # Re-running a finished build is not an error: verify it and stop.
         return verify_existing_build(manifest_path, config["version"])

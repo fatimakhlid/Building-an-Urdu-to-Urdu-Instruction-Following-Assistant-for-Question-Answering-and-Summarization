@@ -1,7 +1,3 @@
-"""Read-only checks on Group 12's GitHub snapshot ac4e5b9. Run with Python 3.11+ and NumPy.
-
-The optional --cases PATH writes a new, local, non-blind error review. It never fills ratings.
-"""
 import argparse
 import hashlib
 import json

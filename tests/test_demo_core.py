@@ -1,5 +1,3 @@
-"""Demo logic (Phase 7.6) without models: Roman detection and the Phase 5 decision rule."""
-
 import json
 from pathlib import Path
 

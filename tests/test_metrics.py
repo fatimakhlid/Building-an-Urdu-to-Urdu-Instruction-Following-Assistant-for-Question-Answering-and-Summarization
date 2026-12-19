@@ -1,9 +1,3 @@
-"""Tests for urdu_assistant.metrics (written by the assistant, NOT executed by it).
-
-The lenient-abstention cases are real output patterns copied from
-results/{alif,llama}/qa_predictions.jsonl.
-"""
-
 import pytest
 
 from urdu_assistant.metrics import (

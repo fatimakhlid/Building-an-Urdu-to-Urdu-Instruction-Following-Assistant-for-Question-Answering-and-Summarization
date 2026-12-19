@@ -1,11 +1,3 @@
-"""Phase 6: M2M100 Roman Urdu <-> Urdu transliterators (Butt, Varanasi & Neumann, LoResMT 2025).
-
-Same calling convention as the midterm prototype (prototype/roman_urdu_executed.ipynb):
-input = [source language tag, tokens..., </s>], ``forced_bos_token_id`` = target language tag,
-greedy decoding. The models are small (418 M parameters): fp16 on the laptop GPU, or fp32 on the CPU.
-Imported lazily by the Phase 6 scripts; never by the tests.
-"""
-
 from __future__ import annotations
 
 from typing import Dict, List, Sequence

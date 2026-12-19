@@ -1,5 +1,3 @@
-"""Human-evaluation scoring (Phase 7.4). Toy inputs only; no real ratings are created or used."""
-
 import csv
 import importlib.util
 from pathlib import Path

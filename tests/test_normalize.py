@@ -1,5 +1,3 @@
-"""Tests for urdu_assistant.normalize (written by the assistant, NOT executed by it)."""
-
 import pytest
 
 from urdu_assistant.normalize import (

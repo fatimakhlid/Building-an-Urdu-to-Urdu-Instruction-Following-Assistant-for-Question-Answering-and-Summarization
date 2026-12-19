@@ -1,13 +1,3 @@
-"""Demo (Phase 7.6): the logic of one assistant request, separated from models and UI so it can be tested.
-
-* Roman Urdu input: if a question / instruction is mostly Latin script, transliterate the Latin runs to Urdu
-  first (the Phase 6 "pipeline" condition) and show the converted text.
-* QA decision: with an engine that exposes log-probabilities (vLLM, rented GPU) the demo uses the SAME
-  Phase 5 rule as the best experimental system: margin = logP(no-answer sentence) - logP(best non-abstention
-  candidate among the top-k first tokens, each continued greedily); abstain if margin >= tau (tau from dev).
-  With llama.cpp (laptop) only greedy decoding is available: that is the Phase 4 fine-tuned system, run in 4-bit.
-"""
-
 from __future__ import annotations
 
 from typing import Callable, Dict, List, Optional, Sequence

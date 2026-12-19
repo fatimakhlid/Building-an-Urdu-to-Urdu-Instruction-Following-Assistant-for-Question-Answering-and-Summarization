@@ -1,19 +1,3 @@
-"""Pure data-preparation functions (no network access, unit-testable).
-
-Used by ``scripts/build_datasets.py``. Every function is deterministic given its
-inputs and an explicit ``random.Random`` instance.
-
-Design rules (see IMPLEMENTATION_LOG.md, Phase 2):
-* Normalised text (``comparison_key``) is used ONLY for matching, dedup and
-  leakage checks. Records written to disk keep the original source text.
-* Evaluation sets get only structural hygiene (broken / empty items removed).
-  Quality filters that change the data distribution are applied to TRAINING data
-  only, so test sets stay representative of the source benchmark.
-* At most one question per (context, answerability class) in QA dev/test sets:
-  SQuAD-style data has ~5–10 questions per paragraph, and correlated items make
-  bootstrap confidence intervals too narrow.
-"""
-
 from __future__ import annotations
 
 import hashlib

@@ -1,5 +1,3 @@
-"""Tests for urdu_assistant.baselines (written by the assistant, NOT executed by it)."""
-
 import pytest
 
 from urdu_assistant.baselines import always_abstain, lead_k, lead_predictions, split_sentences

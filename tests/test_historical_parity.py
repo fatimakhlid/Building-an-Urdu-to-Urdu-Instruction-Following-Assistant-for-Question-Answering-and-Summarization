@@ -1,11 +1,3 @@
-"""Integration tests on the real repository files (written by the assistant, NOT executed by it).
-
-The most important test here is ``test_v1_strict_reproduces_archived_metrics``:
-the shared metric code, run with the historical protocol, must reproduce every
-number in results/*/baseline_metrics.json. If it fails, the new code has a bug
-(or a dependency version differs) and nothing in Phase 2+ should be trusted.
-"""
-
 import json
 
 import pytest

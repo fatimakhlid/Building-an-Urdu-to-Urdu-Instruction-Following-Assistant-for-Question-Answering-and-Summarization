@@ -1,18 +1,3 @@
-#!/usr/bin/env python
-"""Phase 6, step 3 (CPU): Roman Urdu results.
-
-Reads the Phase 6 data (hash-checked) and generations, writes results_v2/phase6_scores/:
-  SUMMARY.md, scores.json, per_item/<model>.jsonl, f1_by_condition.png (if matplotlib is installed)
-
-Reports (pre-registered, IMPLEMENTATION_LOG.md "Phase 6 — pre-registration phase6_v1"):
-  QA strict F1 / answerable F1 / no-answer accuracy per condition (bootstrap CIs); cross-script consistency
-  with the Urdu condition; F1 by CER bucket of the back-transliterated question (error propagation);
-  transliteration quality (round trip on the 300 questions, Dakshina human romanizations);
-  4 paired permutation tests with Holm correction; engine effect vs Phase 4 on the same items (descriptive).
-
-Usage:  python scripts/score_phase6.py     (or --smoke after a smoke generation)
-"""
-
 from __future__ import annotations
 
 import argparse

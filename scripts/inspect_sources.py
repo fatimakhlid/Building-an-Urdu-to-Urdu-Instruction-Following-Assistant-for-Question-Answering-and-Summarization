@@ -1,20 +1,3 @@
-#!/usr/bin/env python
-"""Phase 2, step A: inspect the data sources BEFORE building any split.
-
-Reports, for each source: resolved commit, card licence, files, split sizes,
-column names, a few truncated sample rows and task-specific statistics:
-  * UQA: rows vs unique question IDs per split (tests the "one row per gold
-    answer" hypothesis), answerable/unanswerable counts, answers per question.
-  * XL-Sum Urdu: parquet files at the pinned revision, rows and length statistics.
-  * urdu-instruct: splits, columns, category counts, translation-category counts.
-  * Roman-Urdu-Parl split (for Phase 6): files and licence only.
-
-Writes results_v2/phase2_source_inspection/{inspection.json, INSPECTION.md}.
-Read-only with respect to the project; downloads go to the Hugging Face cache.
-
-Usage:  python scripts/inspect_sources.py [--config configs/data_v2.yaml] [--overwrite]
-"""
-
 from __future__ import annotations
 
 import argparse

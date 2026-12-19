@@ -1,5 +1,3 @@
-"""Tests for urdu_assistant.env (written by the assistant, NOT executed by it). CPU-safe."""
-
 from urdu_assistant.env import describe_environment, package_versions, recommended_compute_dtype
 
 

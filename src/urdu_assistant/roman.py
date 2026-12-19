@@ -1,14 +1,3 @@
-"""Phase 6 (C2): Roman Urdu helpers. Pure functions, CPU only, no models.
-
-* script detection and splitting mixed Roman/Urdu text into runs (plan 6.2);
-* punctuation mapping after transliteration (``?`` -> ``؟`` ...);
-* rule-based Roman Urdu spelling noise in three levels (plan 6.3);
-* which question text each Phase 6 condition uses;
-* CER buckets for the error-propagation analysis (plan 6.6).
-
-The models (M2M100 transliterators) live in ``transliteration.py``.
-"""
-
 from __future__ import annotations
 
 import random

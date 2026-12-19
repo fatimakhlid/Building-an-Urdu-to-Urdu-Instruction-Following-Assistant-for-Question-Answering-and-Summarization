@@ -1,10 +1,3 @@
-"""Hardware and environment detection for Colab runs.
-
-Nothing here assumes a particular GPU. Every notebook calls ``describe_environment``
-and stores the result next to its outputs, so the paper reports the hardware that
-was actually used (the exact Colab GPU is not yet confirmed).
-"""
-
 from __future__ import annotations
 
 import platform

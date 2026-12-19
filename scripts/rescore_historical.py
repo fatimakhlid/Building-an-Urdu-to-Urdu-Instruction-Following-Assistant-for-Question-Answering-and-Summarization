@@ -1,26 +1,3 @@
-#!/usr/bin/env python
-"""Phase 1: re-score the historical Kaggle baselines into a NEW directory.
-
-What it does (read-only on all historical files):
-  1. Verifies the frozen evaluation files against data/manifests/frozen_eval_v1.json.
-  2. Loads results/{qwen,llama,alif} and checks IDs/references against the frozen rows.
-  3. PARITY: recomputes metrics with protocol v1 + strict abstention and compares them
-     to each archived baseline_metrics.json. Any difference is reported and the
-     script exits with code 1.
-  4. Re-scores with protocol v2 (strict and lenient abstention).
-  5. Scores the always-abstain and Lead-1/Lead-2 baselines.
-  6. Bootstrap 95% CIs and paired tests (Holm-corrected) on the primary 95/45 slice.
-  7. Lists items whose score changes between protocols (for the C3 analysis).
-  8. Re-scores the Roman Urdu pilot transliteration (v1 parity + v2).
-
-Usage (from the project root, i.e. the Group-12 folder):
-    python scripts/rescore_historical.py
-    python scripts/rescore_historical.py --output-dir results_v2/phase1_rescored_historical --overwrite
-
-Outputs go to results_v2/phase1_rescored_historical/ by default. The script refuses
-to write inside results/ (historical) or frozen/.
-"""
-
 from __future__ import annotations
 
 import argparse

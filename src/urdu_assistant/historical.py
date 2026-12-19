@@ -1,16 +1,3 @@
-"""Load and re-score the historical Kaggle baseline runs without modifying them.
-
-The historical files (read-only inputs):
-    frozen/uqa_eval_100.jsonl, frozen/xlsum_urdu_test_50.jsonl
-    results/{qwen,llama,alif}/{qa_predictions,summary_predictions}.jsonl
-    results/{qwen,llama,alif}/baseline_metrics.json
-    prototype/pilot_report.json
-
-``evaluate_run(..., protocol="v1", abstention="strict")`` must reproduce the
-``metrics`` block of each ``baseline_metrics.json`` exactly; ``parity_mismatches``
-lists any difference. All new numbers go to a separate output directory.
-"""
-
 from __future__ import annotations
 
 import json
@@ -34,8 +21,7 @@ MANIFEST = Path("data/manifests/frozen_eval_v1.json")
 HISTORICAL_MODELS = {"qwen": "results/qwen", "llama": "results/llama", "alif": "results/alif"}
 SLICES = ("all_selected", "excluding_original_smoke")
 PRIMARY_SLICE = "excluding_original_smoke"
-# Keys that exist in the historical schema; extra keys we add are ignored for parity.
-_HISTORICAL_QA_KEYS = (
+HISTORICAL_QA_KEYS = (
     "n",
     "exact_match",
     "token_f1",

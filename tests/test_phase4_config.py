@@ -1,8 +1,3 @@
-"""Consistency checks for configs/phase4_qlora.yaml (written by the assistant, NOT executed by it).
-
-Pure file checks: no model download, no GPU.
-"""
-
 import importlib.util
 from pathlib import Path
 

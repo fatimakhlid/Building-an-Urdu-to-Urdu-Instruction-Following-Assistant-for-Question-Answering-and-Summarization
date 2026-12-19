@@ -1,9 +1,3 @@
-"""Tests for urdu_assistant.data_prep and the pure helper in data_sources.
-
-Written by the assistant and NOT executed by it. Synthetic data only: no
-network, no Hugging Face downloads.
-"""
-
 import pytest
 
 from urdu_assistant.data_prep import (

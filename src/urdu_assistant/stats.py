@@ -1,18 +1,3 @@
-"""Statistical utilities for small evaluation sets.
-
-All functions work on per-item score arrays (one value per test item) and use a
-fixed random seed so results are reproducible.
-
-* ``bootstrap_ci``          percentile bootstrap CI for a mean
-* ``bootstrap_ratio_ci``    CI for a corpus-level ratio (e.g. CER = edits / chars)
-* ``paired_bootstrap``      CI and two-sided p-value for mean(a) - mean(b), same items
-* ``paired_permutation``    sign-flip permutation test for mean(a) - mean(b)
-* ``mcnemar_exact``         exact McNemar test for paired binary outcomes (EM, abstention)
-* ``holm_bonferroni``       family-wise error correction for several comparisons
-
-Scores can be given on the 0–1 or 0–100 scale; outputs use the same scale.
-"""
-
 from __future__ import annotations
 
 from math import comb

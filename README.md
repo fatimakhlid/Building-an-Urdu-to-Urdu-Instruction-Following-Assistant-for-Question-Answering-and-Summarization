@@ -1,6 +1,6 @@
 # Urdu-to-Urdu Instruction-Following Assistant for Question Answering and Summarization
 
-LUMS NLP course project, Group 12. We fine-tune **Llama-3.1-8B-Instruct** with **QLoRA** on Urdu question answering (with unanswerable questions), news summarization and general instructions. A **confidence threshold**, chosen on dev data, then decides when the model should say *"متن میں اس سوال کا جواب موجود نہیں ہے۔"* ("the text does not contain the answer"). Roman Urdu questions are handled by transliterating them to Urdu script first.
+We fine-tune **Llama-3.1-8B-Instruct** with **QLoRA** on Urdu question answering (with unanswerable questions), news summarization and general instructions. A **confidence threshold**, chosen on dev data, then decides when the model should say *"متن میں اس سوال کا جواب موجود نہیں ہے۔"* ("the text does not contain the answer"). Roman Urdu questions are handled by transliterating them to Urdu script first.
 
 **Quick links:** [final result tables](results_v2/final_report/RESULTS.md) · [demo](#demo) · [GPU guide](GPU_EXECUTION_GUIDE.md) · [paper draft](report/final_paper.tex) · [human evaluation](results_v2/human_eval/subset_v1/SUBSET_INFO.md) · [error analysis](results_v2/error_analysis/README.md) · [project log](docs/PROJECT_LOG.md)
 

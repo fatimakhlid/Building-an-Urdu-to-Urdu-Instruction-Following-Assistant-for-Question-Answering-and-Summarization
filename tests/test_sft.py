@@ -1,9 +1,3 @@
-"""Tests for urdu_assistant.sft (Phase 4 training examples). Written by the assistant, NOT executed by it.
-
-The key property (plan task 4.1, "mask unit test"): the loss only sees the answer tokens,
-and the prompt is byte-identical to the Phase 3 zero-shot evaluation prompt.
-"""
-
 from urdu_assistant.metrics import NO_ANSWER_URDU
 from urdu_assistant.prompts import plan_prompt
 from urdu_assistant.sft import (

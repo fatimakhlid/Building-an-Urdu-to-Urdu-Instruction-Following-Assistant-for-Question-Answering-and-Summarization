@@ -1,23 +1,3 @@
-#!/usr/bin/env python
-"""Phase 7.3: blinded evaluation sheets for native Urdu speakers (CPU only, seconds).
-
-Builds three CSV sheets (UTF-8 with BOM, so Excel / Google Sheets show Urdu correctly) from the
-frozen test data and the existing model outputs. All rating columns are EMPTY: the team's raters
-fill them in (plan task 7.4). Nothing here is a result.
-
-  results_v2/human_eval/blank_sheets/
-    1_qa_gold_audit.csv          200 QA test items (100 answerable, 100 unanswerable): is the gold label right?
-    2_summaries_rating.csv       60 test articles x 3 systems (blind A/B/C): fluency, faithfulness, coverage 1-5
-    3_instructions_pairwise.csv  60 instruction test items (10 per category), fine-tuned vs base (blind A/B)
-    ANNOTATOR_GUIDE.md
-  results_v2/human_eval/KEY_do_not_share/   which letter is which system (for scoring only; do NOT give to raters)
-
-Refuses to overwrite existing sheets (filled-in sheets must never be lost); use --overwrite only
-before any rater has started.
-
-Usage:  python scripts/make_human_eval_sheets.py
-"""
-
 from __future__ import annotations
 
 import argparse

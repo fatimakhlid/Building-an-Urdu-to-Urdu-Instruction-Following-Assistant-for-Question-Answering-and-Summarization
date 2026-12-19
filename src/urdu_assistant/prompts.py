@@ -1,23 +1,3 @@
-"""Prompt construction for the baselines (Phase 3) and, later, fine-tuning (Phase 4).
-
-Pure functions plus a thin tokenizer interface, so everything is unit-testable
-with a fake tokenizer (no model download, no GPU).
-
-Design (see IMPLEMENTATION_LOG.md, Phase 3):
-* One prompt per task for every model; each model's own chat template renders it.
-* Only the SOURCE text (QA context, article, instruction) is truncated, from the
-  end, to the task's input budget. The budget covers the target turn only, so a
-  few-shot prompt truncates the target text exactly like the zero-shot prompt.
-* Few-shot exemplars come from TRAINING files only and are fixed for all items.
-
-Prompt styles (``render``):
-* ``chat``   - the checkpoint's own chat template (Qwen, Llama-3.1-Instruct).
-* ``alpaca`` - the template Alif-1.0-8B-Instruct was fine-tuned with (it ships no chat
-  template). Source: ``prompt_with_input`` in traversaal-ai/alif-urdu-llm,
-  Training/train_ft.py. Our system prompt is the "Instruction", the user turn the "Input".
-* ``plain``  - generic fallback for any other checkpoint without a chat template.
-"""
-
 from __future__ import annotations
 
 import hashlib

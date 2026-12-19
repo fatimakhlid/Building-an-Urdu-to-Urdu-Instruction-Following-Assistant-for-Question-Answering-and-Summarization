@@ -1,9 +1,3 @@
-"""Tests for urdu_assistant.prompts (written by the assistant, NOT executed by it).
-
-A tiny whitespace "tokenizer" stands in for real Hugging Face tokenizers, so no
-model is downloaded and no GPU is needed.
-"""
-
 import pytest
 
 from urdu_assistant.data_prep import stable_rng

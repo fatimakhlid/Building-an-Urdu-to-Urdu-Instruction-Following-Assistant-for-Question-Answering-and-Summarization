@@ -1,9 +1,3 @@
-"""Phase 7.3: building blinded native-speaker evaluation sheets. Pure functions, CPU only.
-
-The sheets only SHOW existing data and model outputs; every rating is left empty for
-the human raters (the assistant never fills in or invents ratings).
-"""
-
 from __future__ import annotations
 
 import random
@@ -44,9 +38,6 @@ def even_split(total: int, groups: Sequence[str]) -> Dict[str, int]:
     return {g: base + (1 if i < extra else 0) for i, g in enumerate(groups)}
 
 
-# ---------------------------------------------------------------------------
-# Phase 7.4: scoring completed rating sheets (pure functions; never invent ratings)
-# ---------------------------------------------------------------------------
 def clean_label(value) -> Optional[str]:
     """Lower-cased, stripped label; None for an empty cell."""
     text = str(value if value is not None else "").strip().lower()

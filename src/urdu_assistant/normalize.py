@@ -1,39 +1,3 @@
-"""Urdu text normalisation and word tokenisation.
-
-Two protocols are provided:
-
-``v1`` — byte-for-byte the rule used in the historical Kaggle notebooks
-         (``qwen_full_mode.ipynb`` / ``lama_full_mode.ipynb`` / ``alif_full_mode.ipynb``
-         §7 and ``prototype/roman_urdu_executed.ipynb`` cell 11). Use it ONLY to
-         reproduce historical numbers. Do not "improve" it.
-
-``v2`` — the corrected protocol used for all new experiments. Fixes found in the
-         audit (report/PROJECT_AUDIT.md §4, item B5):
-           * Arabic heh  ه U+0647  -> Urdu heh goal  ہ U+06C1
-             (verified in prototype/pilot_report.json: نهیں was scored as an error)
-           * Arabic/Persian letter variants: ي ى -> ی, ك -> ک, ة -> ۃ, ە -> ہ,
-             أ إ ٱ -> ا
-           * Hamza forms: ی + U+0654 -> ئ ; ۓ -> ئے ; ۂ / ۀ -> ہ (izafat hamza is
-             written inconsistently, so it is folded away for matching)
-           * Urdu (U+06F0–U+06F9) and Arabic-Indic (U+0660–U+0669) digits -> ASCII
-           * Removes all Arabic combining marks U+064B–U+065F (this includes hamza
-             above/below U+0654/U+0655 and the Urdu marks U+0656–U+065F), U+0670,
-             Quranic marks U+06D6–U+06ED, tatweel, ZWNJ/ZWJ, LRM/RLM, BOM
-           * Tokeniser splits digit runs from letter runs ("17ویں" -> "17", "ویں"),
-             because spacing between numbers and suffixes is inconsistent in Urdu.
-
-What is deliberately NOT changed in v2:
-  * do-chashmi he  ھ U+06BE is kept distinct from ہ U+06C1 (different letters).
-  * alef madda  آ U+0622 is kept (distinct letter in Urdu).
-  * yeh barree  ے U+06D2 is kept distinct from ی U+06CC.
-  * No stemming, no stop-word removal, no merging of split compounds
-    ("کر دی" vs "کردی" remain different tokens); use the space-free CER in
-    metrics.py when spacing should be ignored.
-
-Normalisation is applied only for MATCHING/SCORING/DEDUP. Never feed normalised
-text to a model and never write it back into a dataset.
-"""
-
 from __future__ import annotations
 
 import re

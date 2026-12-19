@@ -1,5 +1,3 @@
-"""Small I/O helpers: JSONL, hashing, safe output directories, frozen-set checks."""
-
 from __future__ import annotations
 
 import hashlib

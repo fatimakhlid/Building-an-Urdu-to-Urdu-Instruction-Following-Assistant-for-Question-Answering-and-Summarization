@@ -1,11 +1,3 @@
-"""Supervised fine-tuning examples for Phase 4 (pure functions, testable with a fake tokenizer).
-
-Each example is the Phase 3 zero-shot prompt (``prompts.plan_prompt``: same system
-message, chat template, date string and source truncation) followed by the reference
-answer and the end-of-turn token. Only the answer tokens carry a loss; prompt tokens
-get the label -100 (ignored by the cross-entropy loss).
-"""
-
 from __future__ import annotations
 
 import random

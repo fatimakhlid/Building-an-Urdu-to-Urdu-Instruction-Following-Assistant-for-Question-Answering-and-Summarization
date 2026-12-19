@@ -1,22 +1,3 @@
-#!/usr/bin/env python
-"""Group 12 demo: Urdu QA (with "no answer"), Roman Urdu questions, summaries and instructions.
-
-Uses the trained Phase 4 adapter, the project's own prompts/chat template/budgets (configs/phase4_qlora.yaml)
-and, for Roman Urdu, the Phase 6 transliterator (run on the CPU so the GPU keeps its memory for Llama).
-
-Two engines (choose with --engine):
-  llamacpp (default, laptop, 4 GB GPU): Q4_K_M GGUF + GGUF adapter, GREEDY decoding = the Phase 4 system in 4-bit.
-                                       It is NOT the best experimental system; the UI says so.
-  vllm     (rented >= 24 GB GPU): bf16 + PEFT adapter + the Phase 5 confidence threshold (tau from
-                                       results_v2/phase5_scores/scores.json) = the best experimental system for QA.
-
-Usage (project root):
-  python demo/app.py                         # laptop; open the printed http://127.0.0.1:7860 link
-  python demo/app.py --engine vllm --share   # pod; --share prints a public gradio.live link
-  python demo/app.py --check                 # no UI: run demo/examples.json once and save the outputs
-                                             #   to results_v2/demo/example_outputs_<engine>.jsonl
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -30,11 +11,11 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
-import yaml  # noqa: E402
+import yaml  # 
 
-from urdu_assistant.assistant import GREEDY_NOTE, THRESHOLD_NOTE, is_abstention, prepare_input, threshold_decision  # noqa: E402
-from urdu_assistant.metrics import NO_ANSWER_URDU  # noqa: E402
-from urdu_assistant.prompts import cut_at_stop_strings, plan_prompt, prompt_style, stop_token_ids  # noqa: E402
+from urdu_assistant.assistant import GREEDY_NOTE, THRESHOLD_NOTE, is_abstention, prepare_input, threshold_decision  # 
+from urdu_assistant.metrics import NO_ANSWER_URDU  # 
+from urdu_assistant.prompts import cut_at_stop_strings, plan_prompt, prompt_style, stop_token_ids  #    
 
 CONFIG = yaml.safe_load((PROJECT_ROOT / "configs" / "phase4_qlora.yaml").read_text(encoding="utf-8"))
 PHASE6 = yaml.safe_load((PROJECT_ROOT / "configs" / "phase6_roman.yaml").read_text(encoding="utf-8"))

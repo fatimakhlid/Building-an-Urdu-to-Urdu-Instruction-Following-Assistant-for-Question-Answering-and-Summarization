@@ -1,9 +1,3 @@
-"""Locate, verify and load the evaluation splits used from Phase 3 onward.
-
-The same loader is used on the GPU machine (generation) and locally (scoring),
-so both sides always read byte-identical, hash-verified files.
-"""
-
 from __future__ import annotations
 
 import json

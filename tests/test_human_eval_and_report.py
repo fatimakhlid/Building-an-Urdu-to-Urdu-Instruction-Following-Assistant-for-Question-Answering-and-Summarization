@@ -1,5 +1,3 @@
-"""Phase 7.2/7.3 helpers (written by the assistant, NOT executed by it). Pure CPU checks, no real data."""
-
 import importlib.util
 import random
 from pathlib import Path

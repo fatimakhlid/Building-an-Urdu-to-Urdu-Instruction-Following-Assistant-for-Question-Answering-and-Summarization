@@ -1,26 +1,3 @@
-#!/usr/bin/env python
-"""Phase 7.4 (reduced): a smaller, balanced human-evaluation subset + a new QA-answer sheet. CPU, seconds.
-
-Why: the full sheets (200 QA + 60 summary rows + 60 instruction rows, 2 raters each) need about 25 rater-hours.
-This script fixes a smaller subset BEFORE any rating starts. The rule is deterministic and uses only the
-sheets' existing random row order (item_no), never the outputs or ratings:
-
-  1_qa_gold_audit.csv          first 30 labelled-answerable + first 30 labelled-unanswerable rows by item_no  (60)
-  2_summaries_rating.csv       rows item_no 1-30                                                               (30)
-  3_instructions_pairwise.csv  first 5 rows of each of the 6 categories by item_no                             (30)
-  4_qa_answers_pairwise.csv    NEW: 30 QA test items (15 answerable / 15 unanswerable, seeded), blinded A/B:
-                               final system (QLoRA + dev threshold, Phase 5) vs untuned Llama bf16 (Phase 4 control)
-
-Rows 1-3 are copied VERBATIM from results_v2/human_eval/blank_sheets/ (same item_no and the same hidden A/B/C
-letters), so the existing key still applies. The blank sheets are never changed.
-
-Writes (refuses to overwrite):
-  results_v2/human_eval/subset_v1/   the 4 sheets, ANNOTATOR_GUIDE.md, SUBSET_INFO.md   (give to raters)
-  results_v2/human_eval/KEY_do_not_share/system_key_qa_answers.csv                      (git-ignored; private)
-
-Usage:  python scripts/make_human_eval_subset.py
-"""
-
 from __future__ import annotations
 
 import csv

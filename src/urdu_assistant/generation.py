@@ -1,23 +1,3 @@
-"""Text generation engines (imported lazily by the generation script; never used by tests).
-
-Engines take token-ID prompts and return, per prompt:
-``{"text", "n_output_tokens", "finish_reason", "logprob_sum"}``.
-
-* ``LlamaCppEngine`` (8B models on a 4 GB laptop GPU): GGUF Q4_K_M weights through
-  llama-cpp-python, with only part of the layers on the GPU (the rest on the CPU).
-  One prompt at a time; consecutive prompts reuse their common prefix (system prompt,
-  few-shot exemplars) from the KV cache. No log-probabilities (``logprob_sum`` = None).
-* ``HFEngine``: plain ``transformers`` greedy generation in length-sorted batches,
-  optionally with 4-bit NF4 weights (bitsandbytes) - the same loading path the
-  Phase 4 QLoRA models are evaluated with. Batch halving on out-of-memory.
-* ``VLLMEngine``: for large GPUs only (not used on the RTX 3050). Phase 4: optional LoRA
-  adapter applied on the bf16 base (``lora_path``), the same engine for base and fine-tuned model.
-  ``HFEngine`` accepts the same ``lora_path`` (PEFT) as a slower fallback.
-
-All use greedy decoding, so outputs are deterministic up to floating-point
-non-associativity in GPU kernels (documented limitation).
-"""
-
 from __future__ import annotations
 
 import time
@@ -25,7 +5,6 @@ from typing import Dict, List, Optional, Sequence
 
 
 def resolve_model_revision(repo_id: str, revision: Optional[str]) -> str:
-    """Commit SHA for ``revision`` (or the current main), via the Hub API."""
     from huggingface_hub import HfApi
 
     from .data_sources import hf_token
@@ -34,7 +13,6 @@ def resolve_model_revision(repo_id: str, revision: Optional[str]) -> str:
 
 
 def download_model(repo_id: str, revision: str) -> str:
-    """Download weights + tokenizer once into the HF cache; returns the local path."""
     from huggingface_hub import snapshot_download
 
     from .data_sources import hf_token
@@ -51,7 +29,6 @@ TOKENIZER_PATTERNS = ["*.json", "*.model", "*.txt", "*.tiktoken", "*.jinja"]
 
 
 def download_tokenizer(repo_id: str, revision: str) -> str:
-    """Tokenizer, chat template and generation config only (no weights)."""
     from huggingface_hub import snapshot_download
 
     from .data_sources import hf_token
@@ -60,7 +37,6 @@ def download_tokenizer(repo_id: str, revision: str) -> str:
 
 
 def download_gguf(repo_id: str, revision: str, filename: str) -> str:
-    """One GGUF file at a pinned commit; returns its local path."""
     from huggingface_hub import hf_hub_download
 
     from .data_sources import hf_token

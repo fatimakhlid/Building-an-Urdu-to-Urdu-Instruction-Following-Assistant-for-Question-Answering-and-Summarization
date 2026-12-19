@@ -1,20 +1,3 @@
-#!/usr/bin/env python
-"""Phase 5 (C1), CPU part: threshold on dev, then answerability results on test/frozen.
-
-Reads the confidence files of scripts/compute_confidence.py and the Phase 4 greedy
-outputs (read-only), and writes results_v2/phase5_scores/:
-  scores.json                    all numbers
-  SUMMARY.md                     tables for the report
-  per_item/<model>__<split>.jsonl  margin, decision, prediction, F1 per item
-  risk_coverage_test.png, reliability_test.png   (if matplotlib is installed)
-
-No GPU, no model. Pre-registered rules: IMPLEMENTATION_LOG.md "Phase 5 — pre-registration phase5_v1".
-
-Usage:
-  python scripts/score_phase5.py            # after compute_confidence.py finished for both models
-  python scripts/score_phase5.py --smoke    # check the pipeline on the smoke outputs
-"""
-
 from __future__ import annotations
 
 import argparse

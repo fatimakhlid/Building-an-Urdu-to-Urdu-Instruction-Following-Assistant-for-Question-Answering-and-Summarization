@@ -1,19 +1,3 @@
-#!/usr/bin/env python
-"""Phase 4: QLoRA fine-tuning of Llama-3.1-8B-Instruct on the data_v2 multitask mix.
-
-Everything is read from configs/phase4_qlora.yaml (pre-registered in IMPLEMENTATION_LOG.md,
-"Phase 4 — amendment phase4_v1"). Needs a >= 20 GB CUDA GPU with bf16 (Ampere or newer).
-
-    python scripts/finetune_qlora.py --smoke      # 20 steps on 64 examples, separate folder: checks + speed
-    python scripts/finetune_qlora.py              # full run (resumes automatically from the last checkpoint)
-
-Outputs (adapter_dir in the config, NOT in git):
-    checkpoint-*/        Trainer checkpoints (resume)
-    adapter_best/        LoRA adapter with the lowest dev loss (used by the evaluation)
-    train_info.json      config, data counts, dev-loss curve, best step, timings, environment
-Copy of train_info.json + the log go to results_v2/phase4_training/ (small, committed).
-"""
-
 from __future__ import annotations
 
 import argparse

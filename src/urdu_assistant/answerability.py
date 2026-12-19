@@ -1,21 +1,3 @@
-"""Phase 5 (C1): confidence-based answer/abstain decisions. Pure functions, CPU only.
-
-Per QA item the GPU script (``scripts/compute_confidence.py``) stores:
-* ``lp_abstain``  log P(no-answer sentence | prompt), teacher-forced;
-* ``candidates``  the top-k first tokens, each continued greedily:
-  ``{"rank", "text", "lp_seq", ...}``.
-
-This module turns that into one decision score per item and evaluates it:
-
-* ``margin = lp_abstain - lp_answer`` (higher = more likely unanswerable), where
-  ``lp_answer`` is the best NON-abstention candidate;
-* a threshold ``tau`` chosen on dev (abstain if margin >= tau);
-* risk-coverage curve and AURC, AUROC for detecting unanswerable items,
-  and calibration (ECE, Brier, reliability bins) of ``sigmoid(margin)``.
-
-Pre-registered in IMPLEMENTATION_LOG.md, "Phase 5 — pre-registration phase5_v1".
-"""
-
 from __future__ import annotations
 
 import math

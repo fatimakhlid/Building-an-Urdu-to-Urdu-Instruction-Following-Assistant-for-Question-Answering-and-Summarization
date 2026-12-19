@@ -1,25 +1,3 @@
-#!/usr/bin/env python
-"""Phase 5 (C1), GPU part: log-probabilities for the answer/abstain decision.
-
-For every QA item (dev, test, frozen) and each Phase 4 system (fine-tuned and base),
-with the SAME prompts, chat template, adapter and vLLM bf16 engine as Phase 4:
-
-  1. lp_abstain  = log P(exact no-answer sentence | prompt)          (teacher-forced)
-  2. top-k first answer tokens, each continued greedily to the 48-token budget,
-     with the sequence log-probability of every candidate.
-
-Nothing is decided here; scripts/score_phase5.py (CPU) does the threshold, curves and tests.
-
-Output (resumable; items already written are skipped):
-  results_v2/phase5_confidence/<model>/qa_<split>.jsonl
-  results_v2/phase5_confidence/<model>/run_info.json
-
-Usage (on the GPU pod, after Phase 4; needs the adapter in results_v2/phase4_adapters/...):
-  python scripts/compute_confidence.py --smoke        # 5 items per split, separate folder
-  python scripts/compute_confidence.py                # both models, all splits (~1 h on a 24-32 GB GPU)
-  python scripts/compute_confidence.py --models llama8b_qlora --splits dev
-"""
-
 from __future__ import annotations
 
 import argparse

@@ -1,23 +1,3 @@
-#!/usr/bin/env python
-"""Phase 7 (tasks 7.2 + 7.5): consolidated result tables and efficiency report.
-
-CPU only, a few seconds. Reads ONLY files that earlier phases wrote (never changes them):
-  results_v2/phase3_scores/{scores,comparisons}.json
-  results_v2/phase4_scores/{scores,comparisons}.json
-  results_v2/phase5_scores/scores.json
-  results_v2/phase6_scores/scores.json (optional; Roman Urdu section is added when it exists)
-  results_v2/phase3_generations/*/run_info.json, phase4_generations/*/run_info.json,
-  results_v2/phase4_training/train_info.json, phase5_confidence/*/run_info.json, phase6_generations/*/run_info.json
-and writes results_v2/final_report/:
-  RESULTS.md            main test table, frozen continuity table, every pre-registered test, efficiency
-  main_results_test.csv the main table as CSV (for the paper / spreadsheets)
-  efficiency.csv
-
-Every number is copied from those files; nothing is recomputed or re-rounded beyond 2 decimals.
-
-Usage:  python scripts/final_report.py
-"""
-
 from __future__ import annotations
 
 import csv

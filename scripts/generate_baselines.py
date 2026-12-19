@@ -1,26 +1,3 @@
-#!/usr/bin/env python
-"""Phase 3 (local RTX 3050, 4 GB): generate zero-shot and few-shot baseline predictions.
-
-Reads configs/phase3_baselines.yaml, verifies the data hashes, loads each model
-ONCE and runs every (setting, task, split) of that model's run plan. Output:
-
-  results_v2/phase3_generations/<model>/<setting>/<task>_<split>.jsonl
-  results_v2/phase3_generations/<model>/run_info.json   (versions, GPU, revisions, prompts, timing)
-
-Engines per model come from the config: llama.cpp (GGUF Q4_K_M, partial GPU
-offload) for the 8B models, transformers + NF4 for Qwen-1.5B.
-
-Resumable: items already present in an output file are skipped, so re-running
-after a crash, a reboot or Ctrl+C continues where it stopped. Each model runs in
-its own child process so GPU memory is fully released between models.
-
-Usage:
-  python scripts/generate_baselines.py --smoke                     # 5 items per split, separate folder
-  python scripts/generate_baselines.py --models qwen1.5b           # one model, its whole plan
-  python scripts/generate_baselines.py --models llama8b --settings zero_shot --tasks qa
-  python scripts/generate_baselines.py --models alif8b --n-gpu-layers 16   # if VRAM is short
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -124,10 +101,6 @@ def _cuda_lib_dirs():
 
 
 def ensure_llama_cpp_loads() -> None:
-    """Make the llama.cpp CUDA wheel loadable in a conda env, without changing the env:
-    * libcudart.so.12 / libcublas.so.12 not found -> add PyTorch's nvidia/*/lib to LD_LIBRARY_PATH;
-    * GLIBCXX_3.4.30 not found (old conda libstdc++) -> preload the newer system libstdc++.
-    If a fix is needed, the process restarts itself once with the fixed environment."""
     def probe(env):
         return subprocess.run([sys.executable, "-c", "import llama_cpp"], capture_output=True, text=True, env=env)
 

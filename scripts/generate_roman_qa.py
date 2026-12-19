@@ -1,24 +1,3 @@
-#!/usr/bin/env python
-"""Phase 6, step 2: answer the 300 QA items under the 9 question conditions (Urdu / Roman / noisy, direct / pipeline).
-
-Engines:
-  --engine llamacpp  (default, LAPTOP RTX 3050 4 GB): Q4_K_M GGUF of the same Llama revision + the Phase 4
-                     adapter converted to GGUF (see COLAB_EXECUTION_GUIDE.md, Phase 6). ~3-5 h for 2,700 answers;
-                     the 9 conditions of an item share the context prefix, which llama.cpp reuses from its cache.
-  --engine vllm      (rented >= 24 GB GPU): bf16 + PEFT adapter, exactly as Phase 4. A few minutes.
-
-Same prompts, chat template and budgets as Phase 4 (read from configs/phase4_qlora.yaml).
-Output (resumable; finished (item, condition) pairs are skipped):
-  results_v2/phase6_generations/<model>/qa_conditions.jsonl
-  results_v2/phase6_generations/<model>/run_info.json
-
-Usage:
-  python scripts/generate_roman_qa.py --smoke                 # 3 items x 9 conditions, separate folder
-  python scripts/generate_roman_qa.py                         # llama8b_qlora on the laptop
-  python scripts/generate_roman_qa.py --n-gpu-layers 16       # if loading runs out of GPU memory
-  python scripts/generate_roman_qa.py --engine vllm           # on a rented GPU
-"""
-
 from __future__ import annotations
 
 import argparse

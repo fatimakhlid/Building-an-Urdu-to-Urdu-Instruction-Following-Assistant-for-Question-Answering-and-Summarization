@@ -1,19 +1,3 @@
-"""Non-neural reference systems.
-
-* Always-abstain: outputs the fixed no-answer sentence for every QA item. On a
-  balanced test set it scores exactly the unanswerable share on EM and F1.
-* Lead-k: the first k sentences of the article. XL-Sum summaries are written by
-  journalists and removed from the article body, so Lead-k is a meaningful but
-  not trivial reference point.
-
-Sentence splitting rule (documented, deterministic):
-  1. Split on newlines and after the Urdu full stop "۔", "؟", "?", "!", and an
-     ASCII "." that is not between two digits (decimals such as 1.32 are kept).
-  2. Strip whitespace and drop fragments with fewer than ``min_words`` words
-     (default 4). This skips short headline-like fragments and captions that
-     often start XL-Sum article bodies.
-"""
-
 from __future__ import annotations
 
 from typing import Dict, List, Sequence

@@ -1,23 +1,3 @@
-#!/usr/bin/env python
-"""Phase 7.4: score the completed human-evaluation sheets (CPU, seconds). Never invents ratings.
-
-Input: the raters' filled copies in results_v2/human_eval/ratings/, named <sheet stem>_<INITIALS>.csv, e.g.
-  1_qa_gold_audit_FK.csv  2_summaries_rating_AB.csv  3_instructions_pairwise_CD.csv  4_qa_answers_pairwise_EF.csv
-and the private keys in results_v2/human_eval/KEY_do_not_share/ (letter -> system).
-
-Checks every file first: item ids must match the key / blank sheet, ratings must be allowed values.
-Empty cells are reported and left out (never filled in).
-
-Output: results_v2/human_eval/scores/{SUMMARY.md, scores.json}
-  QA gold audit       % gold answers correct / partly / wrong; % "unanswerable" labels confirmed
-  Summaries           mean fluency / faithfulness / coverage per system; win/tie/loss of ours vs each system
-  Instructions        mean correctness / Urdu quality per system; preference win/tie/loss
-  QA answers (sheet 4) correct / grounded / right abstention decision per system; preference win/tie/loss
-  Agreement (2 raters per sheet): % agreement, Cohen's kappa (labels), quadratic-weighted kappa (1-5 ratings)
-
-Usage:  python scripts/score_human_eval.py
-"""
-
 from __future__ import annotations
 
 import argparse

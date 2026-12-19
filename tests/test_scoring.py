@@ -1,5 +1,3 @@
-"""Tests for urdu_assistant.scoring (written by the assistant, NOT executed by it)."""
-
 import pytest
 
 from urdu_assistant.metrics import NO_ANSWER_URDU, NO_ANSWER_VARIANT_URDU

@@ -1,25 +1,3 @@
-#!/usr/bin/env python
-"""Phase 3 (local, CPU): score the baseline predictions.
-
-Reads results_v2/phase3_generations/ (or *_smoke with --smoke) and writes
-results_v2/phase3_scores/ (always regenerated; it is derived data):
-
-  scores.json        aggregates, 95 % bootstrap CIs, diagnostics, dev-based selection
-  comparisons.json   pre-registered paired tests on the TEST splits, Holm-corrected
-  per_item/*.jsonl   per-item scores (for any later statistic)
-  SUMMARY.md         readable tables
-
-Missing or incomplete prediction files are reported and skipped, so partial
-results can be scored while generation is still running.
-
-Usage:  python scripts/score_phase3.py [--smoke]
-        python scripts/score_phase3.py --config configs/phase4_qlora.yaml   (Phase 4)
-
-A config may set ``scores_dir`` (default results_v2/phase3_scores), its own pre-registered
-``scoring.comparisons`` (default: the Phase 3 family below) and ``scoring.reference_generations``
-(earlier generations scored again as reference systems, read-only).
-"""
-
 from __future__ import annotations
 
 import argparse
