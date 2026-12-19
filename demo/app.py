@@ -216,8 +216,8 @@ def build_ui(assistant: Assistant):
         return (r["model_input"] if r["was_roman"] else "(Urdu input, no conversion)"), r["answer"], f"{r['seconds']} s"
 
     qa_ex = [[e["context"], e["question"]] for e in EXAMPLES if e["task"] == "qa"]
-    with gr.Blocks(title="Group 12 Urdu assistant") as ui:
-        gr.Markdown("## اردو معاون · Urdu assistant (LUMS NLP, Group 12)\n" + assistant.describe())
+    with gr.Blocks(title="Group 12 Urdu assistant", css="footer {display: none !important;}") as ui:
+        gr.Markdown("## اردو معاون · Urdu assistant (LUMS NLP, Group 12)\n")
         with gr.Tab("سوال جواب · QA"):
             context = gr.Textbox(label="متن (passage)", lines=8, **rtl)
             question = gr.Textbox(label="سوال (question, Urdu or Roman Urdu)", **rtl)
