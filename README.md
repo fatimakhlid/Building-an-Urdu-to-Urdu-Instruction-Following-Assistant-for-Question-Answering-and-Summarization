@@ -2,10 +2,6 @@
 
 We fine-tune **Llama-3.1-8B-Instruct** with **QLoRA** on Urdu question answering (with unanswerable questions), news summarization and general instructions. A **confidence threshold**, chosen on dev data, then decides when the model should say *"متن میں اس سوال کا جواب موجود نہیں ہے۔"* ("the text does not contain the answer"). Roman Urdu questions are handled by transliterating them to Urdu script first.
 
-**Quick links:** [final result tables](results_v2/final_report/RESULTS.md) · [demo](#demo) · [GPU guide](GPU_EXECUTION_GUIDE.md) · [paper draft](report/final_paper.tex) · [human evaluation](results_v2/human_eval/subset_v1/SUBSET_INFO.md) · [error analysis](results_v2/error_analysis/README.md) · [project log](docs/PROJECT_LOG.md)
-
-All numbers below are copied from [`results_v2/final_report/RESULTS.md`](results_v2/final_report/RESULTS.md), which `scripts/final_report.py` generates from the committed score files.
-
 ## Main results (test sets)
 
 | System | QA F1 | answerable F1 | no-answer acc | Summ. ROUGE-L | Instr. chrF++ |
@@ -17,7 +13,7 @@ All numbers below are copied from [`results_v2/final_report/RESULTS.md`](results
 | **Llama-3.1-8B + QLoRA (ours)** | 69.69 | 50.59 | 88.80 | **31.76** | **31.86** |
 | **Llama-3.1-8B + QLoRA + dev threshold (ours)** | **71.95** | 61.31 | 82.60 | – | – |
 
-- Compared with the same model without fine-tuning: QA +16.6, summaries +8.5, instructions +6.4 (paired permutation tests, Holm-corrected, p_Holm < 0.001). These comparisons were fixed in the configs and the [project log](docs/PROJECT_LOG.md) before the outputs existed; this is an internal plan, not a public preregistration.
+- Compared with the same model without fine-tuning: QA +16.6, summaries +8.5, instructions +6.4 (paired permutation tests, Holm-corrected, p_Holm < 0.001). 
 - Fine-tuning mostly improved **refusing** unanswerable questions; before the threshold it *lowered* answerable F1 (59.12 → 50.59). The threshold adds +2.3 F1 (p_Holm = 0.014) and recovers answers the fine-tuned model wrongly refused (false refusals 205 → 129 of 500). With a threshold on both, fine-tuning still adds +7.5 F1 (64.48 → 71.95).
 - **Caveats:** the QA test set is 50 % unanswerable, so always abstaining scores 50 F1. Part of the summary gain comes from shorter summaries closer to the reference length. On instructions our model ties with Alif-1.0-8B (p = 0.30); Alif was trained on the same source dataset as our instruction data.
 
@@ -30,9 +26,7 @@ All numbers below are copied from [`results_v2/final_report/RESULTS.md`](results
 | Roman → Urdu transliteration → model (pipeline) | 62.54 | 36.41 |
 | Heavy spelling noise, pipeline | 57.14 | 25.61 |
 
-Direct Roman input loses 9.3 F1 (p_Holm = 0.0004); the pipeline recovers 7.9 of it (p_Holm = 0.001); its gap to Urdu (−1.5) is not significant. The Roman questions are **synthetic** (machine-romanized + rule-based noise), and the same transliterator family is used in both directions, so the clean pipeline result is optimistic. These numbers use a different engine and item set than the 71.95 above. Details: [`results_v2/phase6_scores/SUMMARY.md`](results_v2/phase6_scores/SUMMARY.md).
-
-**Not completed:** the native-speaker evaluation was prepared (blinded sheets in [`results_v2/human_eval/subset_v1/`](results_v2/human_eval/subset_v1/SUBSET_INFO.md), scorer `scripts/score_human_eval.py`) but no ratings were collected before submission; all reported results are automatic.
+Direct Roman input loses 9.3 F1 (p_Holm = 0.0004); the pipeline recovers 7.9 of it (p_Holm = 0.001); its gap to Urdu (−1.5) is not significant. The Roman questions are **synthetic** (machine-romanized + rule-based noise), and the same transliterator family is used in both directions, so the clean pipeline result is optimistic. These numbers use a different engine and item set than the 71.95 above.
 
 ## Demo
 
@@ -44,7 +38,7 @@ Direct Roman input loses 9.3 F1 (p_Holm = 0.0004); the pipeline recovers 7.9 of 
 | Rented 24 GB GPU | `python demo/app.py --engine vllm --share` | bf16 + adapter + Phase 5 threshold (**the best system**) |
 | Either, no UI | add `--check` | runs the examples once, saves `results_v2/demo/example_outputs_<engine>.jsonl` |
 
-Install: `pip install -r requirements-demo.txt` on top of the engine's requirements. Full steps, adapter retrieval and costs: [GPU_EXECUTION_GUIDE.md](GPU_EXECUTION_GUIDE.md).
+Install: `pip install -r requirements-demo.txt` on top of the engine's requirements.
 
 ## Final vs historical work
 
@@ -86,7 +80,7 @@ Built by `scripts/build_datasets.py` (`configs/data_v2.yaml`). See [`data/README
 Rules we followed throughout:
 - Test splits are used only for final evaluation.
 - Every choice (few-shot vs zero-shot, checkpoint, threshold) is made on dev.
-- Each phase's configuration, comparisons and metrics were written down in its config and the project log ([`docs/PROJECT_LOG.md`](docs/PROJECT_LOG.md)) before its outputs existed (an internal record, not a public preregistration). Analyses added afterwards are labelled post-hoc.
+- Each phase's configuration, comparisons and metrics were written down in its config and the project log before its outputs existed (an internal record, not a public preregistration). Analyses added afterwards are labelled post-hoc.
 
 ## Setup
 
@@ -139,8 +133,6 @@ python -m pytest -q && python scripts/score_phase5.py && python scripts/score_ph
 `git status` should show no changed result files.
 
 Every GPU script has a `--smoke` option (5 items) for testing the setup first. Every GPU script can also be resumed: run it again after an interruption and it continues where it stopped. If you install vLLM on a Debian-based pod and pip says it "Cannot uninstall PyJWT", run `pip install --ignore-installed PyJWT` first.
-
-The trained adapter is not in git because of GitHub's 100 MB file limit. Its SHA-256 (`b0e582d1…`) is recorded in `results_v2/phase4_training/train_info.json` and in every run that used it. How to obtain it from the team and check it: [GPU_EXECUTION_GUIDE.md, "Adapter files"](GPU_EXECUTION_GUIDE.md#adapter-files-needed-for-both).
 
 ## Known limitations
 
